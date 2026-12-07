@@ -1,0 +1,2483 @@
+[
+  {
+    "name": "01 Transparency Board - Dark",
+    "w": 390,
+    "h": 844,
+    "texts": [
+      {
+        "t": "diSKlose",
+        "x": 52,
+        "y": 17,
+        "sz": "15"
+      },
+      {
+        "t": "EN",
+        "x": 275,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 306,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "SK Transparency Board",
+        "x": 52,
+        "y": 35,
+        "sz": "11"
+      },
+      {
+        "t": "Brgy. San Lorenzo Ruiz",
+        "x": 16,
+        "y": 60,
+        "sz": "19"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 288,
+        "y": 66,
+        "sz": "8"
+      },
+      {
+        "t": "Search CBYDP, ABYIP, SOBA, or resolutions...",
+        "x": 50,
+        "y": 104,
+        "sz": "11"
+      },
+      {
+        "t": "ABYIP 2026 • DISCLOSURE",
+        "x": 30,
+        "y": 161,
+        "sz": "8"
+      },
+      {
+        "t": "PUBLIC",
+        "x": 294,
+        "y": 161,
+        "sz": "8"
+      },
+      {
+        "t": "2026 Youth Investment Plan",
+        "x": 30,
+        "y": 184,
+        "sz": "17"
+      },
+      {
+        "t": "Reviewed by CYDO, Accounting & DILG. Tap to read plain-language highlights.",
+        "x": 30,
+        "y": 208,
+        "sz": "11"
+      },
+      {
+        "t": "Open Disclosure",
+        "x": 30,
+        "y": 245,
+        "sz": "11"
+      },
+      {
+        "t": "Updated Nov 2026",
+        "x": 164,
+        "y": 245,
+        "sz": "10"
+      },
+      {
+        "t": "POSTED",
+        "x": 121,
+        "y": 306,
+        "sz": "8"
+      },
+      {
+        "t": "ACTIVE",
+        "x": 306,
+        "y": 306,
+        "sz": "8"
+      },
+      {
+        "t": "CBYDP",
+        "x": 30,
+        "y": 334,
+        "sz": "17"
+      },
+      {
+        "t": "ABYIP 2026",
+        "x": 215,
+        "y": 334,
+        "sz": "17"
+      },
+      {
+        "t": "2024-2026 3-Yr Youth Plan",
+        "x": 30,
+        "y": 357,
+        "sz": "11"
+      },
+      {
+        "t": "Annual 10% SK Fund Plan",
+        "x": 215,
+        "y": 357,
+        "sz": "11"
+      },
+      {
+        "t": "DILG MC 2023-068",
+        "x": 30,
+        "y": 402,
+        "sz": "9"
+      },
+      {
+        "t": "RA 11768 Aligned",
+        "x": 215,
+        "y": 402,
+        "sz": "9"
+      },
+      {
+        "t": "RECENT PUBLIC FILINGS",
+        "x": 30,
+        "y": 454,
+        "sz": "10"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 276,
+        "y": 455,
+        "sz": "8"
+      },
+      {
+        "t": "SK Resolution No. 2026-14",
+        "x": 66,
+        "y": 493,
+        "sz": "12"
+      },
+      {
+        "t": "PDF 1.2M",
+        "x": 284,
+        "y": 506,
+        "sz": "8"
+      },
+      {
+        "t": "Sports Equipment Fund • Oct 28",
+        "x": 66,
+        "y": 512,
+        "sz": "10"
+      },
+      {
+        "t": "Q3 Financial Utilization Report",
+        "x": 66,
+        "y": 561,
+        "sz": "12"
+      },
+      {
+        "t": "PDF 840K",
+        "x": 284,
+        "y": 574,
+        "sz": "8"
+      },
+      {
+        "t": "Brgy. Accounting Review • Oct 15",
+        "x": 66,
+        "y": 580,
+        "sz": "10"
+      },
+      {
+        "t": "KK Assembly Minutes (Oct)",
+        "x": 66,
+        "y": 629,
+        "sz": "12"
+      },
+      {
+        "t": "DOC 410K",
+        "x": 284,
+        "y": 642,
+        "sz": "8"
+      },
+      {
+        "t": "42 Youth Attendees • Quorum Met",
+        "x": 66,
+        "y": 648,
+        "sz": "10"
+      },
+      {
+        "t": "Youth Profiling Summary",
+        "x": 66,
+        "y": 697,
+        "sz": "12"
+      },
+      {
+        "t": "PDF 520K",
+        "x": 284,
+        "y": 710,
+        "sz": "8"
+      },
+      {
+        "t": "Ages 15-30 Registry • Oct 04",
+        "x": 66,
+        "y": 716,
+        "sz": "10"
+      },
+      {
+        "t": "Board",
+        "x": 23,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Budget",
+        "x": 94,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Projects",
+        "x": 165,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Events",
+        "x": 236,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Feedback",
+        "x": 307,
+        "y": 809,
+        "sz": "9"
+      }
+    ]
+  },
+  {
+    "name": "02 Budget Insights - Dark",
+    "w": 390,
+    "h": 844,
+    "texts": [
+      {
+        "t": "diSKlose",
+        "x": 52,
+        "y": 17,
+        "sz": "15"
+      },
+      {
+        "t": "EN",
+        "x": 275,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 306,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "Simplified Budget Insights",
+        "x": 52,
+        "y": 35,
+        "sz": "11"
+      },
+      {
+        "t": "2026 SK Budget Breakdown",
+        "x": 16,
+        "y": 60,
+        "sz": "19"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 288,
+        "y": 66,
+        "sz": "8"
+      },
+      {
+        "t": "TOTAL 10% SK FUND ALLOCATION",
+        "x": 30,
+        "y": 110,
+        "sz": "10"
+      },
+      {
+        "t": "PHP 1,250,000",
+        "x": 30,
+        "y": 130,
+        "sz": "27"
+      },
+      {
+        "t": "68% UTILIZED",
+        "x": 272,
+        "y": 140,
+        "sz": "8"
+      },
+      {
+        "t": "35%",
+        "x": 30,
+        "y": 177,
+        "sz": "8.5"
+      },
+      {
+        "t": "25%",
+        "x": 146,
+        "y": 177,
+        "sz": "8.5"
+      },
+      {
+        "t": "22%",
+        "x": 230,
+        "y": 177,
+        "sz": "8.5"
+      },
+      {
+        "t": "18%",
+        "x": 304,
+        "y": 177,
+        "sz": "8.5"
+      },
+      {
+        "t": "Tap any category widget below for plain-language details",
+        "x": 30,
+        "y": 204,
+        "sz": "11"
+      },
+      {
+        "t": "35%",
+        "x": 30,
+        "y": 264,
+        "sz": "9"
+      },
+      {
+        "t": "25%",
+        "x": 215,
+        "y": 264,
+        "sz": "9"
+      },
+      {
+        "t": "Education",
+        "x": 30,
+        "y": 292,
+        "sz": "15"
+      },
+      {
+        "t": "Sports & Youth",
+        "x": 215,
+        "y": 292,
+        "sz": "15"
+      },
+      {
+        "t": "PHP 437.5K",
+        "x": 30,
+        "y": 316,
+        "sz": "13"
+      },
+      {
+        "t": "PHP 312.5K",
+        "x": 215,
+        "y": 316,
+        "sz": "13"
+      },
+      {
+        "t": "22%",
+        "x": 30,
+        "y": 408,
+        "sz": "9"
+      },
+      {
+        "t": "18%",
+        "x": 215,
+        "y": 408,
+        "sz": "9"
+      },
+      {
+        "t": "Health",
+        "x": 30,
+        "y": 436,
+        "sz": "15"
+      },
+      {
+        "t": "Environment",
+        "x": 215,
+        "y": 436,
+        "sz": "15"
+      },
+      {
+        "t": "PHP 275.0K",
+        "x": 30,
+        "y": 460,
+        "sz": "13"
+      },
+      {
+        "t": "PHP 225.0K",
+        "x": 215,
+        "y": 460,
+        "sz": "13"
+      },
+      {
+        "t": "Where does the SK fund come from?",
+        "x": 56,
+        "y": 550,
+        "sz": "14"
+      },
+      {
+        "t": "Under RA 10742 (amended by RA 11768), 10% of Barangay San Lorenzo Ruiz's general fund is allocated to youth programs via the ABYIP. Use the top-bar EN/FIL toggle to read this in Filipino.",
+        "x": 30,
+        "y": 580,
+        "sz": "11"
+      },
+      {
+        "t": "Q3 AUDIT STATUS: VERIFIED",
+        "x": 44,
+        "y": 665,
+        "sz": "9"
+      },
+      {
+        "t": "Reviewed by San Pedro Accounting & DILG",
+        "x": 44,
+        "y": 682,
+        "sz": "11"
+      },
+      {
+        "t": "ABYIP 2026 VERIFIED",
+        "x": 30,
+        "y": 726,
+        "sz": "8"
+      },
+      {
+        "t": "Board",
+        "x": 23,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Budget",
+        "x": 94,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Projects",
+        "x": 165,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Events",
+        "x": 236,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Feedback",
+        "x": 307,
+        "y": 809,
+        "sz": "9"
+      }
+    ]
+  },
+  {
+    "name": "03 Projects - Dark",
+    "w": 390,
+    "h": 844,
+    "texts": [
+      {
+        "t": "diSKlose",
+        "x": 52,
+        "y": 17,
+        "sz": "15"
+      },
+      {
+        "t": "EN",
+        "x": 275,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 306,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "Projects & Accomplishments",
+        "x": 52,
+        "y": 35,
+        "sz": "11"
+      },
+      {
+        "t": "Community Projects",
+        "x": 16,
+        "y": 60,
+        "sz": "19"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 288,
+        "y": 66,
+        "sz": "8"
+      },
+      {
+        "t": "All (12)",
+        "x": 16,
+        "y": 100,
+        "sz": "9"
+      },
+      {
+        "t": "Ongoing (4)",
+        "x": 92,
+        "y": 100,
+        "sz": "9"
+      },
+      {
+        "t": "Done (6)",
+        "x": 184,
+        "y": 100,
+        "sz": "9"
+      },
+      {
+        "t": "Planned (2)",
+        "x": 264,
+        "y": 100,
+        "sz": "9"
+      },
+      {
+        "t": "ACTIVE PROJECTS",
+        "x": 30,
+        "y": 144,
+        "sz": "9"
+      },
+      {
+        "t": "AVG. COMPLETION",
+        "x": 215,
+        "y": 144,
+        "sz": "9"
+      },
+      {
+        "t": "12",
+        "x": 30,
+        "y": 164,
+        "sz": "28"
+      },
+      {
+        "t": "75%",
+        "x": 215,
+        "y": 164,
+        "sz": "28"
+      },
+      {
+        "t": "SAMPLE",
+        "x": 114,
+        "y": 176,
+        "sz": "8"
+      },
+      {
+        "t": "ON TRACK",
+        "x": 294,
+        "y": 176,
+        "sz": "8"
+      },
+      {
+        "t": "ONGOING",
+        "x": 30,
+        "y": 249,
+        "sz": "8"
+      },
+      {
+        "t": "PHP 180,000",
+        "x": 266,
+        "y": 249,
+        "sz": "8"
+      },
+      {
+        "t": "Free Wi-Fi & Study Hub Upgrade",
+        "x": 30,
+        "y": 274,
+        "sz": "16"
+      },
+      {
+        "t": "Brgy. Hall 2nd Floor • Education",
+        "x": 30,
+        "y": 298,
+        "sz": "11"
+      },
+      {
+        "t": "Progress: 80%",
+        "x": 30,
+        "y": 332,
+        "sz": "11"
+      },
+      {
+        "t": "Tap for photos & attendance summary",
+        "x": 30,
+        "y": 376,
+        "sz": "10"
+      },
+      {
+        "t": "COMPLETED",
+        "x": 30,
+        "y": 439,
+        "sz": "8"
+      },
+      {
+        "t": "PHP 240,000",
+        "x": 266,
+        "y": 439,
+        "sz": "8"
+      },
+      {
+        "t": "Solar Streetlights (Purok 3 & 4)",
+        "x": 30,
+        "y": 464,
+        "sz": "16"
+      },
+      {
+        "t": "San Lorenzo Ruiz • Safety & Eco",
+        "x": 30,
+        "y": 488,
+        "sz": "11"
+      },
+      {
+        "t": "Progress: 100%",
+        "x": 30,
+        "y": 522,
+        "sz": "11"
+      },
+      {
+        "t": "Tap for photos & attendance summary",
+        "x": 30,
+        "y": 566,
+        "sz": "10"
+      },
+      {
+        "t": "2025 Turnover & Archive",
+        "x": 58,
+        "y": 628,
+        "sz": "14"
+      },
+      {
+        "t": "Browse past SK accomplishments, COA liquidation summaries, and DILG MC 2023-047 turnover records.",
+        "x": 30,
+        "y": 656,
+        "sz": "11"
+      },
+      {
+        "t": "OPEN ARCHIVE",
+        "x": 30,
+        "y": 724,
+        "sz": "9"
+      },
+      {
+        "t": "Board",
+        "x": 23,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Budget",
+        "x": 94,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Projects",
+        "x": 165,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Events",
+        "x": 236,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Feedback",
+        "x": 307,
+        "y": 809,
+        "sz": "9"
+      }
+    ]
+  },
+  {
+    "name": "04 Programs & Calendar - Dark",
+    "w": 390,
+    "h": 844,
+    "texts": [
+      {
+        "t": "diSKlose",
+        "x": 52,
+        "y": 17,
+        "sz": "15"
+      },
+      {
+        "t": "EN",
+        "x": 275,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 306,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "Programs & Announcements",
+        "x": 52,
+        "y": 35,
+        "sz": "11"
+      },
+      {
+        "t": "Youth Calendar",
+        "x": 16,
+        "y": 60,
+        "sz": "19"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 288,
+        "y": 66,
+        "sz": "8"
+      },
+      {
+        "t": "FEATURED • KK ASSEMBLY",
+        "x": 108,
+        "y": 113,
+        "sz": "8"
+      },
+      {
+        "t": "DEC",
+        "x": 30,
+        "y": 118,
+        "sz": "11"
+      },
+      {
+        "t": "14",
+        "x": 30,
+        "y": 134,
+        "sz": "28"
+      },
+      {
+        "t": "Q4 Youth Forum &",
+        "x": 108,
+        "y": 134,
+        "sz": "17"
+      },
+      {
+        "t": "Budget Consultation",
+        "x": 108,
+        "y": 154,
+        "sz": "17"
+      },
+      {
+        "t": "Brgy. Covered Court • 2:00 PM",
+        "x": 30,
+        "y": 194,
+        "sz": "11"
+      },
+      {
+        "t": "View Details",
+        "x": 30,
+        "y": 225,
+        "sz": "11"
+      },
+      {
+        "t": "OPEN REG.",
+        "x": 170,
+        "y": 226,
+        "sz": "8"
+      },
+      {
+        "t": "UPCOMING",
+        "x": 54,
+        "y": 287,
+        "sz": "9"
+      },
+      {
+        "t": "OPEN REG.",
+        "x": 239,
+        "y": 287,
+        "sz": "9"
+      },
+      {
+        "t": "4 Events",
+        "x": 30,
+        "y": 314,
+        "sz": "20"
+      },
+      {
+        "t": "Ages 15-30",
+        "x": 215,
+        "y": 314,
+        "sz": "20"
+      },
+      {
+        "t": "ANNOUNCEMENTS & PROGRAMS",
+        "x": 30,
+        "y": 382,
+        "sz": "10"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 276,
+        "y": 383,
+        "sz": "8"
+      },
+      {
+        "t": "DEC 18",
+        "x": 40,
+        "y": 426,
+        "sz": "8"
+      },
+      {
+        "t": "EDUCATION",
+        "x": 272,
+        "y": 426,
+        "sz": "8"
+      },
+      {
+        "t": "Digital Skills & Resume Workshop",
+        "x": 40,
+        "y": 445,
+        "sz": "13"
+      },
+      {
+        "t": "Free snacks & e-cert • Computer Lab",
+        "x": 40,
+        "y": 463,
+        "sz": "10"
+      },
+      {
+        "t": "DEC 21",
+        "x": 40,
+        "y": 512,
+        "sz": "8"
+      },
+      {
+        "t": "HEALTH",
+        "x": 272,
+        "y": 512,
+        "sz": "8"
+      },
+      {
+        "t": "Mental Health & Wellness Talk",
+        "x": 40,
+        "y": 531,
+        "sz": "13"
+      },
+      {
+        "t": "With San Pedro CHO • Session Hall",
+        "x": 40,
+        "y": 549,
+        "sz": "10"
+      },
+      {
+        "t": "DEC 28",
+        "x": 40,
+        "y": 598,
+        "sz": "8"
+      },
+      {
+        "t": "ECO",
+        "x": 272,
+        "y": 598,
+        "sz": "8"
+      },
+      {
+        "t": "Year-End Clean-Up & Eco Drive",
+        "x": 40,
+        "y": 617,
+        "sz": "13"
+      },
+      {
+        "t": "Purok 1-5 • Volunteer kits ready",
+        "x": 40,
+        "y": 635,
+        "sz": "10"
+      },
+      {
+        "t": "JAN 08",
+        "x": 40,
+        "y": 684,
+        "sz": "8"
+      },
+      {
+        "t": "AID",
+        "x": 272,
+        "y": 684,
+        "sz": "8"
+      },
+      {
+        "t": "SK Scholarship Renewal Desk",
+        "x": 40,
+        "y": 703,
+        "sz": "13"
+      },
+      {
+        "t": "Bring school ID & Barangay Cert",
+        "x": 40,
+        "y": 721,
+        "sz": "10"
+      },
+      {
+        "t": "Board",
+        "x": 23,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Budget",
+        "x": 94,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Projects",
+        "x": 165,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Events",
+        "x": 236,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Feedback",
+        "x": 307,
+        "y": 809,
+        "sz": "9"
+      }
+    ]
+  },
+  {
+    "name": "05 Youth Feedback - Dark",
+    "w": 390,
+    "h": 844,
+    "texts": [
+      {
+        "t": "diSKlose",
+        "x": 52,
+        "y": 17,
+        "sz": "15"
+      },
+      {
+        "t": "EN",
+        "x": 275,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 306,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "Youth Feedback & Suggestions",
+        "x": 52,
+        "y": 35,
+        "sz": "11"
+      },
+      {
+        "t": "Share Your Voice",
+        "x": 16,
+        "y": 60,
+        "sz": "19"
+      },
+      {
+        "t": "ANONYMOUS READY",
+        "x": 238,
+        "y": 66,
+        "sz": "8"
+      },
+      {
+        "t": "SELECT TOPIC",
+        "x": 30,
+        "y": 108,
+        "sz": "9"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 276,
+        "y": 109,
+        "sz": "8"
+      },
+      {
+        "t": "Projects",
+        "x": 30,
+        "y": 141,
+        "sz": "9"
+      },
+      {
+        "t": "Budget",
+        "x": 112,
+        "y": 141,
+        "sz": "9"
+      },
+      {
+        "t": "Programs",
+        "x": 188,
+        "y": 141,
+        "sz": "9"
+      },
+      {
+        "t": "Other",
+        "x": 274,
+        "y": 141,
+        "sz": "9"
+      },
+      {
+        "t": "SUBJECT / TITLE",
+        "x": 30,
+        "y": 204,
+        "sz": "9"
+      },
+      {
+        "t": "e.g., Extend Study Hub hours on weekends",
+        "x": 42,
+        "y": 234,
+        "sz": "12"
+      },
+      {
+        "t": "YOUR SUGGESTION OR CONCERN",
+        "x": 30,
+        "y": 276,
+        "sz": "9"
+      },
+      {
+        "t": "Many BSIT and senior high students review at night. Keeping the Study Hub open until 8 PM on Saturdays would really help.",
+        "x": 42,
+        "y": 308,
+        "sz": "12"
+      },
+      {
+        "t": "NAME, PUROK, OR MOBILE (OPTIONAL)",
+        "x": 30,
+        "y": 436,
+        "sz": "9"
+      },
+      {
+        "t": "Leave blank to submit anonymously",
+        "x": 42,
+        "y": 466,
+        "sz": "11"
+      },
+      {
+        "t": "Privacy & Consent Agreed",
+        "x": 196,
+        "y": 514,
+        "sz": "10"
+      },
+      {
+        "t": "ANONYMOUS MODE: ON",
+        "x": 30,
+        "y": 515,
+        "sz": "8"
+      },
+      {
+        "t": "Submissions go directly to the SK Council queue.",
+        "x": 30,
+        "y": 546,
+        "sz": "10"
+      },
+      {
+        "t": "Protected under RA 10173 (Data Privacy)",
+        "x": 56,
+        "y": 602,
+        "sz": "12"
+      },
+      {
+        "t": "Visible only to authorized SK officials. Personal details are never displayed publicly.",
+        "x": 30,
+        "y": 628,
+        "sz": "10"
+      },
+      {
+        "t": "Submit Feedback to SK Council",
+        "x": 16,
+        "y": 713,
+        "sz": "14"
+      },
+      {
+        "t": "Board",
+        "x": 23,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Budget",
+        "x": 94,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Projects",
+        "x": 165,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Events",
+        "x": 236,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Feedback",
+        "x": 307,
+        "y": 809,
+        "sz": "9"
+      }
+    ]
+  },
+  {
+    "name": "06 SK Admin Dashboard (Desktop) - Dark",
+    "w": 1280,
+    "h": 844,
+    "texts": [
+      {
+        "t": "Administrative Dashboard",
+        "x": 272,
+        "y": 24,
+        "sz": "24"
+      },
+      {
+        "t": "diSKlose",
+        "x": 70,
+        "y": 32,
+        "sz": "16"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 618,
+        "y": 35,
+        "sz": "9"
+      },
+      {
+        "t": "Upload Document",
+        "x": 1126,
+        "y": 36,
+        "sz": "12"
+      },
+      {
+        "t": "EN",
+        "x": 968,
+        "y": 37,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 1001,
+        "y": 37,
+        "sz": "9"
+      },
+      {
+        "t": "ADMIN PORTAL",
+        "x": 70,
+        "y": 52,
+        "sz": "9"
+      },
+      {
+        "t": "Brgy. San Lorenzo Ruiz, City of San Pedro, Laguna",
+        "x": 272,
+        "y": 54,
+        "sz": "12"
+      },
+      {
+        "t": "PUBLISHED DOCS",
+        "x": 288,
+        "y": 104,
+        "sz": "9"
+      },
+      {
+        "t": "PENDING FEEDBACK",
+        "x": 537,
+        "y": 104,
+        "sz": "9"
+      },
+      {
+        "t": "ACTIVE PROJECTS",
+        "x": 786,
+        "y": 104,
+        "sz": "9"
+      },
+      {
+        "t": "PORTAL UPDATES",
+        "x": 1035,
+        "y": 104,
+        "sz": "9"
+      },
+      {
+        "t": "SAMPLE",
+        "x": 439,
+        "y": 105,
+        "sz": "8"
+      },
+      {
+        "t": "SAMPLE",
+        "x": 688,
+        "y": 105,
+        "sz": "8"
+      },
+      {
+        "t": "SAMPLE",
+        "x": 937,
+        "y": 105,
+        "sz": "8"
+      },
+      {
+        "t": "SAMPLE",
+        "x": 1186,
+        "y": 105,
+        "sz": "8"
+      },
+      {
+        "t": "Dashboard Overview",
+        "x": 68,
+        "y": 111,
+        "sz": "12"
+      },
+      {
+        "t": "18",
+        "x": 288,
+        "y": 126,
+        "sz": "28"
+      },
+      {
+        "t": "7",
+        "x": 537,
+        "y": 126,
+        "sz": "28"
+      },
+      {
+        "t": "12",
+        "x": 786,
+        "y": 126,
+        "sz": "28"
+      },
+      {
+        "t": "2h ago",
+        "x": 1035,
+        "y": 126,
+        "sz": "28"
+      },
+      {
+        "t": "Public Documents",
+        "x": 68,
+        "y": 157,
+        "sz": "12"
+      },
+      {
+        "t": "CBYDP, ABYIP, SOBA",
+        "x": 288,
+        "y": 166,
+        "sz": "11"
+      },
+      {
+        "t": "3 new this week",
+        "x": 537,
+        "y": 166,
+        "sz": "11"
+      },
+      {
+        "t": "75% avg. completion",
+        "x": 786,
+        "y": 166,
+        "sz": "11"
+      },
+      {
+        "t": "Logged to database",
+        "x": 1035,
+        "y": 166,
+        "sz": "11"
+      },
+      {
+        "t": "Budget & ABYIP",
+        "x": 68,
+        "y": 203,
+        "sz": "12"
+      },
+      {
+        "t": "QUICK DOCUMENT UPLOAD & PUBLISH",
+        "x": 292,
+        "y": 230,
+        "sz": "10"
+      },
+      {
+        "t": "YOUTH FEEDBACK REVIEW QUEUE",
+        "x": 876,
+        "y": 230,
+        "sz": "10"
+      },
+      {
+        "t": "VERIFIED ADMIN ONLY",
+        "x": 688,
+        "y": 232,
+        "sz": "8"
+      },
+      {
+        "t": "7 PENDING",
+        "x": 1166,
+        "y": 232,
+        "sz": "8"
+      },
+      {
+        "t": "Projects & Reports",
+        "x": 68,
+        "y": 249,
+        "sz": "12"
+      },
+      {
+        "t": "#FB-108 • PROJECTS",
+        "x": 888,
+        "y": 283,
+        "sz": "8"
+      },
+      {
+        "t": "ANONYMOUS",
+        "x": 1146,
+        "y": 283,
+        "sz": "8"
+      },
+      {
+        "t": "Programs & Notices",
+        "x": 68,
+        "y": 295,
+        "sz": "12"
+      },
+      {
+        "t": "Extend Study Hub hours on Saturdays",
+        "x": 888,
+        "y": 308,
+        "sz": "13"
+      },
+      {
+        "t": "Drop CBYDP, ABYIP, SOBA, or Resolution PDF here",
+        "x": 292,
+        "y": 326,
+        "sz": "13"
+      },
+      {
+        "t": "Requesting Wi-Fi & study area stay open until 8 PM for senior high & college reviewers.",
+        "x": 888,
+        "y": 330,
+        "sz": "11"
+      },
+      {
+        "t": "Feedback Queue (7)",
+        "x": 68,
+        "y": 341,
+        "sz": "12"
+      },
+      {
+        "t": "Attach plain-language EN/FIL summary for youth readers",
+        "x": 292,
+        "y": 350,
+        "sz": "11"
+      },
+      {
+        "t": "Mark Reviewed",
+        "x": 888,
+        "y": 399,
+        "sz": "10"
+      },
+      {
+        "t": "Archive",
+        "x": 1012,
+        "y": 400,
+        "sz": "9"
+      },
+      {
+        "t": "Publish Now",
+        "x": 690,
+        "y": 441,
+        "sz": "11"
+      },
+      {
+        "t": "Category: ABYIP 2026",
+        "x": 292,
+        "y": 442,
+        "sz": "9"
+      },
+      {
+        "t": "Status: Ready to Publish",
+        "x": 448,
+        "y": 442,
+        "sz": "9"
+      },
+      {
+        "t": "#FB-107 • BUDGET",
+        "x": 888,
+        "y": 473,
+        "sz": "8"
+      },
+      {
+        "t": "ANONYMOUS",
+        "x": 1146,
+        "y": 473,
+        "sz": "8"
+      },
+      {
+        "t": "Clarify Q3 Sports League expenses",
+        "x": 888,
+        "y": 498,
+        "sz": "13"
+      },
+      {
+        "t": "Can we see the itemized breakdown for basketball uniforms and venue rental?",
+        "x": 888,
+        "y": 520,
+        "sz": "11"
+      },
+      {
+        "t": "DATABASE CHANGE LOG (AUDIT TRAIL)",
+        "x": 292,
+        "y": 528,
+        "sz": "10"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 738,
+        "y": 529,
+        "sz": "8"
+      },
+      {
+        "t": "Published ABYIP 2026 Disclosure PDF",
+        "x": 338,
+        "y": 576,
+        "sz": "12"
+      },
+      {
+        "t": "Mark Reviewed",
+        "x": 888,
+        "y": 589,
+        "sz": "10"
+      },
+      {
+        "t": "LIVE",
+        "x": 726,
+        "y": 590,
+        "sz": "8"
+      },
+      {
+        "t": "Archive",
+        "x": 1012,
+        "y": 590,
+        "sz": "9"
+      },
+      {
+        "t": "D. Garcia • Today, 2:14 PM",
+        "x": 338,
+        "y": 598,
+        "sz": "10"
+      },
+      {
+        "t": "Updated Study Hub Project Progress (80%)",
+        "x": 338,
+        "y": 660,
+        "sz": "12"
+      },
+      {
+        "t": "#FB-106 • PROGRAMS",
+        "x": 888,
+        "y": 663,
+        "sz": "8"
+      },
+      {
+        "t": "ANONYMOUS",
+        "x": 1146,
+        "y": 663,
+        "sz": "8"
+      },
+      {
+        "t": "LOGGED",
+        "x": 726,
+        "y": 674,
+        "sz": "8"
+      },
+      {
+        "t": "SK Sec. • Yesterday, 4:40 PM",
+        "x": 338,
+        "y": 682,
+        "sz": "10"
+      },
+      {
+        "t": "Add weekend coding & Canva workshop",
+        "x": 888,
+        "y": 688,
+        "sz": "13"
+      },
+      {
+        "t": "Many out-of-school youth want a beginner design session next month.",
+        "x": 888,
+        "y": 710,
+        "sz": "11"
+      },
+      {
+        "t": "Responded to Youth Feedback #FB-104",
+        "x": 338,
+        "y": 744,
+        "sz": "12"
+      },
+      {
+        "t": "ROLE-BASED ACCESS",
+        "x": 40,
+        "y": 748,
+        "sz": "8"
+      },
+      {
+        "t": "RESOLVED",
+        "x": 726,
+        "y": 758,
+        "sz": "8"
+      },
+      {
+        "t": "D. Garcia • Nov 29, 10:15 AM",
+        "x": 338,
+        "y": 766,
+        "sz": "10"
+      },
+      {
+        "t": "Danielle Garcia",
+        "x": 40,
+        "y": 769,
+        "sz": "12"
+      },
+      {
+        "t": "Mark Reviewed",
+        "x": 888,
+        "y": 779,
+        "sz": "10"
+      },
+      {
+        "t": "Archive",
+        "x": 1012,
+        "y": 780,
+        "sz": "9"
+      },
+      {
+        "t": "SK Chairperson (Sample)",
+        "x": 40,
+        "y": 787,
+        "sz": "10"
+      }
+    ]
+  },
+  {
+    "name": "00 Portal Landing (Desktop) - Dark",
+    "w": 1280,
+    "h": 844,
+    "texts": [
+      {
+        "t": "diSKlose",
+        "x": 78,
+        "y": 31,
+        "sz": "16"
+      },
+      {
+        "t": "SK Admin Sign In",
+        "x": 1116,
+        "y": 39,
+        "sz": "11"
+      },
+      {
+        "t": "Overview",
+        "x": 340,
+        "y": 41,
+        "sz": "9"
+      },
+      {
+        "t": "Board",
+        "x": 412,
+        "y": 41,
+        "sz": "10"
+      },
+      {
+        "t": "Budget",
+        "x": 484,
+        "y": 41,
+        "sz": "10"
+      },
+      {
+        "t": "Projects",
+        "x": 556,
+        "y": 41,
+        "sz": "10"
+      },
+      {
+        "t": "Events",
+        "x": 628,
+        "y": 41,
+        "sz": "10"
+      },
+      {
+        "t": "Feedback",
+        "x": 700,
+        "y": 41,
+        "sz": "10"
+      },
+      {
+        "t": "EN",
+        "x": 962,
+        "y": 41,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 994,
+        "y": 41,
+        "sz": "9"
+      },
+      {
+        "t": "SK Transparency Portal",
+        "x": 78,
+        "y": 50,
+        "sz": "9"
+      },
+      {
+        "t": "2026 SK FUND UTILIZATION",
+        "x": 732,
+        "y": 114,
+        "sz": "10"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 1152,
+        "y": 116,
+        "sz": "8"
+      },
+      {
+        "t": "BRGY. SAN LORENZO RUIZ • SAN PEDRO",
+        "x": 46,
+        "y": 124,
+        "sz": "8"
+      },
+      {
+        "t": "PUBLIC PORTAL",
+        "x": 304,
+        "y": 124,
+        "sz": "8"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 576,
+        "y": 124,
+        "sz": "8"
+      },
+      {
+        "t": "PHP 1,250,000",
+        "x": 880,
+        "y": 146,
+        "sz": "22"
+      },
+      {
+        "t": "Clear SK Records for",
+        "x": 46,
+        "y": 158,
+        "sz": "42"
+      },
+      {
+        "t": "Education",
+        "x": 880,
+        "y": 182,
+        "sz": "10"
+      },
+      {
+        "t": "35%",
+        "x": 1200,
+        "y": 182,
+        "sz": "10"
+      },
+      {
+        "t": "68%",
+        "x": 734,
+        "y": 194,
+        "sz": "24"
+      },
+      {
+        "t": "Every San Lorenzo Youth.",
+        "x": 46,
+        "y": 204,
+        "sz": "42"
+      },
+      {
+        "t": "Sports & Youth",
+        "x": 880,
+        "y": 210,
+        "sz": "10"
+      },
+      {
+        "t": "25%",
+        "x": 1200,
+        "y": 210,
+        "sz": "10"
+      },
+      {
+        "t": "UTILIZED",
+        "x": 734,
+        "y": 222,
+        "sz": "8"
+      },
+      {
+        "t": "Health",
+        "x": 880,
+        "y": 238,
+        "sz": "10"
+      },
+      {
+        "t": "22%",
+        "x": 1200,
+        "y": 238,
+        "sz": "10"
+      },
+      {
+        "t": "Explore verified CBYDP, ABYIP, and SOBA filings, plain-language 10% SK budget breakdowns, community project progress, and youth feedback in one mobile-first web portal.",
+        "x": 46,
+        "y": 264,
+        "sz": "13"
+      },
+      {
+        "t": "Environment",
+        "x": 880,
+        "y": 266,
+        "sz": "10"
+      },
+      {
+        "t": "18%",
+        "x": 1200,
+        "y": 266,
+        "sz": "10"
+      },
+      {
+        "t": "ABYIP 2026",
+        "x": 726,
+        "y": 345,
+        "sz": "8"
+      },
+      {
+        "t": "KK ASSEMBLY",
+        "x": 1072,
+        "y": 345,
+        "sz": "8"
+      },
+      {
+        "t": "DEC",
+        "x": 1010,
+        "y": 348,
+        "sz": "9"
+      },
+      {
+        "t": "Open Transparency Board",
+        "x": 46,
+        "y": 350,
+        "sz": "12"
+      },
+      {
+        "t": "Submit Youth Feedback",
+        "x": 286,
+        "y": 350,
+        "sz": "12"
+      },
+      {
+        "t": "14",
+        "x": 1010,
+        "y": 362,
+        "sz": "22"
+      },
+      {
+        "t": "Q4 Youth Forum",
+        "x": 1072,
+        "y": 368,
+        "sz": "15"
+      },
+      {
+        "t": "Youth Investment",
+        "x": 726,
+        "y": 370,
+        "sz": "17"
+      },
+      {
+        "t": "CYDO & DILG Verified",
+        "x": 740,
+        "y": 412,
+        "sz": "10"
+      },
+      {
+        "t": "Brgy. Covered Court • 2:00 PM",
+        "x": 1010,
+        "y": 412,
+        "sz": "10"
+      },
+      {
+        "t": "LOGIN REQUIRED",
+        "x": 60,
+        "y": 416,
+        "sz": "8"
+      },
+      {
+        "t": "SK FUND VIA ABYIP",
+        "x": 268,
+        "y": 416,
+        "sz": "8"
+      },
+      {
+        "t": "BILINGUAL PORTAL",
+        "x": 476,
+        "y": 416,
+        "sz": "8"
+      },
+      {
+        "t": "Plain-language EN/FIL summary",
+        "x": 740,
+        "y": 430,
+        "sz": "9"
+      },
+      {
+        "t": "0",
+        "x": 60,
+        "y": 432,
+        "sz": "22"
+      },
+      {
+        "t": "10%",
+        "x": 268,
+        "y": 432,
+        "sz": "22"
+      },
+      {
+        "t": "EN / FIL",
+        "x": 476,
+        "y": 432,
+        "sz": "22"
+      },
+      {
+        "t": "Reviewed by CYDO & DILG",
+        "x": 740,
+        "y": 446,
+        "sz": "8"
+      },
+      {
+        "t": "Instant public access",
+        "x": 60,
+        "y": 464,
+        "sz": "10"
+      },
+      {
+        "t": "RA 10742 / RA 11768",
+        "x": 268,
+        "y": 464,
+        "sz": "10"
+      },
+      {
+        "t": "Plain-language view",
+        "x": 476,
+        "y": 464,
+        "sz": "10"
+      },
+      {
+        "t": "Open to Ages 15-30",
+        "x": 1010,
+        "y": 464,
+        "sz": "10"
+      },
+      {
+        "t": "Tap to open full disclosure ->",
+        "x": 726,
+        "y": 482,
+        "sz": "10"
+      },
+      {
+        "t": "PUBLIC PORTAL MODULES (NO ACCOUNT REQUIRED)",
+        "x": 20,
+        "y": 534,
+        "sz": "10"
+      },
+      {
+        "t": "PORTAL MODULES",
+        "x": 1110,
+        "y": 535,
+        "sz": "8"
+      },
+      {
+        "t": "01",
+        "x": 36,
+        "y": 580,
+        "sz": "9"
+      },
+      {
+        "t": "02",
+        "x": 287,
+        "y": 580,
+        "sz": "9"
+      },
+      {
+        "t": "03",
+        "x": 538,
+        "y": 580,
+        "sz": "9"
+      },
+      {
+        "t": "04",
+        "x": 789,
+        "y": 580,
+        "sz": "9"
+      },
+      {
+        "t": "05",
+        "x": 1040,
+        "y": 580,
+        "sz": "9"
+      },
+      {
+        "t": "PUBLIC",
+        "x": 180,
+        "y": 581,
+        "sz": "8"
+      },
+      {
+        "t": "EN / FIL",
+        "x": 425,
+        "y": 581,
+        "sz": "8"
+      },
+      {
+        "t": "12 ITEMS",
+        "x": 674,
+        "y": 581,
+        "sz": "8"
+      },
+      {
+        "t": "CALENDAR",
+        "x": 923,
+        "y": 581,
+        "sz": "8"
+      },
+      {
+        "t": "RA 10173",
+        "x": 1178,
+        "y": 581,
+        "sz": "8"
+      },
+      {
+        "t": "SK Transparency Board",
+        "x": 36,
+        "y": 608,
+        "sz": "15"
+      },
+      {
+        "t": "Simplified Budget Insights",
+        "x": 287,
+        "y": 608,
+        "sz": "14"
+      },
+      {
+        "t": "Projects & Accomplishments",
+        "x": 538,
+        "y": 608,
+        "sz": "13.5"
+      },
+      {
+        "t": "Programs & Announcements",
+        "x": 789,
+        "y": 608,
+        "sz": "13.5"
+      },
+      {
+        "t": "Youth Feedback & Suggestions",
+        "x": 1040,
+        "y": 608,
+        "sz": "13"
+      },
+      {
+        "t": "CBYDP 2024-2026",
+        "x": 48,
+        "y": 650,
+        "sz": "10"
+      },
+      {
+        "t": "Study Hub Wi-Fi (80%)",
+        "x": 550,
+        "y": 650,
+        "sz": "10"
+      },
+      {
+        "t": "\"Extend Study Hub hours on Sat...\"",
+        "x": 1050,
+        "y": 656,
+        "sz": "10"
+      },
+      {
+        "t": "Q4 KK Assembly",
+        "x": 855,
+        "y": 657,
+        "sz": "10"
+      },
+      {
+        "t": "DEC 14",
+        "x": 797,
+        "y": 659,
+        "sz": "8"
+      },
+      {
+        "t": "DILG MC 2023-068 • Posted",
+        "x": 48,
+        "y": 666,
+        "sz": "9"
+      },
+      {
+        "t": "35%",
+        "x": 301,
+        "y": 676,
+        "sz": "9"
+      },
+      {
+        "t": "25%",
+        "x": 347,
+        "y": 682,
+        "sz": "9"
+      },
+      {
+        "t": "22%",
+        "x": 393,
+        "y": 685,
+        "sz": "9"
+      },
+      {
+        "t": "18%",
+        "x": 439,
+        "y": 688,
+        "sz": "9"
+      },
+      {
+        "t": "ABYIP 2026 Plan",
+        "x": 48,
+        "y": 702,
+        "sz": "10"
+      },
+      {
+        "t": "Solar Streetlights (100%)",
+        "x": 550,
+        "y": 702,
+        "sz": "10"
+      },
+      {
+        "t": "Digital Skills Lab",
+        "x": 855,
+        "y": 709,
+        "sz": "10"
+      },
+      {
+        "t": "DEC 18",
+        "x": 797,
+        "y": 711,
+        "sz": "8"
+      },
+      {
+        "t": "ANONYMOUS MODE: ON",
+        "x": 1040,
+        "y": 714,
+        "sz": "8"
+      },
+      {
+        "t": "EDU",
+        "x": 301,
+        "y": 717,
+        "sz": "8.5"
+      },
+      {
+        "t": "SPT",
+        "x": 347,
+        "y": 717,
+        "sz": "8.5"
+      },
+      {
+        "t": "HLT",
+        "x": 393,
+        "y": 717,
+        "sz": "8.5"
+      },
+      {
+        "t": "ECO",
+        "x": 439,
+        "y": 717,
+        "sz": "8.5"
+      },
+      {
+        "t": "10% SK Fund • Active",
+        "x": 48,
+        "y": 718,
+        "sz": "9"
+      },
+      {
+        "t": "Explore Board ->",
+        "x": 36,
+        "y": 760,
+        "sz": "10"
+      },
+      {
+        "t": "View Budget ->",
+        "x": 287,
+        "y": 760,
+        "sz": "10"
+      },
+      {
+        "t": "View Projects ->",
+        "x": 538,
+        "y": 760,
+        "sz": "10"
+      },
+      {
+        "t": "See Calendar ->",
+        "x": 789,
+        "y": 760,
+        "sz": "10"
+      },
+      {
+        "t": "Send Feedback ->",
+        "x": 1040,
+        "y": 760,
+        "sz": "10"
+      },
+      {
+        "t": "diSKlose: SK Transparency Portal  •  PUP San Pedro BSIT 4-1  •  Group 4",
+        "x": 20,
+        "y": 812,
+        "sz": "10"
+      },
+      {
+        "t": "All UI figures labeled SAMPLE DATA",
+        "x": 1046,
+        "y": 812,
+        "sz": "10"
+      }
+    ]
+  },
+  {
+    "name": "01B Disclosure Detail (FIL) - Dark",
+    "w": 390,
+    "h": 844,
+    "texts": [
+      {
+        "t": "Detalye ng Ulat",
+        "x": 56,
+        "y": 22,
+        "sz": "15"
+      },
+      {
+        "t": "EN",
+        "x": 275,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 304,
+        "y": 26,
+        "sz": "9"
+      },
+      {
+        "t": "Toggled to Filipino (FIL)",
+        "x": 56,
+        "y": 40,
+        "sz": "10"
+      },
+      {
+        "t": "ABYIP • 2026",
+        "x": 30,
+        "y": 81,
+        "sz": "8"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 276,
+        "y": 81,
+        "sz": "8"
+      },
+      {
+        "t": "Taunang Plano at Badyet ng SK",
+        "x": 30,
+        "y": 106,
+        "sz": "18"
+      },
+      {
+        "t": "Brgy. San Lorenzo Ruiz • Sample Disclosure",
+        "x": 30,
+        "y": 132,
+        "sz": "11"
+      },
+      {
+        "t": "CYDO, ACCOUNTING AT DILG",
+        "x": 30,
+        "y": 165,
+        "sz": "8"
+      },
+      {
+        "t": "BUOD SA SIMPLENG SALITA",
+        "x": 30,
+        "y": 224,
+        "sz": "10"
+      },
+      {
+        "t": "Ano ang nilalaman ng ulat na ito?",
+        "x": 30,
+        "y": 246,
+        "sz": "15"
+      },
+      {
+        "t": "Ipinapakita ng Annual Barangay Youth Investment Program (ABYIP) kung paano inilalaan at ginagastos ang 10% pondo ng SK.",
+        "x": 30,
+        "y": 272,
+        "sz": "11"
+      },
+      {
+        "t": "Edukasyon (35%)",
+        "x": 42,
+        "y": 337,
+        "sz": "10"
+      },
+      {
+        "t": "Study Hub Wi-Fi upgrade at school kits",
+        "x": 154,
+        "y": 337,
+        "sz": "10"
+      },
+      {
+        "t": "Palakasan (25%)",
+        "x": 42,
+        "y": 383,
+        "sz": "10"
+      },
+      {
+        "t": "Inter-Purok Youth League at kagamitan",
+        "x": 154,
+        "y": 383,
+        "sz": "10"
+      },
+      {
+        "t": "Kalusugan (22%)",
+        "x": 42,
+        "y": 429,
+        "sz": "10"
+      },
+      {
+        "t": "Mental health talk kasama ang CHO",
+        "x": 154,
+        "y": 429,
+        "sz": "10"
+      },
+      {
+        "t": "Opisyal na Kopya ng Dokumento",
+        "x": 56,
+        "y": 504,
+        "sz": "13"
+      },
+      {
+        "t": "Naka-log sa diSKlose database (Sample Data)",
+        "x": 30,
+        "y": 530,
+        "sz": "10"
+      },
+      {
+        "t": "ABYIP_2026_SanLorenzo.pdf",
+        "x": 70,
+        "y": 572,
+        "sz": "11"
+      },
+      {
+        "t": "1.4 MB",
+        "x": 304,
+        "y": 573,
+        "sz": "10"
+      },
+      {
+        "t": "I-download ang PDF",
+        "x": 128,
+        "y": 624,
+        "sz": "12"
+      },
+      {
+        "t": "May tanong tungkol sa ulat na ito?",
+        "x": 30,
+        "y": 694,
+        "sz": "12"
+      },
+      {
+        "t": "Magpadala ng puna nang hindi kailangan ng account.",
+        "x": 30,
+        "y": 714,
+        "sz": "10"
+      },
+      {
+        "t": "Pumunta sa Youth Feedback ->",
+        "x": 30,
+        "y": 734,
+        "sz": "10"
+      },
+      {
+        "t": "Board",
+        "x": 23,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Budget",
+        "x": 94,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Projects",
+        "x": 165,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Events",
+        "x": 236,
+        "y": 809,
+        "sz": "9"
+      },
+      {
+        "t": "Feedback",
+        "x": 307,
+        "y": 809,
+        "sz": "9"
+      }
+    ]
+  },
+  {
+    "name": "06A SK Admin Sign-In (Desktop) - Dark",
+    "w": 1280,
+    "h": 844,
+    "texts": [
+      {
+        "t": "diSKlose",
+        "x": 78,
+        "y": 31,
+        "sz": "16"
+      },
+      {
+        "t": "EN",
+        "x": 962,
+        "y": 41,
+        "sz": "9"
+      },
+      {
+        "t": "FIL",
+        "x": 994,
+        "y": 41,
+        "sz": "9"
+      },
+      {
+        "t": "<- Back to Portal",
+        "x": 1080,
+        "y": 41,
+        "sz": "9"
+      },
+      {
+        "t": "SK Administrative Access",
+        "x": 78,
+        "y": 50,
+        "sz": "9"
+      },
+      {
+        "t": "HTTPS ENCRYPTED",
+        "x": 662,
+        "y": 174,
+        "sz": "8"
+      },
+      {
+        "t": "SAMPLE DATA",
+        "x": 790,
+        "y": 174,
+        "sz": "8"
+      },
+      {
+        "t": "Sign in to Admin Dashboard",
+        "x": 400,
+        "y": 230,
+        "sz": "26"
+      },
+      {
+        "t": "Access is assigned to your verified SK Council account.",
+        "x": 400,
+        "y": 266,
+        "sz": "12"
+      },
+      {
+        "t": "OFFICIAL SK USERNAME OR EMAIL",
+        "x": 400,
+        "y": 316,
+        "sz": "9"
+      },
+      {
+        "t": "sk.official@sanlorenzoruiz.gov.ph (sample)",
+        "x": 418,
+        "y": 351,
+        "sz": "13"
+      },
+      {
+        "t": "PASSWORD",
+        "x": 400,
+        "y": 406,
+        "sz": "9"
+      },
+      {
+        "t": "• • • • • • • • • • • •",
+        "x": 418,
+        "y": 441,
+        "sz": "14"
+      },
+      {
+        "t": "SHOW",
+        "x": 810,
+        "y": 444,
+        "sz": "8"
+      },
+      {
+        "t": "Role permissions apply automatically on sign-in",
+        "x": 600,
+        "y": 504,
+        "sz": "10"
+      },
+      {
+        "t": "AUTOMATIC SESSION TIMEOUT",
+        "x": 400,
+        "y": 505,
+        "sz": "8"
+      },
+      {
+        "t": "Sign In to Dashboard",
+        "x": 400,
+        "y": 569,
+        "sz": "14"
+      },
+      {
+        "t": "Are you a Youth Visitor?",
+        "x": 442,
+        "y": 642,
+        "sz": "13"
+      },
+      {
+        "t": "Public Portal ->",
+        "x": 702,
+        "y": 661,
+        "sz": "11"
+      },
+      {
+        "t": "No account needed to view disclosures, budgets, projects, or send feedback.",
+        "x": 416,
+        "y": 666,
+        "sz": "11"
+      },
+      {
+        "t": "diSKlose: SK Transparency Portal  •  PUP San Pedro BSIT 4-1  •  Group 4",
+        "x": 20,
+        "y": 812,
+        "sz": "10"
+      },
+      {
+        "t": "All UI figures labeled SAMPLE DATA",
+        "x": 1046,
+        "y": 812,
+        "sz": "10"
+      }
+    ]
+  }
+]

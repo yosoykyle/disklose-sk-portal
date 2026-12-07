@@ -1,0 +1,220 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DisclosureCategory {
+  ABYIP
+  CBYDP
+  BUDGET
+  RESOLUTION
+  PROCUREMENT
+  MEETING_MINUTES
+  PROFILING
+  PROJECT_REPORT
+  AUDIT
+}
+
+enum DisclosureStatus {
+  PUBLISHED
+  DRAFT
+  ARCHIVED
+}
+
+enum TransactionType {
+  EXPENSE
+  ALLOCATION
+}
+
+enum ProjectStatus {
+  PLANNED
+  ONGOING
+  COMPLETED
+  DELAYED
+}
+
+enum ProgramCategory {
+  SPORTS
+  EDUCATION
+  HEALTH
+  ENVIRONMENT
+  CIVIC
+  LIVELIHOOD
+  AID
+}
+
+enum ProgramStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+enum FeedbackCategory {
+  PROJECTS
+  BUDGET
+  PROGRAMS
+  OTHER
+  SUGGESTION
+  CONCERN
+  INQUIRY
+  APPRECIATION
+}
+
+enum FeedbackStatus {
+  PENDING
+  IN_REVIEW
+  RESPONDED
+  RESOLVED
+}
+
+enum AdminRole {
+  SK_CHAIRPERSON
+  SK_TREASURER
+  SK_SECRETARY
+  ADMIN
+}
+
+model Disclosure {
+  id            Int                @id @default(autoincrement())
+  referenceCode String             @unique @db.VarChar(64)
+  titleEn       String             @db.VarChar(255)
+  titleFil      String             @db.VarChar(255)
+  summaryEn     String             @db.Text
+  summaryFil    String             @db.Text
+  bodyEn        String             @db.Text
+  bodyFil       String             @db.Text
+  category      DisclosureCategory
+  fiscalYear    Int                @default(2026)
+  quarter       String             @default("Q1") @db.VarChar(16)
+  fileUrl       String?            @db.VarChar(512)
+  fileName      String?            @db.VarChar(255)
+  fileSize      String?            @db.VarChar(64)
+  verified      Boolean            @default(true)
+  verifiedBy    String?            @db.VarChar(128)
+  verifiedAt    DateTime?
+  status        DisclosureStatus   @default(PUBLISHED)
+  publishedAt   DateTime           @default(now())
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@index([category])
+  @@index([fiscalYear, quarter])
+  @@index([status, publishedAt])
+}
+
+model BudgetAllocation {
+  id              Int                 @id @default(autoincrement())
+  fiscalYear      Int                 @default(2026)
+  category        String              @db.VarChar(120)
+  allocatedAmount Float
+  utilizedAmount  Float               @default(0)
+  colorHex        String?             @db.VarChar(16)
+  description     String?             @db.Text
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  transactions    BudgetTransaction[]
+
+  @@unique([fiscalYear, category])
+  @@index([fiscalYear])
+}
+
+model BudgetTransaction {
+  id              Int              @id @default(autoincrement())
+  allocationId    Int
+  allocation      BudgetAllocation @relation(fields: [allocationId], references: [id], onDelete: Cascade)
+  title           String           @db.VarChar(255)
+  vendor          String           @db.VarChar(255)
+  amount          Float
+  type            TransactionType  @default(EXPENSE)
+  referenceNo     String           @unique @db.VarChar(64)
+  transactionDate DateTime         @default(now())
+  notes           String?          @db.Text
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([allocationId])
+  @@index([transactionDate])
+}
+
+model Project {
+  id            Int           @id @default(autoincrement())
+  title         String        @db.VarChar(255)
+  titleFil      String?       @db.VarChar(255)
+  description   String        @db.Text
+  category      String        @db.VarChar(100)
+  location      String        @db.VarChar(255)
+  status        ProjectStatus @default(ONGOING)
+  progress      Int           @default(0)
+  budget        Float
+  spent         Float         @default(0)
+  startDate     DateTime?
+  targetEndDate DateTime?
+  leadOfficial  String        @db.VarChar(128)
+  imageUrl      String?       @db.VarChar(512)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+  @@index([category])
+}
+
+model Program {
+  id              Int             @id @default(autoincrement())
+  title           String          @db.VarChar(255)
+  titleFil        String?         @db.VarChar(255)
+  description     String          @db.Text
+  category        ProgramCategory
+  eventDate       DateTime
+  endDate         DateTime?
+  timeLabel       String          @db.VarChar(64)
+  location        String          @db.VarChar(255)
+  organizer       String          @db.VarChar(128)
+  capacity        Int?
+  registeredCount Int             @default(0)
+  status          ProgramStatus   @default(UPCOMING)
+  isFeatured      Boolean         @default(false)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([eventDate])
+  @@index([category])
+  @@index([status])
+}
+
+model YouthFeedback {
+  id            Int              @id @default(autoincrement())
+  trackingCode  String           @unique @db.VarChar(32)
+  authorName    String           @default("Anonymous Youth") @db.VarChar(128)
+  authorEmail   String?          @db.VarChar(191)
+  purok         String?          @db.VarChar(64)
+  category      FeedbackCategory @default(SUGGESTION)
+  subject       String           @db.VarChar(255)
+  message       String           @db.Text
+  status        FeedbackStatus   @default(PENDING)
+  adminResponse String?          @db.Text
+  respondedBy   String?          @db.VarChar(128)
+  respondedAt   DateTime?
+  isPublic      Boolean          @default(true)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([status])
+  @@index([category])
+  @@index([isPublic, createdAt])
+}
+
+model AdminUser {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique @db.VarChar(191)
+  name         String    @db.VarChar(128)
+  role         AdminRole @default(SK_CHAIRPERSON)
+  passwordHash String    @db.VarChar(255)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}

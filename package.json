@@ -1,25 +1,40 @@
 {
-  "name": "disklose-app",
+  "name": "disklose",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@radix-ui/react-dialog": "^1.3.2",
+    "@radix-ui/react-switch": "^1.4.2",
+    "@radix-ui/react-tabs": "^1.2.2",
+    "dotenv": "^18.0.10",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
     "next": "16.5.0",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

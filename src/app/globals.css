@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #121215;
+  --surface-recessed: #0b0b0e;
+  --surface-container: #1f1f25;
+  --surface-high: #282830;
+  --primary-pink: #ff4d94;
+  --primary-container: #7a1241;
+  --on-surface: #fafafc;
+  --on-surface-variant: #b8b8c4;
+
+  --bento-bg: linear-gradient(180deg, #23232a 0%, #19191f 100%);
+  --tile-bg: linear-gradient(180deg, #26262e 0%, #1c1c22 100%);
+  --bento-border: rgba(255, 255, 255, 0.12);
+  --bento-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.14),
+    0 10px 22px rgba(0, 0, 0, 0.55);
+
+  --recessed-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --pink-pill-bg: linear-gradient(180deg, #ff78b0 0%, #d81b68 100%);
+  --pink-pill-border: rgba(255, 255, 255, 0.28);
+  --pink-pill-shadow: inset 0 2px 2px rgba(255, 194, 220, 0.55),
+    0 4px 10px rgba(255, 77, 148, 0.22);
+
+  --aura-pink-top: rgba(255, 77, 148, 0.21);
+  --aura-violet-left: rgba(124, 58, 237, 0.15);
+  --aura-pink-bottom: rgba(255, 77, 148, 0.18);
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --dot-color: rgba(255, 255, 255, 0.14);
+  --orbital-stroke: rgba(255, 77, 148, 0.22);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --surface: #f1f1f5;
+  --surface-recessed: #e2e2e9;
+  --surface-container: #fafafc;
+  --surface-high: #ffffff;
+  --primary-pink: #ff4d94;
+  --primary-container: #fce7f3;
+  --on-surface: #141418;
+  --on-surface-variant: #3f3f46;
+
+  --bento-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f8 100%);
+  --tile-bg: linear-gradient(180deg, #ffffff 0%, #f2f2f6 100%);
+  --bento-border: rgba(20, 20, 24, 0.08);
+  --bento-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(20, 20, 24, 0.08);
+
+  --recessed-shadow: inset 0 3px 5px rgba(20, 20, 24, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --pink-pill-bg: linear-gradient(180deg, #ff6ba8 0%, #d81b68 100%);
+  --pink-pill-border: rgba(255, 255, 255, 0.35);
+  --pink-pill-shadow: inset 0 2px 2px rgba(255, 194, 220, 0.65),
+    0 4px 10px rgba(255, 77, 148, 0.24);
+
+  --aura-pink-top: rgba(255, 77, 148, 0.16);
+  --aura-violet-left: rgba(139, 92, 246, 0.1);
+  --aura-pink-bottom: rgba(255, 77, 148, 0.13);
+  --grid-line: rgba(20, 20, 24, 0.055);
+  --dot-color: rgba(20, 20, 24, 0.12);
+  --orbital-stroke: rgba(255, 77, 148, 0.24);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-recessed: var(--surface-recessed);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-primary-pink: var(--primary-pink);
+  --color-primary-container: var(--primary-container);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 2.5D Neo-Skeuomorphic M3E Surfaces */
+.surface-bento {
+  background: var(--bento-bg);
+  border: 1px solid var(--bento-border);
+  box-shadow: var(--bento-shadow);
+}
+
+.surface-tile {
+  background: var(--tile-bg);
+  border: 1px solid var(--bento-border);
+  box-shadow: var(--bento-shadow);
+}
+
+.surface-recessed {
+  background: var(--surface-recessed);
+  box-shadow: var(--recessed-shadow);
+}
+
+.pill-pink-3d {
+  background: var(--pink-pill-bg);
+  border: 1px solid var(--pink-pill-border);
+  box-shadow: var(--pink-pill-shadow);
+  color: #ffffff;
+}
+
+.pill-tactile-3d {
+  background: var(--tile-bg);
+  border: 1px solid var(--bento-border);
+  box-shadow: var(--bento-shadow);
+  color: var(--on-surface);
+}
+
+.shape-asymmetric {
+  border-radius: 28px 28px 28px 8px;
+}
+
+/* 64px Architectural Grid + Halftone Micro-Texture */
+.bg-dorfic-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(circle, var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 64px 64px, 64px 64px, 16px 16px;
+}
+
+/* Crisp 64px Architectural Grid Lines (paired with interactive canvas halftone dots) */
+.bg-dorfic-arch-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px;
+}
+
+@keyframes disklose-aura-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-36px, 28px, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(24px, -18px, 0) scale(0.96);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes disklose-aura-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -24px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-20px, 34px, 0) scale(0.95);
+  }
+}
+
+@keyframes disklose-aura-drift-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, -32px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(32px, 18px, 0) scale(0.97);
+  }
+}
+
+@keyframes disklose-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes disklose-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-aura-a {
+  animation: disklose-aura-drift-a 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-aura-b {
+  animation: disklose-aura-drift-b 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-aura-c {
+  animation: disklose-aura-drift-c 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: disklose-orbit-cw 64s linear infinite;
+}
+
+.animate-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: disklose-orbit-ccw 82s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aura-a,
+  .animate-aura-b,
+  .animate-aura-c,
+  .animate-orbit-cw,
+  .animate-orbit-ccw {
+    animation: none !important;
+  }
 }
