@@ -1,35 +1,54 @@
 -- CreateSchema
 CREATE SCHEMA IF NOT EXISTS "public";
 
--- CreateEnum
-CREATE TYPE "DisclosureCategory" AS ENUM ('ABYIP', 'CBYDP', 'BUDGET', 'RESOLUTION', 'PROCUREMENT', 'MEETING_MINUTES', 'PROFILING', 'PROJECT_REPORT', 'AUDIT');
+-- CreateEnum (Idempotent)
+DO $$ BEGIN
+    CREATE TYPE "DisclosureCategory" AS ENUM ('ABYIP', 'CBYDP', 'BUDGET', 'RESOLUTION', 'PROCUREMENT', 'MEETING_MINUTES', 'PROFILING', 'PROJECT_REPORT', 'AUDIT');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "DisclosureStatus" AS ENUM ('PUBLISHED', 'DRAFT', 'ARCHIVED');
+DO $$ BEGIN
+    CREATE TYPE "DisclosureStatus" AS ENUM ('PUBLISHED', 'DRAFT', 'ARCHIVED');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "TransactionType" AS ENUM ('EXPENSE', 'ALLOCATION');
+DO $$ BEGIN
+    CREATE TYPE "TransactionType" AS ENUM ('EXPENSE', 'ALLOCATION');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "ProjectStatus" AS ENUM ('PLANNED', 'ONGOING', 'COMPLETED', 'DELAYED');
+DO $$ BEGIN
+    CREATE TYPE "ProjectStatus" AS ENUM ('PLANNED', 'ONGOING', 'COMPLETED', 'DELAYED');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "ProgramCategory" AS ENUM ('SPORTS', 'EDUCATION', 'HEALTH', 'ENVIRONMENT', 'CIVIC', 'LIVELIHOOD', 'AID');
+DO $$ BEGIN
+    CREATE TYPE "ProgramCategory" AS ENUM ('SPORTS', 'EDUCATION', 'HEALTH', 'ENVIRONMENT', 'CIVIC', 'LIVELIHOOD', 'AID');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "ProgramStatus" AS ENUM ('UPCOMING', 'ONGOING', 'COMPLETED', 'CANCELLED');
+DO $$ BEGIN
+    CREATE TYPE "ProgramStatus" AS ENUM ('UPCOMING', 'ONGOING', 'COMPLETED', 'CANCELLED');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "FeedbackCategory" AS ENUM ('PROJECTS', 'BUDGET', 'PROGRAMS', 'OTHER', 'SUGGESTION', 'CONCERN', 'INQUIRY', 'APPRECIATION');
+DO $$ BEGIN
+    CREATE TYPE "FeedbackCategory" AS ENUM ('PROJECTS', 'BUDGET', 'PROGRAMS', 'OTHER', 'SUGGESTION', 'CONCERN', 'INQUIRY', 'APPRECIATION');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "FeedbackStatus" AS ENUM ('PENDING', 'IN_REVIEW', 'RESPONDED', 'RESOLVED');
+DO $$ BEGIN
+    CREATE TYPE "FeedbackStatus" AS ENUM ('PENDING', 'IN_REVIEW', 'RESPONDED', 'RESOLVED');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateEnum
-CREATE TYPE "AdminRole" AS ENUM ('SK_CHAIRPERSON', 'SK_TREASURER', 'SK_SECRETARY', 'ADMIN');
+DO $$ BEGIN
+    CREATE TYPE "AdminRole" AS ENUM ('SK_CHAIRPERSON', 'SK_TREASURER', 'SK_SECRETARY', 'ADMIN');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
--- CreateTable
-CREATE TABLE "Disclosure" (
+-- CreateTable (Idempotent)
+CREATE TABLE IF NOT EXISTS "Disclosure" (
     "id" SERIAL NOT NULL,
     "referenceCode" VARCHAR(64) NOT NULL,
     "titleEn" VARCHAR(255) NOT NULL,
@@ -55,8 +74,7 @@ CREATE TABLE "Disclosure" (
     CONSTRAINT "Disclosure_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
-CREATE TABLE "BudgetAllocation" (
+CREATE TABLE IF NOT EXISTS "BudgetAllocation" (
     "id" SERIAL NOT NULL,
     "fiscalYear" INTEGER NOT NULL DEFAULT 2026,
     "category" VARCHAR(120) NOT NULL,
@@ -70,8 +88,7 @@ CREATE TABLE "BudgetAllocation" (
     CONSTRAINT "BudgetAllocation_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
-CREATE TABLE "BudgetTransaction" (
+CREATE TABLE IF NOT EXISTS "BudgetTransaction" (
     "id" SERIAL NOT NULL,
     "allocationId" INTEGER NOT NULL,
     "title" VARCHAR(255) NOT NULL,
@@ -87,8 +104,7 @@ CREATE TABLE "BudgetTransaction" (
     CONSTRAINT "BudgetTransaction_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
-CREATE TABLE "Project" (
+CREATE TABLE IF NOT EXISTS "Project" (
     "id" SERIAL NOT NULL,
     "title" VARCHAR(255) NOT NULL,
     "titleFil" VARCHAR(255),
@@ -109,8 +125,7 @@ CREATE TABLE "Project" (
     CONSTRAINT "Project_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
-CREATE TABLE "Program" (
+CREATE TABLE IF NOT EXISTS "Program" (
     "id" SERIAL NOT NULL,
     "title" VARCHAR(255) NOT NULL,
     "titleFil" VARCHAR(255),
@@ -131,8 +146,7 @@ CREATE TABLE "Program" (
     CONSTRAINT "Program_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
-CREATE TABLE "YouthFeedback" (
+CREATE TABLE IF NOT EXISTS "YouthFeedback" (
     "id" SERIAL NOT NULL,
     "trackingCode" VARCHAR(32) NOT NULL,
     "authorName" VARCHAR(128) NOT NULL DEFAULT 'Anonymous Youth',
@@ -152,8 +166,7 @@ CREATE TABLE "YouthFeedback" (
     CONSTRAINT "YouthFeedback_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
-CREATE TABLE "AdminUser" (
+CREATE TABLE IF NOT EXISTS "AdminUser" (
     "id" SERIAL NOT NULL,
     "email" VARCHAR(191) NOT NULL,
     "name" VARCHAR(128) NOT NULL,
@@ -167,63 +180,35 @@ CREATE TABLE "AdminUser" (
     CONSTRAINT "AdminUser_pkey" PRIMARY KEY ("id")
 );
 
--- CreateIndex
-CREATE UNIQUE INDEX "Disclosure_referenceCode_key" ON "Disclosure"("referenceCode");
+-- CreateIndex (Idempotent)
+CREATE UNIQUE INDEX IF NOT EXISTS "Disclosure_referenceCode_key" ON "Disclosure"("referenceCode");
+CREATE INDEX IF NOT EXISTS "Disclosure_category_idx" ON "Disclosure"("category");
+CREATE INDEX IF NOT EXISTS "Disclosure_fiscalYear_quarter_idx" ON "Disclosure"("fiscalYear", "quarter");
+CREATE INDEX IF NOT EXISTS "Disclosure_status_publishedAt_idx" ON "Disclosure"("status", "publishedAt");
 
--- CreateIndex
-CREATE INDEX "Disclosure_category_idx" ON "Disclosure"("category");
+CREATE INDEX IF NOT EXISTS "BudgetAllocation_fiscalYear_idx" ON "BudgetAllocation"("fiscalYear");
+CREATE UNIQUE INDEX IF NOT EXISTS "BudgetAllocation_fiscalYear_category_key" ON "BudgetAllocation"("fiscalYear", "category");
 
--- CreateIndex
-CREATE INDEX "Disclosure_fiscalYear_quarter_idx" ON "Disclosure"("fiscalYear", "quarter");
+CREATE UNIQUE INDEX IF NOT EXISTS "BudgetTransaction_referenceNo_key" ON "BudgetTransaction"("referenceNo");
+CREATE INDEX IF NOT EXISTS "BudgetTransaction_allocationId_idx" ON "BudgetTransaction"("allocationId");
+CREATE INDEX IF NOT EXISTS "BudgetTransaction_transactionDate_idx" ON "BudgetTransaction"("transactionDate");
 
--- CreateIndex
-CREATE INDEX "Disclosure_status_publishedAt_idx" ON "Disclosure"("status", "publishedAt");
+CREATE INDEX IF NOT EXISTS "Project_status_idx" ON "Project"("status");
+CREATE INDEX IF NOT EXISTS "Project_category_idx" ON "Project"("category");
 
--- CreateIndex
-CREATE INDEX "BudgetAllocation_fiscalYear_idx" ON "BudgetAllocation"("fiscalYear");
+CREATE INDEX IF NOT EXISTS "Program_eventDate_idx" ON "Program"("eventDate");
+CREATE INDEX IF NOT EXISTS "Program_category_idx" ON "Program"("category");
+CREATE INDEX IF NOT EXISTS "Program_status_idx" ON "Program"("status");
 
--- CreateIndex
-CREATE UNIQUE INDEX "BudgetAllocation_fiscalYear_category_key" ON "BudgetAllocation"("fiscalYear", "category");
+CREATE UNIQUE INDEX IF NOT EXISTS "YouthFeedback_trackingCode_key" ON "YouthFeedback"("trackingCode");
+CREATE INDEX IF NOT EXISTS "YouthFeedback_status_idx" ON "YouthFeedback"("status");
+CREATE INDEX IF NOT EXISTS "YouthFeedback_category_idx" ON "YouthFeedback"("category");
+CREATE INDEX IF NOT EXISTS "YouthFeedback_isPublic_createdAt_idx" ON "YouthFeedback"("isPublic", "createdAt");
 
--- CreateIndex
-CREATE UNIQUE INDEX "BudgetTransaction_referenceNo_key" ON "BudgetTransaction"("referenceNo");
+CREATE UNIQUE INDEX IF NOT EXISTS "AdminUser_email_key" ON "AdminUser"("email");
 
--- CreateIndex
-CREATE INDEX "BudgetTransaction_allocationId_idx" ON "BudgetTransaction"("allocationId");
-
--- CreateIndex
-CREATE INDEX "BudgetTransaction_transactionDate_idx" ON "BudgetTransaction"("transactionDate");
-
--- CreateIndex
-CREATE INDEX "Project_status_idx" ON "Project"("status");
-
--- CreateIndex
-CREATE INDEX "Project_category_idx" ON "Project"("category");
-
--- CreateIndex
-CREATE INDEX "Program_eventDate_idx" ON "Program"("eventDate");
-
--- CreateIndex
-CREATE INDEX "Program_category_idx" ON "Program"("category");
-
--- CreateIndex
-CREATE INDEX "Program_status_idx" ON "Program"("status");
-
--- CreateIndex
-CREATE UNIQUE INDEX "YouthFeedback_trackingCode_key" ON "YouthFeedback"("trackingCode");
-
--- CreateIndex
-CREATE INDEX "YouthFeedback_status_idx" ON "YouthFeedback"("status");
-
--- CreateIndex
-CREATE INDEX "YouthFeedback_category_idx" ON "YouthFeedback"("category");
-
--- CreateIndex
-CREATE INDEX "YouthFeedback_isPublic_createdAt_idx" ON "YouthFeedback"("isPublic", "createdAt");
-
--- CreateIndex
-CREATE UNIQUE INDEX "AdminUser_email_key" ON "AdminUser"("email");
-
--- AddForeignKey
-ALTER TABLE "BudgetTransaction" ADD CONSTRAINT "BudgetTransaction_allocationId_fkey" FOREIGN KEY ("allocationId") REFERENCES "BudgetAllocation"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-
+-- AddForeignKey (Idempotent)
+DO $$ BEGIN
+    ALTER TABLE "BudgetTransaction" ADD CONSTRAINT "BudgetTransaction_allocationId_fkey" FOREIGN KEY ("allocationId") REFERENCES "BudgetAllocation"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
