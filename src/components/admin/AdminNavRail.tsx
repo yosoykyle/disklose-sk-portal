@@ -154,7 +154,7 @@ export function AdminNavRail({
           </div>
 
           {/* Vertical Grabbable Liquid Glass Lens Nav */}
-          <nav className="min-h-0 flex-1 overflow-y-auto pr-0.5">
+          <nav className="no-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-1 py-0.5">
             <div
               role="tablist"
               aria-orientation="vertical"

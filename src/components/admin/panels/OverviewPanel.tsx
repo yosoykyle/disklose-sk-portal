@@ -380,7 +380,7 @@ export function OverviewPanel({
                 DATABASE CHANGE LOG (AUDIT TRAIL)
               </p>
               <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-on-surface-variant uppercase">
-                MYSQL SYNCED
+                POSTGRES SYNCED
               </span>
             </div>
 

@@ -268,16 +268,16 @@ export function AdminDashboardClient() {
         />
 
         {/* Right Main Console Area */}
-        <div className="min-w-0 flex-1 space-y-4 sm:space-y-5">
-          {/* Sticky Liquid Glass Command Bar (Unified 40px `md` Control Row) */}
-          <header className="sticky top-3 z-30 w-full">
+        <div className="min-w-0 flex-1 space-y-4 sm:space-y-5 lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col lg:gap-4 lg:space-y-0">
+          {/* Pinned Liquid Glass Command Bar (Unified 40px `md` Control Row) */}
+          <header className="sticky top-3 z-30 w-full shrink-0 lg:static">
             <GlassCard
               {...DISKLOS_GLASS_SURFACE}
               className="relative flex flex-col gap-3 rounded-[28px] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
             >
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="font-display text-xl font-extrabold tracking-tight text-on-surface sm:text-2xl">
+              <div className="flex items-center gap-2.5">
+                <h1 className="truncate font-display text-lg font-extrabold tracking-tight text-on-surface sm:text-xl xl:text-2xl">
                   {TAB_TITLES[activeTab]}
                 </h1>
                 <span className="surface-recessed inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[9.5px] font-bold tracking-wider text-primary-pink uppercase">
@@ -293,7 +293,7 @@ export function AdminDashboardClient() {
               </p>
             </div>
 
-            <div className="flex w-fit shrink-0 flex-wrap items-center gap-2.5">
+            <div className="flex w-fit shrink-0 flex-wrap items-center gap-3">
               <GlassButtonGroup
                 size="md"
                 aria-label="Dashboard quick utilities"
@@ -349,7 +349,8 @@ export function AdminDashboardClient() {
             </GlassCard>
           </header>
 
-          {/* Active Management Panel */}
+          {/* Active Management Panel (Dedicated Scroll Pane Below Command Bar on Desktop) */}
+          <div className="min-h-0 flex-1 overflow-x-hidden lg:overflow-y-auto lg:pr-1 lg:pb-6">
           {activeTab === "overview" ? (
             <OverviewPanel
               disclosures={disclosures}
@@ -399,6 +400,7 @@ export function AdminDashboardClient() {
               onConsumeExternalSelected={() => setSelectedFeedback(null)}
             />
           ) : null}
+          </div>
         </div>
       </div>
     </main>
