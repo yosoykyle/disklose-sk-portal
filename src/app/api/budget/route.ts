@@ -7,6 +7,7 @@ import type {
   TransactionType,
 } from "@/lib/types";
 import { jsonError, requireAdmin } from "@/app/api/_utils";
+import { getCurrentFiscalYear } from "@/lib/fiscal-year";
 
 function serializeTransaction(tx: {
   id: number;
@@ -33,9 +34,11 @@ function serializeTransaction(tx: {
 export async function GET(request: NextRequest) {
   try {
     const fyRaw = request.nextUrl.searchParams.get("fiscalYear");
-    const fiscalYear = fyRaw && Number.isInteger(Number(fyRaw)) ? Number(fyRaw) : 2026;
+    const explicitFy =
+      fyRaw && Number.isInteger(Number(fyRaw)) ? Number(fyRaw) : null;
+    let fiscalYear = explicitFy ?? getCurrentFiscalYear();
 
-    const allocations = await prisma.budgetAllocation.findMany({
+    let allocations = await prisma.budgetAllocation.findMany({
       where: { fiscalYear },
       include: {
         transactions: {
@@ -44,6 +47,25 @@ export async function GET(request: NextRequest) {
       },
       orderBy: { allocatedAmount: "desc" },
     });
+
+    if (explicitFy === null && allocations.length === 0) {
+      const latest = await prisma.budgetAllocation.findFirst({
+        orderBy: { fiscalYear: "desc" },
+        select: { fiscalYear: true },
+      });
+      if (latest && latest.fiscalYear !== fiscalYear) {
+        fiscalYear = latest.fiscalYear;
+        allocations = await prisma.budgetAllocation.findMany({
+          where: { fiscalYear },
+          include: {
+            transactions: {
+              orderBy: { transactionDate: "desc" },
+            },
+          },
+          orderBy: { allocatedAmount: "desc" },
+        });
+      }
+    }
 
     const recentTransactionsRows = await prisma.budgetTransaction.findMany({
       where: { allocation: { fiscalYear } },
@@ -169,7 +191,7 @@ export async function POST(request: NextRequest) {
 
     const created = await prisma.budgetAllocation.create({
       data: {
-        fiscalYear: body.fiscalYear ?? 2026,
+        fiscalYear: body.fiscalYear ?? getCurrentFiscalYear(),
         category: body.category.trim(),
         allocatedAmount: body.allocatedAmount,
         utilizedAmount: body.utilizedAmount ?? 0,

@@ -4,12 +4,16 @@ import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { Edit3, Plus, ReceiptText } from "lucide-react";
 import type { BudgetAllocationDTO, BudgetSummaryDTO } from "@/lib/types";
+import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import { AdminModal } from "@/components/admin/AdminModal";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   AdminField,
+  AdminFormSection,
+  AdminGlassSelect,
   AdminInput,
-  AdminSelect,
   AdminTextarea,
   formatPHP,
   formatShortDate,
@@ -25,6 +29,8 @@ interface BudgetPanelProps {
 }
 
 export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
+  const currentFY = useCurrentFiscalYear();
+  const activeFY = budget?.fiscalYear ?? currentFY;
   const [allocModalOpen, setAllocModalOpen] = useState(false);
   const [editingAlloc, setEditingAlloc] = useState<BudgetAllocationDTO | null>(null);
   const [allocForm, setAllocForm] = useState({
@@ -125,7 +131,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
                 colorHex: allocForm.colorHex,
               }
             : {
-                fiscalYear: budget?.fiscalYear ?? 2026,
+                fiscalYear: activeFY,
                 category: allocForm.category.trim(),
                 allocatedAmount,
                 utilizedAmount,
@@ -137,14 +143,21 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data?.error ?? "Failed to save budget allocation.");
+        const msg = data?.error ?? "Failed to save budget allocation.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
       setAllocModalOpen(false);
+      toast.success(
+        editingAlloc ? "Budget allocation updated" : "Budget allocation created",
+        { description: allocForm.category.trim() }
+      );
       await onRefresh();
     } catch {
       setError("Network error while saving budget allocation.");
+      toast.error("Network error while saving budget allocation.");
     } finally {
       setIsSaving(false);
     }
@@ -180,14 +193,18 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data?.error ?? "Failed to log disbursement.");
+        const msg = data?.error ?? "Failed to log disbursement.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
       setTxModalOpen(false);
+      toast.success("Disbursement logged", { description: txForm.title.trim() });
       await onRefresh();
     } catch {
       setError("Network error while logging disbursement.");
+      toast.error("Network error while logging disbursement.");
     } finally {
       setIsSaving(false);
     }
@@ -209,7 +226,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
             />
             <div>
               <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary-pink uppercase tabular-nums">
-                TOTAL 10% SK FUND ALLOCATION • FY {budget?.fiscalYear ?? 2026}
+                TOTAL 10% SK FUND ALLOCATION • FY {activeFY}
               </p>
               <p className="mt-1 font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl tabular-nums">
                 {formatPHP(budget?.totalAllocated ?? 0)}
@@ -383,54 +400,56 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
         maxWidthClass="max-w-lg"
       >
         <form onSubmit={handleSaveAllocation} className="space-y-4">
-          <AdminField id="alloc-cat" label="Category Name" required>
-            <AdminInput
-              id="alloc-cat"
-              required
-              value={allocForm.category}
-              onChange={(e) => setAllocForm({ ...allocForm, category: e.target.value })}
-              placeholder="Education, Sports & Youth, Health…"
-            />
-          </AdminField>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="alloc-cap" label="Allocated Amount (PHP)" required>
+          <AdminFormSection title="Category & Amounts">
+            <AdminField id="alloc-cat" label="Category Name" required>
               <AdminInput
-                id="alloc-cap"
-                type="number"
+                id="alloc-cat"
                 required
-                min={1}
-                value={allocForm.allocatedAmount}
-                onChange={(e) =>
-                  setAllocForm({ ...allocForm, allocatedAmount: e.target.value })
-                }
+                value={allocForm.category}
+                onChange={(e) => setAllocForm({ ...allocForm, category: e.target.value })}
+                placeholder="Education, Sports & Youth, Health…"
               />
             </AdminField>
 
-            <AdminField id="alloc-spent" label="Utilized Amount (PHP)">
-              <AdminInput
-                id="alloc-spent"
-                type="number"
-                min={0}
-                value={allocForm.utilizedAmount}
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="alloc-cap" label="Allocated Amount (PHP)" required>
+                <AdminInput
+                  id="alloc-cap"
+                  type="number"
+                  required
+                  min={1}
+                  value={allocForm.allocatedAmount}
+                  onChange={(e) =>
+                    setAllocForm({ ...allocForm, allocatedAmount: e.target.value })
+                  }
+                />
+              </AdminField>
+
+              <AdminField id="alloc-spent" label="Utilized Amount (PHP)">
+                <AdminInput
+                  id="alloc-spent"
+                  type="number"
+                  min={0}
+                  value={allocForm.utilizedAmount}
+                  onChange={(e) =>
+                    setAllocForm({ ...allocForm, utilizedAmount: e.target.value })
+                  }
+                />
+              </AdminField>
+            </div>
+
+            <AdminField id="alloc-desc" label="Plain-Language Description">
+              <AdminTextarea
+                id="alloc-desc"
+                rows={3}
+                value={allocForm.description}
                 onChange={(e) =>
-                  setAllocForm({ ...allocForm, utilizedAmount: e.target.value })
+                  setAllocForm({ ...allocForm, description: e.target.value })
                 }
+                placeholder="Explain what youth programs this budget funds…"
               />
             </AdminField>
-          </div>
-
-          <AdminField id="alloc-desc" label="Plain-Language Description">
-            <AdminTextarea
-              id="alloc-desc"
-              rows={3}
-              value={allocForm.description}
-              onChange={(e) =>
-                setAllocForm({ ...allocForm, description: e.target.value })
-              }
-              placeholder="Explain what youth programs this budget funds…"
-            />
-          </AdminField>
+          </AdminFormSection>
 
           {error ? (
             <p role="alert" aria-live="polite" className="text-xs font-semibold text-primary-pink">
@@ -438,21 +457,24 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
             </p>
           ) : null}
 
-          <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
+          <div className="flex justify-end gap-2.5 pt-1">
+            <GlassButton
+              size="md"
+              material="tinted"
               onClick={() => setAllocModalOpen(false)}
-              className="pill-tactile-3d cursor-pointer rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase"
+              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="submit"
+              size="md"
+              material="tinted"
               disabled={isSaving}
-              className="pill-pink-3d cursor-pointer rounded-full px-6 py-2.5 font-mono text-xs font-bold uppercase disabled:opacity-50"
+              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Saving…" : "Save Allocation"}
-            </button>
+            </GlassButton>
           </div>
         </form>
       </AdminModal>
@@ -467,61 +489,59 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
         maxWidthClass="max-w-lg"
       >
         <form onSubmit={handleSaveTransaction} className="space-y-4">
-          <AdminField id="tx-cat" label="Budget Category" required>
-            <AdminSelect
-              id="tx-cat"
+          <AdminFormSection title="Voucher Details">
+            <AdminGlassSelect
+              label="Budget Category *"
               value={txForm.allocationId}
-              onChange={(e) => setTxForm({ ...txForm, allocationId: e.target.value })}
-            >
-              {(budget?.categories ?? []).map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.category} ({formatPHP(cat.allocatedAmount)})
-                </option>
-              ))}
-            </AdminSelect>
-          </AdminField>
-
-          <AdminField id="tx-title" label="Expense / Voucher Title" required>
-            <AdminInput
-              id="tx-title"
-              required
-              value={txForm.title}
-              onChange={(e) => setTxForm({ ...txForm, title: e.target.value })}
-              placeholder="Study Hub Fiber Internet & Routers…"
+              onValueChange={(val) => setTxForm({ ...txForm, allocationId: val })}
+              options={(budget?.categories ?? []).map((cat) => ({
+                value: String(cat.id),
+                label: `${cat.category} (${formatPHP(cat.allocatedAmount)})`,
+              }))}
             />
-          </AdminField>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="tx-amount" label="Amount (PHP)" required>
+            <AdminField id="tx-title" label="Expense / Voucher Title" required>
               <AdminInput
-                id="tx-amount"
-                type="number"
+                id="tx-title"
                 required
-                min={1}
-                value={txForm.amount}
-                onChange={(e) => setTxForm({ ...txForm, amount: e.target.value })}
+                value={txForm.title}
+                onChange={(e) => setTxForm({ ...txForm, title: e.target.value })}
+                placeholder="Study Hub Fiber Internet & Routers…"
               />
             </AdminField>
 
-            <AdminField id="tx-ref" label="Voucher No." hint="Auto if blank">
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="tx-amount" label="Amount (PHP)" required>
+                <AdminInput
+                  id="tx-amount"
+                  type="number"
+                  required
+                  min={1}
+                  value={txForm.amount}
+                  onChange={(e) => setTxForm({ ...txForm, amount: e.target.value })}
+                />
+              </AdminField>
+
+              <AdminField id="tx-ref" label="Voucher No." hint="Auto if blank">
+                <AdminInput
+                  id="tx-ref"
+                  value={txForm.referenceNo}
+                  onChange={(e) => setTxForm({ ...txForm, referenceNo: e.target.value })}
+                  placeholder={`DV-${activeFY}-0142…`}
+                  spellCheck={false}
+                />
+              </AdminField>
+            </div>
+
+            <AdminField id="tx-vendor" label="Payee / Vendor">
               <AdminInput
-                id="tx-ref"
-                value={txForm.referenceNo}
-                onChange={(e) => setTxForm({ ...txForm, referenceNo: e.target.value })}
-                placeholder="DV-2026-0142…"
-                spellCheck={false}
+                id="tx-vendor"
+                value={txForm.vendor}
+                onChange={(e) => setTxForm({ ...txForm, vendor: e.target.value })}
+                placeholder="San Pedro Tech Supplies…"
               />
             </AdminField>
-          </div>
-
-          <AdminField id="tx-vendor" label="Payee / Vendor">
-            <AdminInput
-              id="tx-vendor"
-              value={txForm.vendor}
-              onChange={(e) => setTxForm({ ...txForm, vendor: e.target.value })}
-              placeholder="San Pedro Tech Supplies…"
-            />
-          </AdminField>
+          </AdminFormSection>
 
           {error ? (
             <p role="alert" aria-live="polite" className="text-xs font-semibold text-primary-pink">
@@ -529,21 +549,24 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
             </p>
           ) : null}
 
-          <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
+          <div className="flex justify-end gap-2.5 pt-1">
+            <GlassButton
+              size="md"
+              material="tinted"
               onClick={() => setTxModalOpen(false)}
-              className="pill-tactile-3d cursor-pointer rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase"
+              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="submit"
+              size="md"
+              material="tinted"
               disabled={isSaving}
-              className="pill-pink-3d cursor-pointer rounded-full px-6 py-2.5 font-mono text-xs font-bold uppercase disabled:opacity-50"
+              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Logging…" : "Record Expense"}
-            </button>
+            </GlassButton>
           </div>
         </form>
       </AdminModal>

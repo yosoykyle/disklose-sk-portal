@@ -1,9 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "motion/react";
-import { Loader2, RefreshCw, Upload } from "lucide-react";
+import { ExternalLink, Loader2, RefreshCw, Upload } from "lucide-react";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from "@/components/liquid-glass/glass-button-group";
+import { toast } from "@/components/liquid-glass/glass-toast";
+import {
+  DISKLOS_GLASS_SURFACE,
+  navigateWithSweep,
+  runWithSweep,
+} from "@/lib/disklose-glass";
+import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
 import type {
   AdminUserDTO,
   BudgetSummaryDTO,
@@ -59,6 +73,7 @@ function formatRoleLabel(role: string): string {
 export function AdminDashboardClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const currentFY = useCurrentFiscalYear();
 
   const initialTabParam = searchParams.get("tab") as AdminTabId | null;
   const [activeTab, setActiveTab] = useState<AdminTabId>(
@@ -71,7 +86,6 @@ export function AdminDashboardClient() {
   const [authChecking, setAuthChecking] = useState(true);
   const [isLoadingData, setIsLoadingData] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const [disclosures, setDisclosures] = useState<DisclosureDTO[]>([]);
   const [budget, setBudget] = useState<BudgetSummaryDTO | null>(null);
@@ -93,7 +107,7 @@ export function AdminDashboardClient() {
     try {
       const [discRes, budgetRes, projRes, progRes, fbRes] = await Promise.all([
         fetch("/api/disclosures?status=ALL", { credentials: "include" }),
-        fetch("/api/budget?fiscalYear=2026", { credentials: "include" }),
+        fetch("/api/budget", { credentials: "include" }),
         fetch("/api/projects", { credentials: "include" }),
         fetch("/api/programs", { credentials: "include" }),
         fetch("/api/feedback", { credentials: "include" }),
@@ -194,8 +208,12 @@ export function AdminDashboardClient() {
       body: JSON.stringify({ status: nextStatus }),
     });
     if (res.ok) {
-      setStatusMessage(`Marked #${item.trackingCode} as ${nextStatus.toLowerCase()}.`);
+      toast.success(`Updated #${item.trackingCode}`, {
+        description: `Status changed to ${nextStatus.replace("_", " ").toLowerCase()}.`,
+      });
       await fetchAllData();
+    } else {
+      toast.error(`Could not update #${item.trackingCode}`);
     }
   };
 
@@ -223,7 +241,7 @@ export function AdminDashboardClient() {
     <main className="relative min-h-screen overflow-x-clip px-3.5 py-4 sm:px-6 lg:px-8 lg:py-5">
       <AmbientBackdrop />
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-4 lg:flex-row lg:items-start lg:gap-5">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 lg:flex-row lg:items-start lg:gap-5">
         {/* Left Tactile Nav Rail */}
         <AdminNavRail
           activeTab={activeTab}
@@ -251,19 +269,23 @@ export function AdminDashboardClient() {
 
         {/* Right Main Console Area */}
         <div className="min-w-0 flex-1 space-y-4 sm:space-y-5">
-          {/* Sticky Top Status Bar (Apple HIG compact density) */}
-          <header className="surface-bento sticky top-3 z-30 flex flex-col gap-3 rounded-[24px] px-4 py-3.5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:rounded-[26px] sm:px-5 sm:py-4">
+          {/* Sticky Liquid Glass Command Bar (Unified 40px `md` Control Row) */}
+          <header className="sticky top-3 z-30 w-full">
+            <GlassCard
+              {...DISKLOS_GLASS_SURFACE}
+              className="relative flex flex-col gap-3 rounded-[28px] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+            >
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="font-display text-xl font-extrabold tracking-tight text-on-surface sm:text-2xl">
                   {TAB_TITLES[activeTab]}
                 </h1>
-                <span className="surface-recessed inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-primary-pink uppercase">
+                <span className="surface-recessed inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[9.5px] font-bold tracking-wider text-primary-pink uppercase">
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-primary-pink"
                     aria-hidden="true"
                   />
-                  LIVE MYSQL
+                  FY {budget?.fiscalYear ?? currentFY}
                 </span>
               </div>
               <p className="mt-0.5 truncate text-xs font-medium text-on-surface-variant">
@@ -271,51 +293,61 @@ export function AdminDashboardClient() {
               </p>
             </div>
 
-            <div className="flex w-fit shrink-0 flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={fetchAllData}
-                disabled={isLoadingData}
-                aria-label="Refresh live database records"
-                className="pill-tactile-3d inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-transform hover:text-primary-pink active:translate-y-0.5 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary-pink"
+            <div className="flex w-fit shrink-0 flex-wrap items-center gap-2.5">
+              <GlassButtonGroup
+                size="md"
+                aria-label="Dashboard quick utilities"
+                className="border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
               >
-                <RefreshCw
-                  className={`h-4 w-4 ${isLoadingData ? "animate-spin text-primary-pink" : ""}`}
-                  aria-hidden="true"
-                />
-              </button>
+                <GlassButtonGroupItem
+                  reveal="Refresh"
+                  onClick={(e) => {
+                    void runWithSweep(e.currentTarget, () =>
+                      fetchAllData().then(() =>
+                        toast.info("Records refreshed", {
+                          description: "Synced with live transparency database.",
+                        })
+                      )
+                    );
+                  }}
+                  disabled={isLoadingData}
+                >
+                  <RefreshCw
+                    className={`h-4 w-4 ${isLoadingData ? "animate-spin text-primary-pink" : ""}`}
+                    aria-hidden="true"
+                  />
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem asChild>
+                  <Link
+                    href="/"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      navigateWithSweep(router, "/", e.currentTarget, "center");
+                    }}
+                    aria-label="Open Public Portal"
+                  >
+                    <ExternalLink className="h-4 w-4 text-primary-pink" aria-hidden="true" />
+                  </Link>
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
 
               <ThemeToggle />
 
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.96, y: 1 }}
+              <GlassButton
+                size="md"
+                material="tinted"
+                icon={<Upload className="h-4 w-4" aria-hidden="true" />}
+                iconPosition="start"
                 onClick={() => handleOpenNewDisclosure("ABYIP")}
-                className="pill-pink-3d inline-flex w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-bold tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+                className="bg-[#FF4D94] font-display text-xs font-bold tracking-wide text-white"
               >
-                <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Upload Document</span>
-              </motion.button>
+                Upload Document
+              </GlassButton>
             </div>
+            </GlassCard>
           </header>
-
-          {/* Live Status Toast */}
-          {statusMessage ? (
-            <div
-              role="status"
-              aria-live="polite"
-              className="surface-tile flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs font-semibold text-on-surface"
-            >
-              <span>{statusMessage}</span>
-              <button
-                type="button"
-                onClick={() => setStatusMessage(null)}
-                className="cursor-pointer font-mono text-[10px] font-bold text-primary-pink uppercase"
-              >
-                Dismiss
-              </button>
-            </div>
-          ) : null}
 
           {/* Active Management Panel */}
           {activeTab === "overview" ? (

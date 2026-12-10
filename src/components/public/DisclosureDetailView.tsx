@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,8 +24,18 @@ import {
   formatDate,
   type PublicDisclosure,
 } from "@/components/public/api";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { toast } from "@/components/liquid-glass/glass-toast";
+import {
+  DISKLOS_GLASS_SURFACE,
+  navigateWithSweep,
+} from "@/lib/disklose-glass";
+import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
 
 export function DisclosureDetailView({ id }: { id: string }) {
+  const router = useRouter();
+  const currentFY = useCurrentFiscalYear();
   const [doc, setDoc] = useState<PublicDisclosure | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -69,7 +80,10 @@ export function DisclosureDetailView({ id }: { id: string }) {
   if (notFound || !doc) {
     return (
       <div className="mx-auto max-w-2xl">
-        <BentoCard padding="lg" className="space-y-4 text-center">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative space-y-4 rounded-[28px] p-4 text-center sm:p-6"
+        >
           <p className="font-mono text-xs font-bold tracking-widest text-primary-pink uppercase">
             404 // NOT FOUND
           </p>
@@ -85,7 +99,7 @@ export function DisclosureDetailView({ id }: { id: string }) {
               <span>Back to Transparency Board</span>
             </PillButton>
           </div>
-        </BentoCard>
+        </GlassCard>
       </div>
     );
   }
@@ -106,6 +120,11 @@ export function DisclosureDetailView({ id }: { id: string }) {
         <div className="flex items-center gap-3">
           <Link
             href="/transparency"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              navigateWithSweep(router, "/transparency", e.currentTarget, "center");
+            }}
             aria-label="Back to Transparency Board"
             className="pill-tactile-3d flex h-10 w-10 items-center justify-center rounded-full text-on-surface transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
           >
@@ -124,11 +143,14 @@ export function DisclosureDetailView({ id }: { id: string }) {
         <LanguageToggle value={lang} onChange={setLang} />
       </div>
 
-      {/* Document Header Bento Card */}
-      <BentoCard padding="lg" className="space-y-4">
+      {/* Document Header Liquid Glass Card */}
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative space-y-4 rounded-[28px] p-4 sm:p-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="pill-pink-3d rounded-full px-3 py-1 font-mono text-[10px] font-bold tracking-wider uppercase tabular-nums">
-            {doc.category} • {doc.fiscalYear ?? 2026}
+            {doc.category} • {doc.fiscalYear ?? currentFY}
           </span>
           <span className="surface-recessed rounded-full px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-on-surface-variant uppercase tabular-nums">
             {doc.referenceCode}
@@ -148,12 +170,15 @@ export function DisclosureDetailView({ id }: { id: string }) {
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{doc.verifiedBy}</span>
         </div>
-      </BentoCard>
+      </GlassCard>
 
       {/* 2-Column Desktop: Summary Left + Sticky Document Copy & Feedback Sidebar Right */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Plain-Language Summary Card */}
-        <BentoCard padding="lg" className="space-y-4 lg:col-span-7">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative space-y-4 rounded-[28px] p-4 sm:p-6 lg:col-span-7"
+        >
           <div>
             <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-primary-pink uppercase">
               {isFil ? "BUOD SA SIMPLENG SALITA" : "PLAIN-LANGUAGE SUMMARY"}
@@ -195,7 +220,7 @@ export function DisclosureDetailView({ id }: { id: string }) {
               })}
             </div>
           )}
-        </BentoCard>
+        </GlassCard>
 
         {/* Sticky Sidebar: Official Document Copy + Youth Feedback Callout */}
         <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
@@ -229,24 +254,39 @@ export function DisclosureDetailView({ id }: { id: string }) {
                 </span>
               </div>
               <span className="shrink-0 font-mono text-[11px] font-bold text-on-surface-variant tabular-nums">
-                {doc.fileSize ?? "1.4 MB"}
+                {doc.fileSize ?? "PDF"}
               </span>
             </TactileTile>
 
-            <a
-              href={`/api/disclosures/${encodeURIComponent(doc.id)}/pdf?lang=${lang}`}
-              download={`${doc.referenceCode.replace(/\s+/g, "_")}-${lang}.pdf`}
-              className="pill-pink-3d flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-3 font-mono text-xs font-bold tracking-wider text-white uppercase transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink touch-manipulation sm:text-sm"
+            <GlassButton
+              asChild
+              size="lg"
+              material="tinted"
+              icon={<Download className="h-4 w-4" aria-hidden="true" />}
+              iconPosition="start"
+              className="w-full bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase sm:text-sm"
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>{isFil ? "I-download ang PDF" : "Download Official PDF"}</span>
-            </a>
+              <a
+                href={`/api/disclosures/${encodeURIComponent(doc.id)}/pdf?lang=${lang}`}
+                download={`${doc.referenceCode.replace(/\s+/g, "_")}-${lang}.pdf`}
+                onClick={() =>
+                  toast.info(
+                    isFil
+                      ? "Dina-download ang opisyal na PDF…"
+                      : "Downloading official PDF…",
+                    { description: doc.referenceCode }
+                  )
+                }
+              >
+                {isFil ? "I-download ang PDF" : "Download Official PDF"}
+              </a>
+            </GlassButton>
           </BentoCard>
 
-          {/* Youth Feedback Callout — Raised Card per Penpot 01B */}
-          <BentoCard
-            padding="md"
-            className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-start"
+          {/* Youth Feedback Callout — Liquid Glass Card */}
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative flex flex-col items-start justify-between gap-4 rounded-[28px] p-4 sm:flex-row sm:items-center sm:p-5 lg:flex-col lg:items-start"
           >
             <div className="flex items-start gap-3">
               <MessageSquareHeart className="mt-0.5 h-5 w-5 shrink-0 text-primary-pink" aria-hidden="true" />
@@ -258,20 +298,25 @@ export function DisclosureDetailView({ id }: { id: string }) {
                 </p>
                 <p className="text-xs text-on-surface-variant">
                   {isFil
-                    ? "Magpadala ng puna nang hindi kailangan ng account."
-                    : "Send feedback to the SK Council with zero account required."}
+                    ? "Magpadala ng tanong o mungkahi nang direkta sa SK Council."
+                    : "Send a question or comment directly to the SK Council."}
                 </p>
               </div>
             </div>
 
             <Link
               href="/feedback"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                navigateWithSweep(router, "/feedback", e.currentTarget, "center");
+              }}
               className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-primary-pink uppercase hover:underline"
             >
               <span>{isFil ? "Pumunta sa Youth Feedback" : "Go to Youth Feedback"}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-          </BentoCard>
+          </GlassCard>
         </div>
       </div>
     </div>

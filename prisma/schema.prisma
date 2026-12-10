@@ -96,6 +96,7 @@ model Disclosure {
   verified      Boolean            @default(true)
   verifiedBy    String?            @db.VarChar(128)
   verifiedAt    DateTime?
+  isFeatured    Boolean            @default(false)
   status        DisclosureStatus   @default(PUBLISHED)
   publishedAt   DateTime           @default(now())
   createdAt     DateTime           @default(now())
@@ -175,14 +176,28 @@ model Program {
   organizer       String          @db.VarChar(128)
   capacity        Int?
   registeredCount Int             @default(0)
-  status          ProgramStatus   @default(UPCOMING)
-  isFeatured      Boolean         @default(false)
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  status          ProgramStatus         @default(UPCOMING)
+  isFeatured      Boolean               @default(false)
+  registrations   ProgramRegistration[]
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
 
   @@index([eventDate])
   @@index([category])
   @@index([status])
+}
+
+model ProgramRegistration {
+  id           Int      @id @default(autoincrement())
+  programId    Int
+  program      Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  fullName     String   @db.VarChar(128)
+  age          Int
+  purok        String   @db.VarChar(64)
+  contactEmail String?  @db.VarChar(191)
+  createdAt    DateTime @default(now())
+
+  @@index([programId, createdAt])
 }
 
 model YouthFeedback {

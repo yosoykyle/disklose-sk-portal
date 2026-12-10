@@ -7,6 +7,7 @@ import type {
   DisclosureStatus,
 } from "@/lib/types";
 import { jsonError, requireAdmin } from "@/app/api/_utils";
+import { getCurrentFiscalYear } from "@/lib/fiscal-year";
 
 function serializeDisclosure(row: {
   id: number;
@@ -26,6 +27,7 @@ function serializeDisclosure(row: {
   verified: boolean;
   verifiedBy: string | null;
   verifiedAt: Date | null;
+  isFeatured: boolean;
   status: string;
   publishedAt: Date;
   createdAt: Date;
@@ -78,7 +80,7 @@ export async function GET(request: NextRequest) {
 
     const rows = await prisma.disclosure.findMany({
       where,
-      orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+      orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }, { id: "desc" }],
     });
 
     const items = rows.map(serializeDisclosure);
@@ -106,6 +108,14 @@ export async function POST(request: NextRequest) {
       body.referenceCode?.trim() ||
       `SK-${body.category.slice(0, 3)}-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`;
 
+    const isFeatured = Boolean(body.isFeatured);
+    if (isFeatured) {
+      await prisma.disclosure.updateMany({
+        where: { isFeatured: true },
+        data: { isFeatured: false },
+      });
+    }
+
     const created = await prisma.disclosure.create({
       data: {
         referenceCode,
@@ -116,7 +126,7 @@ export async function POST(request: NextRequest) {
         bodyEn: body.bodyEn?.trim() || body.summaryEn.trim(),
         bodyFil: body.bodyFil?.trim() || body.summaryFil?.trim() || body.summaryEn.trim(),
         category: body.category,
-        fiscalYear: body.fiscalYear ?? 2026,
+        fiscalYear: body.fiscalYear ?? getCurrentFiscalYear(),
         quarter: body.quarter?.trim() || "Q4",
         fileUrl: body.fileUrl ?? null,
         fileName: body.fileName ?? null,
@@ -124,6 +134,7 @@ export async function POST(request: NextRequest) {
         verified: body.verified ?? true,
         verifiedBy: body.verifiedBy ?? auth.session.name,
         verifiedAt: body.verified === false ? null : new Date(),
+        isFeatured,
         status: body.status ?? "PUBLISHED",
         publishedAt: body.publishedAt ? new Date(body.publishedAt) : new Date(),
       },

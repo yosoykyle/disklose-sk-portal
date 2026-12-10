@@ -20,6 +20,7 @@ import type {
   ProjectDTO,
   YouthFeedbackDTO,
 } from "@/lib/types";
+import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import type { AdminTabId } from "@/components/admin/AdminNavRail";
 import { formatPHP, formatShortDate } from "@/components/admin/AdminFormFields";
@@ -58,6 +59,8 @@ export function OverviewPanel({
   onQuickModerateFeedback,
   onOpenFeedbackModal,
 }: OverviewPanelProps) {
+  const currentFY = useCurrentFiscalYear();
+  const activeFY = budget?.fiscalYear ?? currentFY;
   const [quickCategory, setQuickCategory] = useState<DisclosureCategory>("ABYIP");
   const [moderatingId, setModeratingId] = useState<number | null>(null);
 
@@ -144,7 +147,7 @@ export function OverviewPanel({
               PUBLISHED DOCS
             </span>
             <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase">
-              LIVE DB
+              FY {activeFY}
             </span>
           </div>
 
@@ -268,7 +271,7 @@ export function OverviewPanel({
               10% SK FUND
             </span>
             <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase tabular-nums">
-              FY {budget?.fiscalYear ?? 2026}
+              FY {activeFY}
             </span>
           </div>
 
@@ -346,7 +349,7 @@ export function OverviewPanel({
                   }
                   className="surface-recessed w-fit shrink-0 rounded-full bg-surface-recessed px-3.5 py-1.5 font-mono text-base font-bold tracking-wider text-on-surface uppercase focus-visible:outline-2 focus-visible:outline-primary-pink sm:text-[10px]"
                 >
-                  <option value="ABYIP">Category: ABYIP 2026</option>
+                  <option value="ABYIP">Category: ABYIP {activeFY}</option>
                   <option value="CBYDP">Category: CBYDP</option>
                   <option value="RESOLUTION">Category: Resolution</option>
                   <option value="BUDGET">Category: Financial Report</option>

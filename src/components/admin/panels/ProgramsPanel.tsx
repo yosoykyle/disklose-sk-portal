@@ -14,10 +14,18 @@ import {
 } from "lucide-react";
 import type { ProgramCategory, ProgramDTO, ProgramStatus } from "@/lib/types";
 import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from "@/components/liquid-glass/glass-button-group";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   AdminField,
+  AdminFormSection,
+  AdminGlassSelect,
   AdminInput,
-  AdminSelect,
   AdminSwitchField,
   AdminTextarea,
   formatShortDate,
@@ -68,6 +76,49 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
   const [error, setError] = useState<string | null>(null);
   const [deletingItem, setDeletingItem] = useState<ProgramDTO | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const [rosterProgram, setRosterProgram] = useState<ProgramDTO | null>(null);
+  const [rosterItems, setRosterItems] = useState<
+    Array<{
+      id: number;
+      fullName: string;
+      age: number;
+      purok: string;
+      contactEmail: string | null;
+      createdAt: string;
+    }>
+  >([]);
+  const [loadingRoster, setLoadingRoster] = useState(false);
+
+  const openRoster = async (prog: ProgramDTO) => {
+    setRosterProgram(prog);
+    setRosterItems([]);
+    setLoadingRoster(true);
+    try {
+      const res = await fetch(`/api/programs/${prog.id}/register`, {
+        credentials: "include",
+      });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          items?: Array<{
+            id: number;
+            fullName: string;
+            age: number;
+            purok: string;
+            contactEmail: string | null;
+            createdAt: string;
+          }>;
+        };
+        setRosterItems(json.items ?? []);
+      } else {
+        toast.error("Unable to load attendee roster.");
+      }
+    } catch {
+      toast.error("Network error while loading attendee roster.");
+    } finally {
+      setLoadingRoster(false);
+    }
+  };
 
   const openCreate = () => {
     setEditing(null);
@@ -147,14 +198,20 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data?.error ?? "Unable to save program.");
+        const msg = data?.error ?? "Unable to save program.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
       setModalOpen(false);
+      toast.success(editing ? "Program updated" : "Program scheduled", {
+        description: form.title.trim(),
+      });
       await onRefresh();
     } catch {
       setError("Network error while saving program.");
+      toast.error("Network error while saving program.");
     } finally {
       setIsSaving(false);
     }
@@ -169,8 +226,11 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
         credentials: "include",
       });
       if (res.ok) {
+        toast.success("Program deleted", { description: deletingItem.title });
         setDeletingItem(null);
         await onRefresh();
+      } else {
+        toast.error("Unable to delete program.");
       }
     } finally {
       setIsDeleting(false);
@@ -261,24 +321,32 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
+              <GlassButtonGroup
+                size="sm"
+                aria-label={`Actions for ${prog.title}`}
+                className="shrink-0 border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
+              >
+                <GlassButtonGroupItem
+                  reveal="Roster"
+                  onClick={() => void openRoster(prog)}
+                >
+                  <Users className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
+                  reveal="Edit"
                   onClick={() => openEdit(prog)}
-                  className="pill-tactile-3d inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold uppercase focus-visible:outline-2 focus-visible:outline-primary-pink"
                 >
                   <Edit3 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
-                  <span>Edit</span>
-                </button>
-                <button
-                  type="button"
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
+                  reveal="Delete"
                   onClick={() => setDeletingItem(prog)}
-                  aria-label={`Delete ${prog.title}`}
-                  className="pill-tactile-3d inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant hover:text-primary-pink focus-visible:outline-2 focus-visible:outline-primary-pink"
                 >
-                  <Trash2 className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+                  <Trash2 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
             </article>
           ))}
         </div>
@@ -292,116 +360,106 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
         title={editing ? "Edit Youth Program" : "Schedule Youth Program"}
       >
         <form onSubmit={handleSave} className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="prog-title" label="Program Title" required>
-              <AdminInput
-                id="prog-title"
-                required
-                value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
-                placeholder="Q4 Youth Forum & Budget Consultation…"
-              />
-            </AdminField>
+          <AdminFormSection title="Program Details">
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="prog-title" label="Program Title" required>
+                <AdminInput
+                  id="prog-title"
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  placeholder="Q4 Youth Forum & Budget Consultation…"
+                />
+              </AdminField>
 
-            <AdminField id="prog-cat" label="Category">
-              <AdminSelect
-                id="prog-cat"
+              <AdminGlassSelect
+                label="Category"
                 value={form.category}
-                onChange={(e) =>
-                  setForm({ ...form, category: e.target.value as ProgramCategory })
+                onValueChange={(val) =>
+                  setForm({ ...form, category: val as ProgramCategory })
                 }
-              >
-                {PROGRAM_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </AdminSelect>
-            </AdminField>
-          </div>
+                options={PROGRAM_CATEGORIES.map((c) => ({ value: c, label: c }))}
+              />
+            </div>
 
-          <AdminField id="prog-desc" label="Description">
-            <AdminTextarea
-              id="prog-desc"
-              rows={3}
-              value={form.description}
-              onChange={(e) => setForm({ ...form, description: e.target.value })}
-              placeholder="Event agenda, eligibility (ages 15-30), and registration notes…"
-            />
-          </AdminField>
-
-          <div className="grid gap-4 sm:grid-cols-3">
-            <AdminField id="prog-date" label="Event Date" required>
-              <AdminInput
-                id="prog-date"
-                type="date"
-                required
-                value={form.eventDate}
-                onChange={(e) => setForm({ ...form, eventDate: e.target.value })}
+            <AdminField id="prog-desc" label="Description">
+              <AdminTextarea
+                id="prog-desc"
+                rows={3}
+                value={form.description}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                placeholder="Event agenda, eligibility (ages 15-30), and registration notes…"
               />
             </AdminField>
-            <AdminField id="prog-time" label="Time Label">
-              <AdminInput
-                id="prog-time"
-                value={form.timeLabel}
-                onChange={(e) => setForm({ ...form, timeLabel: e.target.value })}
-                placeholder="2:00 PM – 5:00 PM…"
-              />
-            </AdminField>
-            <AdminField id="prog-status" label="Status">
-              <AdminSelect
-                id="prog-status"
+          </AdminFormSection>
+
+          <AdminFormSection title="Schedule, Venue & Capacity">
+            <div className="grid gap-3.5 sm:grid-cols-3">
+              <AdminField id="prog-date" label="Event Date" required>
+                <AdminInput
+                  id="prog-date"
+                  type="date"
+                  required
+                  value={form.eventDate}
+                  onChange={(e) => setForm({ ...form, eventDate: e.target.value })}
+                />
+              </AdminField>
+              <AdminField id="prog-time" label="Time Label">
+                <AdminInput
+                  id="prog-time"
+                  value={form.timeLabel}
+                  onChange={(e) => setForm({ ...form, timeLabel: e.target.value })}
+                  placeholder="2:00 PM – 5:00 PM…"
+                />
+              </AdminField>
+              <AdminGlassSelect
+                label="Status"
                 value={form.status}
-                onChange={(e) =>
-                  setForm({ ...form, status: e.target.value as ProgramStatus })
+                onValueChange={(val) =>
+                  setForm({ ...form, status: val as ProgramStatus })
                 }
-              >
-                {PROGRAM_STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </AdminSelect>
-            </AdminField>
-          </div>
+                options={PROGRAM_STATUSES.map((s) => ({ value: s, label: s }))}
+              />
+            </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <AdminField id="prog-loc" label="Venue / Location">
-              <AdminInput
-                id="prog-loc"
-                value={form.location}
-                onChange={(e) => setForm({ ...form, location: e.target.value })}
-              />
-            </AdminField>
-            <AdminField id="prog-cap" label="Capacity">
-              <AdminInput
-                id="prog-cap"
-                type="number"
-                min={0}
-                value={form.capacity}
-                onChange={(e) => setForm({ ...form, capacity: e.target.value })}
-              />
-            </AdminField>
-            <AdminField id="prog-reg" label="Registered">
-              <AdminInput
-                id="prog-reg"
-                type="number"
-                min={0}
-                value={form.registeredCount}
-                onChange={(e) =>
-                  setForm({ ...form, registeredCount: e.target.value })
-                }
-              />
-            </AdminField>
-          </div>
+            <div className="grid gap-3.5 sm:grid-cols-3">
+              <AdminField id="prog-loc" label="Venue / Location">
+                <AdminInput
+                  id="prog-loc"
+                  value={form.location}
+                  onChange={(e) => setForm({ ...form, location: e.target.value })}
+                />
+              </AdminField>
+              <AdminField id="prog-cap" label="Capacity">
+                <AdminInput
+                  id="prog-cap"
+                  type="number"
+                  min={0}
+                  value={form.capacity}
+                  onChange={(e) => setForm({ ...form, capacity: e.target.value })}
+                />
+              </AdminField>
+              <AdminField id="prog-reg" label="Registered">
+                <AdminInput
+                  id="prog-reg"
+                  type="number"
+                  min={0}
+                  value={form.registeredCount}
+                  onChange={(e) =>
+                    setForm({ ...form, registeredCount: e.target.value })
+                  }
+                />
+              </AdminField>
+            </div>
 
-          <AdminSwitchField
-            id="prog-featured"
-            label="Feature on Portal Hero & Calendar Top"
-            description="Highlights this program as the primary upcoming KK Assembly or event."
-            checked={form.isFeatured}
-            onCheckedChange={(checked) => setForm({ ...form, isFeatured: checked })}
-          />
+            <AdminSwitchField
+              id="prog-featured"
+              label="Feature on Portal Hero & Calendar Top"
+              description="Highlights this program as the primary upcoming KK Assembly or event."
+              checked={form.isFeatured}
+              onCheckedChange={(checked) => setForm({ ...form, isFeatured: checked })}
+            />
+          </AdminFormSection>
 
           {error ? (
             <p role="alert" aria-live="polite" className="text-xs font-semibold text-primary-pink">
@@ -409,23 +467,77 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
             </p>
           ) : null}
 
-          <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
+          <div className="flex justify-end gap-2.5 pt-1">
+            <GlassButton
+              size="md"
+              material="tinted"
               onClick={() => setModalOpen(false)}
-              className="pill-tactile-3d cursor-pointer rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase"
+              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="submit"
+              size="md"
+              material="tinted"
               disabled={isSaving}
-              className="pill-pink-3d cursor-pointer rounded-full px-6 py-2.5 font-mono text-xs font-bold uppercase disabled:opacity-50"
+              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Saving…" : editing ? "Save Program" : "Create Program"}
-            </button>
+            </GlassButton>
           </div>
         </form>
+      </AdminModal>
+
+      {/* Attendee Roster Modal */}
+      <AdminModal
+        open={Boolean(rosterProgram)}
+        onOpenChange={(open) => {
+          if (!open) setRosterProgram(null);
+        }}
+        eyebrow="KATIPUNAN NG KABATAAN REGISTRATIONS"
+        title={rosterProgram ? `${rosterProgram.title} — Roster` : "Event Roster"}
+        description="Youth participants who registered via the public calendar."
+      >
+        {loadingRoster ? (
+          <p className="py-6 text-center text-xs text-on-surface-variant">
+            Loading registered youth…
+          </p>
+        ) : rosterItems.length === 0 ? (
+          <div className="surface-recessed rounded-2xl p-6 text-center">
+            <p className="font-display text-sm font-bold text-on-surface">
+              No online registrations yet
+            </p>
+            <p className="mt-1 text-xs text-on-surface-variant">
+              Youth sign-ups submitted from the public Youth Calendar will appear here.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            {rosterItems.map((reg) => (
+              <div
+                key={reg.id}
+                className="surface-recessed flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3"
+              >
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-bold text-on-surface">
+                    {reg.fullName}{" "}
+                    <span className="font-mono text-[10px] font-semibold text-primary-pink">
+                      • Age {reg.age}
+                    </span>
+                  </p>
+                  <p className="font-mono text-[10px] text-on-surface-variant">
+                    {reg.purok}
+                    {reg.contactEmail ? ` • ${reg.contactEmail}` : ""}
+                  </p>
+                </div>
+                <span className="font-mono text-[10px] text-on-surface-variant tabular-nums">
+                  {formatShortDate(reg.createdAt)}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </AdminModal>
 
       <ConfirmDeleteModal

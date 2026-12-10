@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 :root,
 [data-theme="dark"] {
@@ -212,6 +213,23 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: disklose-orbit-ccw 82s linear infinite;
+}
+
+html[data-sweep] .animate-aura-a,
+html[data-sweep] .animate-aura-b,
+html[data-sweep] .animate-aura-c,
+html[data-sweep] .animate-orbit-cw,
+html[data-sweep] .animate-orbit-ccw {
+  animation-play-state: paused !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

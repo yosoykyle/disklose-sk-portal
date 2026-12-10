@@ -25,6 +25,7 @@ function serializeDisclosure(row: {
   verified: boolean;
   verifiedBy: string | null;
   verifiedAt: Date | null;
+  isFeatured: boolean;
   status: string;
   publishedAt: Date;
   createdAt: Date;
@@ -76,6 +77,15 @@ export async function PATCH(
     if (!existing) return jsonError("Disclosure not found", 404);
 
     const body = (await request.json()) as Partial<DisclosureDTO>;
+    const nextFeatured =
+      body.isFeatured !== undefined ? Boolean(body.isFeatured) : existing.isFeatured;
+    if (body.isFeatured === true) {
+      await prisma.disclosure.updateMany({
+        where: { isFeatured: true, NOT: { id } },
+        data: { isFeatured: false },
+      });
+    }
+
     const updated = await prisma.disclosure.update({
       where: { id },
       data: {
@@ -99,6 +109,7 @@ export async function PATCH(
           body.verified === true && !existing.verifiedAt
             ? new Date()
             : existing.verifiedAt,
+        isFeatured: nextFeatured,
         status: body.status ?? existing.status,
       },
     });

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -21,10 +22,17 @@ import {
 import { ScallopLogo } from "@/components/brand/ScallopLogo";
 import {
   BentoCard,
-  PillButton,
   TactileTile,
   WidgetRing,
 } from "@/components/ui";
+import { SweepButton } from "@/components/ui/SweepButton";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import {
+  DISKLOS_GLASS_SURFACE,
+  DISKLOS_SECONDARY_BTN_CLASS,
+  navigateWithSweep,
+} from "@/lib/disklose-glass";
 
 const GROUP_4_MEMBERS = [
   { num: "01", name: "Baluyot, Kyle F." },
@@ -58,8 +66,8 @@ const PORTAL_LAUNCHERS = [
   {
     href: "/budget",
     code: "02",
-    title: "Budget Insights",
-    sub: "10% SK Fund Breakdown",
+    title: "Budget Breakdown",
+    sub: "10% SK Fund Allocation & Ledger",
     icon: PieChart,
   },
   {
@@ -93,14 +101,29 @@ const PORTAL_LAUNCHERS = [
 ] as const;
 
 export function AboutProjectView() {
+  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const [logoSpins, setLogoSpins] = useState(0);
   const [activeTab, setActiveTab] = useState<ProposalTab>("gap");
 
+  const handleLauncherSweep = (
+    e: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    navigateWithSweep(router, href, e.currentTarget, "center");
+  };
+
   return (
-    <div className="mx-auto max-w-5xl space-y-5 sm:space-y-6">
-      {/* Hero BentoCard with Interactive ScallopLogo */}
-      <BentoCard padding="lg" className="space-y-5">
+    <div className="space-y-5 sm:space-y-6">
+      {/* Liquid Glass Academic Hero Showcase */}
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative space-y-5 rounded-[28px] p-6 sm:p-8"
+      >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3.5 sm:gap-4">
             <motion.button
@@ -126,7 +149,10 @@ export function AboutProjectView() {
                 <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Polytechnic University of the Philippines – San Pedro Campus</span>
               </p>
-              <h1 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-4xl">
+              <h1
+                translate="no"
+                className="font-display text-2xl font-extrabold leading-tight tracking-tight text-balance text-on-surface sm:text-3xl lg:text-4xl"
+              >
                 di<span className="text-primary-pink">SK</span>lose: SK Transparency Portal
               </h1>
               <p className="max-w-2xl text-sm leading-relaxed text-on-surface-variant sm:text-[15px]">
@@ -146,7 +172,7 @@ export function AboutProjectView() {
         >
           <div className="flex items-center gap-2.5">
             <BookOpen className="h-4 w-4 shrink-0 text-primary-pink" aria-hidden="true" />
-            <p className="font-mono text-[11px] font-bold tracking-wider text-on-surface uppercase">
+            <p className="font-mono text-[10px] font-bold tracking-wider text-on-surface uppercase sm:text-[11px]">
               In partial fulfillment of the requirements in Science, Technology, and Society • BSIT 4-1
             </p>
           </div>
@@ -154,10 +180,13 @@ export function AboutProjectView() {
             GROUP 4 • AY 2026
           </span>
         </BentoCard>
-      </BentoCard>
+      </GlassCard>
 
       {/* Interactive STS Proposal Overview + Live WidgetRing Gauges */}
-      <BentoCard padding="lg" className="space-y-5">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative space-y-5 rounded-[28px] p-6 sm:p-8"
+      >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-primary-pink uppercase">
@@ -168,41 +197,18 @@ export function AboutProjectView() {
             </h2>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="STS Proposal Overview tabs"
-            className="surface-recessed inline-flex w-fit shrink-0 items-center gap-1 rounded-full p-1"
-          >
-            {PROPOSAL_TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative cursor-pointer rounded-full px-3 py-1.5 font-mono text-[10px] font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-primary-pink ${
-                    isActive
-                      ? "text-white"
-                      : "text-on-surface-variant hover:text-on-surface"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="about-proposal-tab"
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 460, damping: 32 }
-                      }
-                      className="pill-pink-3d absolute inset-0 rounded-full"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
+          <div className="w-fit max-w-full shrink-0">
+            <GlassTabs
+              aria-label="STS Proposal Overview tabs"
+              size="sm"
+              value={activeTab}
+              onValueChange={(v) => setActiveTab(v as ProposalTab)}
+              highlightClassName="bg-[#FF4D94] text-white"
+              options={PROPOSAL_TABS.map((t) => ({
+                value: t.id,
+                label: t.label,
+              }))}
+            />
           </div>
         </div>
 
@@ -266,7 +272,7 @@ export function AboutProjectView() {
                 EN / FIL Parity
               </p>
               <p className="text-[11px] text-on-surface-variant">
-                Zero-login plain-language access
+                Open plain-language public access
               </p>
             </div>
           </TactileTile>
@@ -287,8 +293,8 @@ export function AboutProjectView() {
               </p>
               <p className="mt-1">
                 Barangay bulletin boards and scattered social posts make CBYDP, ABYIP, and SOBA
-                documents hard to inspect or verify. diSKlose centralizes every official SK filing
-                into a mobile-first, searchable civic portal with zero login barriers.
+                documents hard to inspect or verify. diSKlose centralizes official SK filings
+                into one accessible, searchable civic transparency portal.
               </p>
             </motion.div>
           )}
@@ -339,24 +345,27 @@ export function AboutProjectView() {
               <TactileTile variant="recessed" padding="sm" className="rounded-[16px]">
                 <p className="font-mono text-[10px] font-bold text-primary-pink uppercase">TECH STACK</p>
                 <p className="mt-1 text-xs text-on-surface-variant">
-                  Next.js 16.5 App Router • TypeScript • Tailwind CSS v4 • Prisma 7 • MySQL 8.4 • Motion
+                  Next.js 16.5 App Router • React 19 • TypeScript • Tailwind CSS v4 • Prisma 7 • PostgreSQL (Netlify DB) • Liquid Glass WebGL2 • pdf-lib • Motion
                 </p>
               </TactileTile>
             </motion.div>
           )}
         </AnimatePresence>
-      </BentoCard>
+      </GlassCard>
 
-      {/* Submitted To + Partner Community */}
+      {/* Submitted To + Partner Community — Refractive Liquid Glass Cards */}
       <div className="grid gap-4 sm:grid-cols-12">
-        <BentoCard padding="md" className="flex items-center justify-between gap-4 sm:col-span-7">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative flex items-center justify-between gap-4 rounded-[26px] p-5 sm:col-span-7"
+        >
           <div className="flex items-center gap-3.5">
             <div className="surface-recessed flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-primary-pink">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-primary-pink uppercase">
-                Submitted to:
+                SUBMITTED TO
               </p>
               <h2 className="mt-0.5 font-display text-xl font-extrabold text-on-surface sm:text-2xl">
                 Prof. Cyd Villarreal
@@ -367,12 +376,15 @@ export function AboutProjectView() {
             </div>
           </div>
 
-          <span className="surface-recessed hidden shrink-0 rounded-full px-3 py-1 font-mono text-[9px] font-bold tracking-wider text-primary-pink uppercase sm:inline-flex">
+          <span className="surface-recessed hidden shrink-0 rounded-full px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-primary-pink uppercase sm:inline-flex">
             FACULTY
           </span>
-        </BentoCard>
+        </GlassCard>
 
-        <BentoCard padding="md" className="flex items-center justify-between gap-4 sm:col-span-5">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative flex items-center justify-between gap-4 rounded-[26px] p-5 sm:col-span-5"
+        >
           <div className="flex items-center gap-3.5">
             <div className="surface-recessed flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-primary-pink">
               <Award className="h-6 w-6" aria-hidden="true" />
@@ -389,11 +401,14 @@ export function AboutProjectView() {
               </p>
             </div>
           </div>
-        </BentoCard>
+        </GlassCard>
       </div>
 
       {/* Clean Static Members — Group 4 Section */}
-      <BentoCard padding="lg" className="space-y-4">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative space-y-4 rounded-[28px] p-6 sm:p-8"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <Users className="h-5 w-5 text-primary-pink" aria-hidden="true" />
@@ -429,21 +444,24 @@ export function AboutProjectView() {
             </TactileTile>
           ))}
         </div>
-      </BentoCard>
+      </GlassCard>
 
       {/* Portal Module Launcher */}
-      <BentoCard padding="lg" className="space-y-4">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative space-y-4 rounded-[28px] p-6 sm:p-8"
+      >
         <div className="flex items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-primary-pink uppercase">
-              LIVE SYSTEM LAUNCHER
+              PORTAL MODULES
             </p>
             <h2 className="font-display text-xl font-extrabold text-on-surface">
-              Jump Into Any Live Module
+              Explore System Modules
             </h2>
           </div>
-          <span className="surface-recessed rounded-full px-3 py-1 font-mono text-[9px] font-bold text-primary-pink uppercase tabular-nums">
-            6 SCREENS
+          <span className="surface-recessed rounded-full px-3 py-1 font-mono text-[10px] font-bold text-primary-pink uppercase tabular-nums">
+            6 MODULES
           </span>
         </div>
 
@@ -454,6 +472,7 @@ export function AboutProjectView() {
               <Link
                 key={mod.href}
                 href={mod.href}
+                onClick={(e) => handleLauncherSweep(e, mod.href)}
                 className="group block rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
               >
                 <TactileTile
@@ -484,18 +503,28 @@ export function AboutProjectView() {
             );
           })}
         </div>
-      </BentoCard>
+      </GlassCard>
 
-      {/* Back / Explore 3D Pill CTAs */}
+      {/* Back / Explore Liquid Glass Sweep CTAs */}
       <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-        <PillButton href="/" variant="pink" size="lg">
-          <span>Explore Portal</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </PillButton>
-        <PillButton href="/transparency" variant="tactile" size="lg">
-          <span>Transparency Board</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </PillButton>
+        <SweepButton
+          href="/"
+          size="lg"
+          material="tinted"
+          icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+          className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase sm:text-sm"
+        >
+          Explore Portal
+        </SweepButton>
+        <SweepButton
+          href="/transparency"
+          size="lg"
+          material="tinted"
+          icon={<ArrowRight className="h-4 w-4 text-primary-pink" aria-hidden="true" />}
+          className={`${DISKLOS_SECONDARY_BTN_CLASS} font-mono text-xs font-bold tracking-wider uppercase sm:text-sm`}
+        >
+          Transparency Board
+        </SweepButton>
       </div>
     </div>
   );

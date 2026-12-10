@@ -1,5 +1,12 @@
 {
   "skills": {
+    "liquid-glass": {
+      "commit": "bd3f6213581817b8f376e4183882c1b5e5683b1c",
+      "computedHash": "8993526ed084675e823958849b81db0bd44c479d27925dfc41470de2dc5cdde5",
+      "skillPath": "skills/liquid-glass/SKILL.md",
+      "source": "bilalgursen/liquid-glass",
+      "sourceType": "github"
+    },
     "vercel-react-best-practices": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",

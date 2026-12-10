@@ -6,10 +6,20 @@ export const ADMIN_COOKIE_NAME = "disklose_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function getAuthSecret(): string {
-  return (
-    process.env.AUTH_SECRET ||
-    "disklose-sk-transparency-portal-secret-2026-change-in-prod"
-  );
+  if (process.env.AUTH_SECRET) {
+    return process.env.AUTH_SECRET;
+  }
+  const dbSecret = process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
+  if (dbSecret) {
+    return crypto
+      .createHash("sha256")
+      .update(`disklose-session-key:${dbSecret}`)
+      .digest("hex");
+  }
+  if (process.env.NODE_ENV === "production" && process.env.NETLIFY === "true") {
+    throw new Error("AUTH_SECRET environment variable is required in production.");
+  }
+  return "disklose-local-dev-secret-2026-do-not-use-in-prod";
 }
 
 export interface AdminSessionPayload {
@@ -91,13 +101,18 @@ export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   return verifySessionToken(token);
 }
 
-export function getSessionCookieOptions(maxAge = SESSION_TTL_SECONDS) {
+export function getSessionCookieOptions(
+  maxAge = SESSION_TTL_SECONDS,
+  isSecure?: boolean
+) {
   return {
     name: ADMIN_COOKIE_NAME,
     httpOnly: true,
     sameSite: "lax" as const,
     path: "/",
-    secure: process.env.NODE_ENV === "production",
+    secure:
+      isSecure ??
+      (process.env.NODE_ENV === "production" && process.env.NETLIFY === "true"),
     maxAge,
   };
 }

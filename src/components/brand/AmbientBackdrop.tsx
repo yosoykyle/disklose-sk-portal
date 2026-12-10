@@ -232,9 +232,7 @@ export function AmbientBackdrop() {
 
     const observer = new MutationObserver(() => {
       isDark = document.documentElement.getAttribute("data-theme") !== "light";
-      if (reduced) {
-        drawFrame();
-      }
+      drawFrame();
     });
     observer.observe(document.documentElement, {
       attributes: true,
@@ -270,18 +268,27 @@ export function AmbientBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Drifting Multi-Point Ambient Aura Mesh (GPU Transform Keyframes) */}
+      {/* Drifting Multi-Point Ambient Aura Mesh (Pure CSS radial-gradient — zero filter:blur so WebGL2/ViewTransition snapshots stay silky) */}
       <div
-        className="animate-aura-a absolute -right-40 -top-40 h-[620px] w-[620px] rounded-full blur-[85px]"
-        style={{ background: "var(--aura-pink-top)" }}
+        className="animate-aura-a absolute -right-40 -top-40 h-[760px] w-[760px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, var(--aura-pink-top) 0%, transparent 68%)",
+        }}
       />
       <div
-        className="animate-aura-b absolute -left-36 top-20 h-[520px] w-[520px] rounded-full blur-[95px]"
-        style={{ background: "var(--aura-violet-left)" }}
+        className="animate-aura-b absolute -left-36 top-10 h-[680px] w-[680px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, var(--aura-violet-left) 0%, transparent 68%)",
+        }}
       />
       <div
-        className="animate-aura-c absolute -bottom-48 left-1/3 h-[560px] w-[560px] rounded-full blur-[90px]"
-        style={{ background: "var(--aura-pink-bottom)" }}
+        className="animate-aura-c absolute -bottom-48 left-1/3 h-[720px] w-[720px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, var(--aura-pink-bottom) 0%, transparent 68%)",
+        }}
       />
 
       {/* Crisp 64px Architectural Grid Lines */}

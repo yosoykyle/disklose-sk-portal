@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import {
   CheckCircle2,
@@ -9,6 +9,7 @@ import {
   Languages,
   Plus,
   Search,
+  Star,
   Trash2,
 } from "lucide-react";
 import type {
@@ -16,11 +17,18 @@ import type {
   DisclosureDTO,
   DisclosureStatus,
 } from "@/lib/types";
+import { DEFAULT_FISCAL_YEAR, getCurrentFiscalYear } from "@/lib/fiscal-year";
+import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
 import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   AdminField,
+  AdminFormSection,
+  AdminGlassSelect,
   AdminInput,
-  AdminSelect,
   AdminSwitchField,
   AdminTextarea,
   formatShortDate,
@@ -62,6 +70,7 @@ interface DisclosureFormState {
   fileSize: string;
   fileUrl: string;
   verified: boolean;
+  isFeatured: boolean;
   status: DisclosureStatus;
 }
 
@@ -75,12 +84,13 @@ function createEmptyForm(category: DisclosureCategory = "ABYIP"): DisclosureForm
     bodyEn: "",
     bodyFil: "",
     category,
-    fiscalYear: "2026",
+    fiscalYear: String(DEFAULT_FISCAL_YEAR),
     quarter: "Q4",
     fileName: "",
     fileSize: "1.2 MB",
     fileUrl: "",
     verified: true,
+    isFeatured: false,
     status: "PUBLISHED",
   };
 }
@@ -91,6 +101,7 @@ export function DisclosuresPanel({
   externalCreateTrigger,
   onConsumeCreateTrigger,
 }: DisclosuresPanelProps) {
+  const currentFY = useCurrentFiscalYear();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
   const [previewLang, setPreviewLang] = useState<"en" | "fil">("en");
@@ -105,13 +116,15 @@ export function DisclosuresPanel({
   const [isDeleting, setIsDeleting] = useState(false);
 
   // Open modal when triggered from header/overview quick publish
-  if (externalCreateTrigger?.open && !modalOpen) {
-    setEditing(null);
-    setForm(createEmptyForm(externalCreateTrigger.category ?? "ABYIP"));
-    setFormError(null);
-    setModalOpen(true);
-    onConsumeCreateTrigger?.();
-  }
+  useEffect(() => {
+    if (externalCreateTrigger?.open) {
+      setEditing(null);
+      setForm(createEmptyForm(externalCreateTrigger.category ?? "ABYIP"));
+      setFormError(null);
+      setModalOpen(true);
+      onConsumeCreateTrigger?.();
+    }
+  }, [externalCreateTrigger, onConsumeCreateTrigger]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -153,6 +166,7 @@ export function DisclosuresPanel({
       fileSize: item.fileSize ?? "",
       fileUrl: item.fileUrl ?? "",
       verified: item.verified,
+      isFeatured: item.isFeatured,
       status: item.status,
     });
     setFormError(null);
@@ -180,12 +194,13 @@ export function DisclosuresPanel({
         bodyFil:
           form.bodyFil.trim() || form.summaryFil.trim() || form.summaryEn.trim(),
         category: form.category,
-        fiscalYear: Number(form.fiscalYear) || 2026,
+        fiscalYear: Number(form.fiscalYear) || getCurrentFiscalYear(),
         quarter: form.quarter.trim() || "Q4",
         fileName: form.fileName.trim() || null,
         fileSize: form.fileSize.trim() || null,
         fileUrl: form.fileUrl.trim() || null,
         verified: form.verified,
+        isFeatured: form.isFeatured,
         status: form.status,
       };
 
@@ -201,16 +216,46 @@ export function DisclosuresPanel({
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setFormError(data?.error ?? "Unable to save disclosure record.");
+        const msg = data?.error ?? "Unable to save disclosure record.";
+        setFormError(msg);
+        toast.error(msg);
         return;
       }
 
       setModalOpen(false);
+      toast.success(
+        editing ? "Disclosure updated" : "Disclosure published",
+        { description: form.titleEn.trim() }
+      );
       await onRefresh();
     } catch {
       setFormError("Network error while saving disclosure. Try again.");
+      toast.error("Network error while saving disclosure.");
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleToggleFeatured = async (item: DisclosureDTO) => {
+    const next = !item.isFeatured;
+    try {
+      const res = await fetch(`/api/disclosures/${item.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ isFeatured: next }),
+      });
+      if (!res.ok) {
+        toast.error("Unable to update featured disclosure.");
+        return;
+      }
+      toast.success(
+        next ? "Pinned as featured disclosure" : "Removed from featured spotlight",
+        { description: item.titleEn }
+      );
+      await onRefresh();
+    } catch {
+      toast.error("Network error while updating featured status.");
     }
   };
 
@@ -223,8 +268,13 @@ export function DisclosuresPanel({
         credentials: "include",
       });
       if (res.ok) {
+        toast.success("Disclosure deleted", {
+          description: deletingItem.titleEn,
+        });
         setDeletingItem(null);
         await onRefresh();
+      } else {
+        toast.error("Unable to delete disclosure record.");
       }
     } finally {
       setIsDeleting(false);
@@ -233,74 +283,68 @@ export function DisclosuresPanel({
 
   return (
     <div className="space-y-6">
-      {/* Toolbar */}
-      <section className="surface-bento rounded-[28px] p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-1 flex-wrap items-center gap-3">
-            <div className="surface-recessed flex min-w-[220px] flex-1 items-center gap-2.5 rounded-full px-4 py-2.5 focus-within:ring-2 focus-within:ring-primary-pink">
-              <Search className="h-4 w-4 text-primary-pink" aria-hidden="true" />
-              <label htmlFor="disclosure-search" className="sr-only">
-                Search disclosures
-              </label>
-              <input
+      {/* Toolbar — Full Liquid Glass Controls */}
+      <section className="surface-bento rounded-[26px] p-4 sm:p-5">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-1 flex-wrap items-center gap-2.5">
+            <div className="min-w-[220px] flex-1">
+              <GlassInput
                 id="disclosure-search"
                 type="search"
+                size="md"
+                aria-label="Search disclosures"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onValueChange={(v) => setSearch(v)}
+                clearable
+                clearLabel="Clear search"
+                start={<Search className="h-4 w-4 text-primary-pink" aria-hidden="true" />}
                 placeholder="Search CBYDP, ABYIP, SOBA, or code…"
-                className="w-full bg-transparent text-base text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none sm:text-sm"
+                className="w-full"
               />
             </div>
 
-            <select
-              aria-label="Filter by disclosure category"
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="surface-recessed w-fit shrink-0 rounded-full bg-surface-recessed px-4 py-2.5 font-mono text-base font-bold tracking-wider text-on-surface uppercase focus-visible:outline-2 focus-visible:outline-primary-pink sm:text-[11px]"
-            >
-              <option value="ALL">All Categories</option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c.replace("_", " ")}
-                </option>
-              ))}
-            </select>
-
-            <div className="surface-recessed inline-flex w-fit shrink-0 items-center rounded-full p-1">
-              <button
-                type="button"
-                onClick={() => setPreviewLang("en")}
-                className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase ${
-                  previewLang === "en"
-                    ? "pill-pink-3d"
-                    : "text-on-surface-variant hover:text-on-surface"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setPreviewLang("fil")}
-                className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase ${
-                  previewLang === "fil"
-                    ? "pill-pink-3d"
-                    : "text-on-surface-variant hover:text-on-surface"
-                }`}
-              >
-                FIL
-              </button>
-            </div>
+            <GlassTabs
+              aria-label="Preview language"
+              size="sm"
+              value={previewLang}
+              onValueChange={(v) => {
+                if (v === "en" || v === "fil") setPreviewLang(v);
+              }}
+              highlightClassName="bg-[#FF4D94] text-white"
+              options={[
+                { value: "en", label: "EN" },
+                { value: "fil", label: "FIL" },
+              ]}
+            />
           </div>
 
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.96, y: 1 }}
+          <GlassButton
+            size="md"
+            material="tinted"
+            icon={<Plus className="h-4 w-4" aria-hidden="true" />}
+            iconPosition="start"
             onClick={openCreate}
-            className="pill-pink-3d inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+            className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>New Disclosure</span>
-          </motion.button>
+            New Disclosure
+          </GlassButton>
+        </div>
+
+        <div className="no-scrollbar mt-3 max-w-full overflow-x-auto py-0.5">
+          <GlassTabs
+            aria-label="Filter by disclosure category"
+            size="sm"
+            value={categoryFilter}
+            onValueChange={(v) => setCategoryFilter(v)}
+            highlightClassName="bg-[#FF4D94] text-white"
+            options={[
+              { value: "ALL", label: "All" },
+              ...CATEGORIES.map((c) => ({
+                value: c,
+                label: c.replace("_", " "),
+              })),
+            ]}
+          />
         </div>
       </section>
 
@@ -336,6 +380,12 @@ export function DisclosuresPanel({
                   <span className="font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums">
                     FY {item.fiscalYear} • {item.quarter}
                   </span>
+                  {item.isFeatured ? (
+                    <span className="pill-pink-3d inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider uppercase">
+                      <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                      FEATURED
+                    </span>
+                  ) : null}
                   {item.verified ? (
                     <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-primary-pink">
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -374,6 +424,31 @@ export function DisclosuresPanel({
               <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
+                  onClick={() => void handleToggleFeatured(item)}
+                  aria-pressed={item.isFeatured}
+                  aria-label={
+                    item.isFeatured
+                      ? `Unfeature ${item.titleEn}`
+                      : `Feature ${item.titleEn} on Transparency Board`
+                  }
+                  title={
+                    item.isFeatured
+                      ? "Remove from featured spotlight"
+                      : "Feature on Transparency Board"
+                  }
+                  className={`pill-tactile-3d inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-primary-pink ${
+                    item.isFeatured
+                      ? "text-primary-pink"
+                      : "text-on-surface-variant hover:text-primary-pink"
+                  }`}
+                >
+                  <Star
+                    className={`h-4 w-4 ${item.isFeatured ? "fill-current" : ""}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                <button
+                  type="button"
                   onClick={() => openEdit(item)}
                   className="pill-tactile-3d inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold tracking-wider uppercase transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-pink"
                 >
@@ -403,158 +478,164 @@ export function DisclosuresPanel({
         description="Provide both English and plain-language Filipino copy so youth visitors can toggle seamlessly."
       >
         <form onSubmit={handleSave} className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <AdminField id="disc-cat" label="Category" required>
-              <AdminSelect
-                id="disc-cat"
+          <AdminFormSection title="Classification & Status">
+            <div className="grid gap-3.5 sm:grid-cols-3">
+              <AdminGlassSelect
+                label="Category *"
                 value={form.category}
-                onChange={(e) =>
-                  setForm({ ...form, category: e.target.value as DisclosureCategory })
+                onValueChange={(val) =>
+                  setForm({ ...form, category: val as DisclosureCategory })
                 }
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c.replace("_", " ")}
-                  </option>
-                ))}
-              </AdminSelect>
-            </AdminField>
-
-            <AdminField id="disc-ref" label="Reference Code" hint="Auto if blank">
-              <AdminInput
-                id="disc-ref"
-                value={form.referenceCode}
-                onChange={(e) => setForm({ ...form, referenceCode: e.target.value })}
-                placeholder="SK-ABYIP-2026-01…"
-                spellCheck={false}
+                options={CATEGORIES.map((c) => ({
+                  value: c,
+                  label: c.replace("_", " "),
+                }))}
               />
-            </AdminField>
 
-            <AdminField id="disc-status" label="Status">
-              <AdminSelect
-                id="disc-status"
+              <AdminField id="disc-ref" label="Reference Code" hint="Auto if blank">
+                <AdminInput
+                  id="disc-ref"
+                  value={form.referenceCode}
+                  onChange={(e) => setForm({ ...form, referenceCode: e.target.value })}
+                  placeholder={`SK-ABYIP-${currentFY}-01…`}
+                  spellCheck={false}
+                />
+              </AdminField>
+
+              <AdminGlassSelect
+                label="Status"
                 value={form.status}
-                onChange={(e) =>
-                  setForm({ ...form, status: e.target.value as DisclosureStatus })
+                onValueChange={(val) =>
+                  setForm({ ...form, status: val as DisclosureStatus })
                 }
-              >
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </AdminSelect>
-            </AdminField>
-          </div>
+                options={STATUSES.map((s) => ({ value: s, label: s }))}
+              />
+            </div>
+          </AdminFormSection>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="disc-title-en" label="Title (English)" required>
-              <AdminInput
-                id="disc-title-en"
-                required
-                value={form.titleEn}
-                onChange={(e) => setForm({ ...form, titleEn: e.target.value })}
-                placeholder="2026 Annual Barangay Youth Investment Plan…"
-              />
-            </AdminField>
+          <AdminFormSection
+            title="Bilingual Copy (EN / FIL)"
+            description="Plain-language summaries appear directly on the public transparency board."
+          >
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="disc-title-en" label="Title (English)" required>
+                <AdminInput
+                  id="disc-title-en"
+                  required
+                  value={form.titleEn}
+                  onChange={(e) => setForm({ ...form, titleEn: e.target.value })}
+                  placeholder={`${currentFY} Annual Barangay Youth Investment Plan…`}
+                />
+              </AdminField>
 
-            <AdminField id="disc-title-fil" label="Title (Filipino)">
-              <AdminInput
-                id="disc-title-fil"
-                value={form.titleFil}
-                onChange={(e) => setForm({ ...form, titleFil: e.target.value })}
-                placeholder="Taunang Plano at Badyet ng SK 2026…"
-              />
-            </AdminField>
-          </div>
+              <AdminField id="disc-title-fil" label="Title (Filipino)">
+                <AdminInput
+                  id="disc-title-fil"
+                  value={form.titleFil}
+                  onChange={(e) => setForm({ ...form, titleFil: e.target.value })}
+                  placeholder={`Taunang Plano at Badyet ng SK ${currentFY}…`}
+                />
+              </AdminField>
+            </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="disc-sum-en" label="Plain-Language Summary (EN)" required>
-              <AdminTextarea
-                id="disc-sum-en"
-                rows={3}
-                required
-                value={form.summaryEn}
-                onChange={(e) => setForm({ ...form, summaryEn: e.target.value })}
-                placeholder="Clear overview for youth readers…"
-              />
-            </AdminField>
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="disc-sum-en" label="Plain-Language Summary (EN)" required>
+                <AdminTextarea
+                  id="disc-sum-en"
+                  rows={3}
+                  required
+                  value={form.summaryEn}
+                  onChange={(e) => setForm({ ...form, summaryEn: e.target.value })}
+                  placeholder="Clear overview for youth readers…"
+                />
+              </AdminField>
 
-            <AdminField id="disc-sum-fil" label="Buod sa Simpleng Salita (FIL)">
-              <AdminTextarea
-                id="disc-sum-fil"
-                rows={3}
-                value={form.summaryFil}
-                onChange={(e) => setForm({ ...form, summaryFil: e.target.value })}
-                placeholder="Malinaw na paliwanag sa Filipino…"
-              />
-            </AdminField>
-          </div>
+              <AdminField id="disc-sum-fil" label="Buod sa Simpleng Salita (FIL)">
+                <AdminTextarea
+                  id="disc-sum-fil"
+                  rows={3}
+                  value={form.summaryFil}
+                  onChange={(e) => setForm({ ...form, summaryFil: e.target.value })}
+                  placeholder="Malinaw na paliwanag sa Filipino…"
+                />
+              </AdminField>
+            </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="disc-body-en" label="Full Body (EN)">
-              <AdminTextarea
-                id="disc-body-en"
-                rows={3}
-                value={form.bodyEn}
-                onChange={(e) => setForm({ ...form, bodyEn: e.target.value })}
-                placeholder="Full disclosure details and breakdown…"
-              />
-            </AdminField>
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="disc-body-en" label="Full Body (EN)">
+                <AdminTextarea
+                  id="disc-body-en"
+                  rows={3}
+                  value={form.bodyEn}
+                  onChange={(e) => setForm({ ...form, bodyEn: e.target.value })}
+                  placeholder="Full disclosure details and breakdown…"
+                />
+              </AdminField>
 
-            <AdminField id="disc-body-fil" label="Buong Nilalaman (FIL)">
-              <AdminTextarea
-                id="disc-body-fil"
-                rows={3}
-                value={form.bodyFil}
-                onChange={(e) => setForm({ ...form, bodyFil: e.target.value })}
-                placeholder="Buong detalye ng ulat sa Filipino…"
-              />
-            </AdminField>
-          </div>
+              <AdminField id="disc-body-fil" label="Buong Nilalaman (FIL)">
+                <AdminTextarea
+                  id="disc-body-fil"
+                  rows={3}
+                  value={form.bodyFil}
+                  onChange={(e) => setForm({ ...form, bodyFil: e.target.value })}
+                  placeholder="Buong detalye ng ulat sa Filipino…"
+                />
+              </AdminField>
+            </div>
+          </AdminFormSection>
 
-          <div className="grid gap-4 sm:grid-cols-4">
-            <AdminField id="disc-fy" label="Fiscal Year">
-              <AdminInput
-                id="disc-fy"
-                type="number"
-                value={form.fiscalYear}
-                onChange={(e) => setForm({ ...form, fiscalYear: e.target.value })}
-              />
-            </AdminField>
-            <AdminField id="disc-q" label="Quarter">
-              <AdminInput
-                id="disc-q"
-                value={form.quarter}
-                onChange={(e) => setForm({ ...form, quarter: e.target.value })}
-                placeholder="Q4…"
-              />
-            </AdminField>
-            <AdminField id="disc-fname" label="PDF File Name">
-              <AdminInput
-                id="disc-fname"
-                value={form.fileName}
-                onChange={(e) => setForm({ ...form, fileName: e.target.value })}
-                placeholder="ABYIP_2026.pdf…"
-              />
-            </AdminField>
-            <AdminField id="disc-fsize" label="File Size">
-              <AdminInput
-                id="disc-fsize"
-                value={form.fileSize}
-                onChange={(e) => setForm({ ...form, fileSize: e.target.value })}
-                placeholder="1.4 MB…"
-              />
-            </AdminField>
-          </div>
+          <AdminFormSection title="Document Metadata & Verification">
+            <div className="grid gap-3.5 sm:grid-cols-4">
+              <AdminField id="disc-fy" label="Fiscal Year">
+                <AdminInput
+                  id="disc-fy"
+                  type="number"
+                  value={form.fiscalYear}
+                  onChange={(e) => setForm({ ...form, fiscalYear: e.target.value })}
+                />
+              </AdminField>
+              <AdminField id="disc-q" label="Quarter">
+                <AdminInput
+                  id="disc-q"
+                  value={form.quarter}
+                  onChange={(e) => setForm({ ...form, quarter: e.target.value })}
+                  placeholder="Q4…"
+                />
+              </AdminField>
+              <AdminField id="disc-fname" label="PDF File Name">
+                <AdminInput
+                  id="disc-fname"
+                  value={form.fileName}
+                  onChange={(e) => setForm({ ...form, fileName: e.target.value })}
+                  placeholder={`ABYIP_${currentFY}.pdf…`}
+                />
+              </AdminField>
+              <AdminField id="disc-fsize" label="File Size">
+                <AdminInput
+                  id="disc-fsize"
+                  value={form.fileSize}
+                  onChange={(e) => setForm({ ...form, fileSize: e.target.value })}
+                  placeholder="1.4 MB…"
+                />
+              </AdminField>
+            </div>
 
-          <AdminSwitchField
-            id="disc-verified"
-            label="Mark as CYDO / DILG Verified"
-            description="Displays the official verification seal on the public transparency board."
-            checked={form.verified}
-            onCheckedChange={(checked) => setForm({ ...form, verified: checked })}
-          />
+            <AdminSwitchField
+              id="disc-verified"
+              label="Mark as CYDO / DILG Verified"
+              description="Displays the official verification seal on the public transparency board."
+              checked={form.verified}
+              onCheckedChange={(checked) => setForm({ ...form, verified: checked })}
+            />
+
+            <AdminSwitchField
+              id="disc-featured"
+              label="Feature on Transparency Board"
+              description="Pins this filing as the top spotlight on the public Transparency Board and Overview page."
+              checked={form.isFeatured}
+              onCheckedChange={(checked) => setForm({ ...form, isFeatured: checked })}
+            />
+          </AdminFormSection>
 
           {formError ? (
             <p
@@ -566,25 +647,28 @@ export function DisclosuresPanel({
             </p>
           ) : null}
 
-          <div className="flex items-center justify-end gap-3 pt-2">
-            <button
-              type="button"
+          <div className="flex items-center justify-end gap-2.5 pt-1">
+            <GlassButton
+              size="md"
+              material="tinted"
               onClick={() => setModalOpen(false)}
-              className="pill-tactile-3d cursor-pointer rounded-full px-5 py-2.5 font-mono text-xs font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-primary-pink"
+              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="submit"
+              size="md"
+              material="tinted"
               disabled={isSaving}
-              className="pill-pink-3d cursor-pointer rounded-full px-6 py-2.5 font-mono text-xs font-bold tracking-wider uppercase disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary-pink"
+              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving
                 ? "Saving…"
                 : editing
                   ? "Save Changes"
                   : "Publish Disclosure"}
-            </button>
+            </GlassButton>
           </div>
         </form>
       </AdminModal>

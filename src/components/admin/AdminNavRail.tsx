@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
   LayoutDashboard,
@@ -14,6 +15,18 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { ScallopLogo } from "@/components/brand/ScallopLogo";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { GlassLens } from "@/components/liquid-glass/glass-lens";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from "@/components/liquid-glass/glass-button-group";
+import {
+  DISKLOS_GLASS_SURFACE,
+  navigateWithSweep,
+} from "@/lib/disklose-glass";
 
 export type AdminTabId =
   | "overview"
@@ -84,7 +97,7 @@ const NAV_ITEMS: Array<{
   {
     id: "programs",
     label: "Programs & Notices",
-    shortLabel: "Programs",
+    shortLabel: "Events",
     icon: CalendarDays,
     countKey: "programs",
   },
@@ -105,102 +118,115 @@ export function AdminNavRail({
   onSignOut,
   isSigningOut = false,
 }: AdminNavRailProps) {
+  const router = useRouter();
   return (
     <>
-      {/* Desktop Tactile Nav Rail (1:1 Penpot 06 SK Admin Dashboard: w=232, r=22) */}
+      {/* Desktop Full-Height Sticky Control Sidebar with Real Vertical GlassLens */}
       <aside
         aria-label="SK Admin Navigation"
-        className="surface-bento hidden lg:flex lg:w-[232px] lg:shrink-0 lg:flex-col lg:justify-between lg:rounded-[22px] lg:p-3.5 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)]"
+        className="hidden lg:sticky lg:top-3 lg:block lg:h-[calc(100dvh-1.5rem)] lg:w-[256px] lg:shrink-0"
       >
-        <div className="space-y-5">
-          {/* Brand Header (1:1 Penpot: 30px scallop + diSKlose + ADMIN PORTAL) */}
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative flex h-full w-full flex-col justify-between rounded-[26px] p-4"
+        >
+        <div className="flex min-h-0 flex-1 flex-col gap-5">
+          {/* Brand Header */}
           <div className="flex items-center gap-2.5 px-1 pt-0.5">
             <motion.div
               whileHover={{ rotate: 12, scale: 1.05 }}
               transition={{ type: "spring", stiffness: 360, damping: 22 }}
               className="shrink-0"
             >
-              <ScallopLogo size={32} />
+              <ScallopLogo size={34} />
             </motion.div>
             <div className="min-w-0">
               <p
                 translate="no"
                 className="font-display text-lg font-extrabold leading-tight tracking-tight text-on-surface"
               >
-                diSKlose
+                di<span className="text-primary-pink">SK</span>lose
               </p>
               <p className="truncate font-mono text-[9px] font-bold tracking-[0.14em] text-primary-pink uppercase">
-                ADMIN PORTAL
+                SK CONTROL CENTER
               </p>
             </div>
           </div>
 
-          {/* Nav Items (1:1 Penpot: r=13 active squircle pill) */}
-          <nav className="space-y-1">
-            <ul className="space-y-1" role="tablist" aria-orientation="vertical">
+          {/* Vertical Grabbable Liquid Glass Lens Nav */}
+          <nav className="min-h-0 flex-1 overflow-y-auto pr-0.5">
+            <div
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label="Admin sections"
+              data-glass-host=""
+              className="relative isolate flex flex-col gap-1 select-none"
+            >
+              <GlassLens value={activeTab} orientation="vertical" />
+
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
-                const badgeCount = item.countKey ? counts[item.countKey] : undefined;
+                const badgeCount = item.countKey
+                  ? counts[item.countKey]
+                  : undefined;
 
                 return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => onSelectTab(item.id)}
-                      className={`relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[13px] px-3 py-2.5 text-left text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink ${
-                        isActive
-                          ? "text-white"
-                          : "text-on-surface-variant hover:text-on-surface"
-                      }`}
-                    >
-                      {isActive ? (
-                        <motion.span
-                          layoutId="admin-nav-active-pill"
-                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="pill-pink-3d absolute inset-0 rounded-[13px]"
-                          aria-hidden="true"
-                        />
-                      ) : null}
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => onSelectTab(item.id)}
+                    className={`relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[14px] px-3 py-2.5 text-left text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink ${
+                      isActive
+                        ? "text-white [[data-glass-traveling]_&]:text-on-surface-variant"
+                        : "text-on-surface-variant hover:text-on-surface"
+                    }`}
+                  >
+                    {isActive && (
+                      <span
+                        data-glass-highlight=""
+                        className="pointer-events-none absolute inset-0 rounded-[14px] bg-[#FF4D94] [[data-glass-moving]_&]:opacity-0"
+                        aria-hidden="true"
+                      />
+                    )}
 
-                      <span className="relative z-10 flex min-w-0 items-center gap-2.5">
-                        <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        <span className="truncate">{item.label}</span>
+                    <span className="relative z-20 flex min-w-0 items-center gap-2.5">
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+
+                    {badgeCount !== undefined ? (
+                      <span
+                        className={`relative z-20 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-bold tabular-nums ${
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : item.id === "feedback" && badgeCount > 0
+                              ? "bg-primary-pink/20 text-primary-pink"
+                              : "bg-surface-recessed text-on-surface-variant"
+                        }`}
+                      >
+                        {badgeCount}
                       </span>
-
-                      {badgeCount !== undefined ? (
-                        <span
-                          className={`relative z-10 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-bold tabular-nums ${
-                            isActive
-                              ? "bg-white/20 text-white"
-                              : item.id === "feedback" && badgeCount > 0
-                                ? "bg-primary-pink/20 text-primary-pink"
-                                : "bg-surface-recessed text-on-surface-variant"
-                          }`}
-                        >
-                          {badgeCount}
-                        </span>
-                      ) : null}
-                    </button>
-                  </li>
+                    ) : null}
+                  </button>
                 );
               })}
-            </ul>
+            </div>
           </nav>
         </div>
 
-        {/* Role-Based Access Recessed Card (1:1 Penpot: r=16 recessed well) */}
-        <div className="space-y-2.5 pt-4">
-          <div className="surface-recessed rounded-[16px] p-3.5">
+        {/* Role-Based Access Recessed Card + Unified GlassButtonGroup */}
+        <div className="space-y-3 border-t border-white/10 pt-3.5 [[data-theme=light]_&]:border-black/10">
+          <div className="surface-recessed rounded-[16px] p-3">
             <div className="flex items-center gap-1.5 text-primary-pink">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="font-mono text-[8.5px] font-bold tracking-[0.14em] uppercase">
                 ROLE-BASED ACCESS
               </span>
             </div>
-            <p className="mt-2 truncate font-display text-[13px] font-bold text-on-surface">
+            <p className="mt-1.5 truncate font-display text-[13px] font-bold text-on-surface">
               {adminUser?.name ?? "Danielle Garcia"}
             </p>
             <p className="truncate text-[11px] font-medium text-on-surface-variant">
@@ -208,54 +234,69 @@ export function AdminNavRail({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <Link
-              href="/"
-              className="pill-tactile-3d inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 font-mono text-[10px] font-bold tracking-wider uppercase transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          <div className="flex justify-center">
+            <GlassButtonGroup
+              size="sm"
+              aria-label="Admin session actions"
+              className="border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
             >
-              <ExternalLink className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
-              <span>Portal</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={onSignOut}
-              disabled={isSigningOut}
-              className="pill-tactile-3d inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-2 font-mono text-[10px] font-bold tracking-wider uppercase transition-transform hover:-translate-y-0.5 active:translate-y-0.5 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
-            >
-              <LogOut className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
-              <span>{isSigningOut ? "…" : "Sign Out"}</span>
-            </button>
+              <GlassButtonGroupItem asChild>
+                <Link
+                  href="/"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    navigateWithSweep(router, "/", e.currentTarget, "center");
+                  }}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  <ExternalLink
+                    className="h-3.5 w-3.5 text-primary-pink"
+                    aria-hidden="true"
+                  />
+                  <span>Portal</span>
+                </Link>
+              </GlassButtonGroupItem>
+              <GlassButtonGroupSeparator />
+              <GlassButtonGroupItem
+                onClick={onSignOut}
+                disabled={isSigningOut}
+                reveal="Sign Out"
+              >
+                <LogOut
+                  className="h-3.5 w-3.5 text-primary-pink"
+                  aria-hidden="true"
+                />
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
           </div>
         </div>
+        </GlassCard>
       </aside>
 
-      {/* Mobile / Tablet Compact Tactile Nav Dock */}
+      {/* Mobile / Tablet Liquid Glass Segmented Nav */}
       <nav
         aria-label="SK Admin Mobile Navigation"
-        className="surface-bento lg:hidden rounded-[22px] p-1.5"
+        className="lg:hidden"
       >
-        <div className="surface-recessed flex gap-1 overflow-x-auto rounded-[16px] p-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectTab(item.id)}
-                className={`inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 font-mono text-[10px] font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink ${
-                  isActive
-                    ? "pill-pink-3d text-white"
-                    : "text-on-surface-variant hover:text-on-surface"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{item.shortLabel}</span>
-              </button>
-            );
-          })}
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative rounded-[22px] p-2"
+        >
+        <div className="no-scrollbar max-w-full overflow-x-auto py-0.5">
+          <GlassTabs
+            aria-label="Admin sections"
+            size="sm"
+            value={activeTab}
+            onValueChange={(v) => onSelectTab(v as AdminTabId)}
+            highlightClassName="bg-[#FF4D94] text-white"
+            options={NAV_ITEMS.map((item) => ({
+              value: item.id,
+              label: item.shortLabel,
+            }))}
+          />
         </div>
+        </GlassCard>
       </nav>
     </>
   );

@@ -1,14 +1,57 @@
 "use client";
 
-import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
-import * as Switch from "@radix-ui/react-switch";
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
+import {
+  GlassSelect,
+  type GlassSelectOption,
+} from "@/components/liquid-glass/glass-select";
+import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
+import {
+  DISKLOS_INPUT_CLASS,
+  DISKLOS_INPUT_OPTICS,
+} from "@/lib/disklose-glass";
 
 interface FieldWrapperProps {
   id: string;
   label: string;
   hint?: string;
   required?: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
+}
+
+export function AdminFormSection({
+  title,
+  description,
+  children,
+}: {
+  title?: string;
+  description?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="surface-recessed space-y-3.5 rounded-[20px] p-4">
+      {(title || description) && (
+        <div className="space-y-0.5 border-b border-white/10 pb-2.5 [[data-theme=light]_&]:border-black/10">
+          {title ? (
+            <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-primary-pink uppercase">
+              {title}
+            </p>
+          ) : null}
+          {description ? (
+            <p className="text-xs text-on-surface-variant">{description}</p>
+          ) : null}
+        </div>
+      )}
+      {children}
+    </section>
+  );
 }
 
 export function AdminField({
@@ -23,7 +66,7 @@ export function AdminField({
       <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={id}
-          className="block font-mono text-[11px] font-bold tracking-wider text-on-surface-variant uppercase"
+          className="block font-mono text-[10px] font-bold tracking-[0.12em] text-on-surface-variant uppercase"
         >
           {label}
           {required ? <span className="ml-1 text-primary-pink">*</span> : null}
@@ -41,12 +84,22 @@ export function AdminField({
 
 export function AdminInput({
   className = "",
+  value,
+  defaultValue,
+  onChange,
   ...props
 }: InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <input
-      {...props}
-      className={`surface-recessed w-full rounded-2xl px-4 py-2.5 text-base font-medium text-on-surface placeholder:text-on-surface-variant/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink sm:text-sm ${className}`}
+    <GlassInput
+      size="md"
+      material="tinted"
+      optics={DISKLOS_INPUT_OPTICS}
+      clearable={false}
+      value={value !== undefined ? String(value) : undefined}
+      defaultValue={defaultValue !== undefined ? String(defaultValue) : undefined}
+      onChange={onChange}
+      className={`${DISKLOS_INPUT_CLASS} ${className}`.trim()}
+      {...(props as Record<string, unknown>)}
     />
   );
 }
@@ -58,7 +111,7 @@ export function AdminTextarea({
   return (
     <textarea
       {...props}
-      className={`surface-recessed w-full rounded-2xl px-4 py-3 text-base font-medium leading-relaxed text-on-surface placeholder:text-on-surface-variant/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink sm:text-sm ${className}`}
+      className={`surface-tile w-full rounded-[16px] px-4 py-3 text-base font-medium leading-relaxed text-on-surface placeholder:text-on-surface-variant/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink sm:text-sm ${className}`}
     />
   );
 }
@@ -71,10 +124,47 @@ export function AdminSelect({
   return (
     <select
       {...props}
-      className={`surface-recessed w-full rounded-2xl bg-surface-recessed px-4 py-2.5 text-base font-medium text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink sm:text-sm ${className}`}
+      className={`surface-tile w-full rounded-full px-4 py-2.5 text-base font-medium text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink sm:text-sm ${className}`}
     >
       {children}
     </select>
+  );
+}
+
+export function AdminGlassSelect({
+  label,
+  options,
+  value,
+  onValueChange,
+  placeholder,
+  disabled,
+  className = "",
+}: {
+  label: ReactNode;
+  options: GlassSelectOption[];
+  value: string;
+  onValueChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
+}) {
+  return (
+    <GlassSelect
+      label={
+        <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-on-surface-variant uppercase">
+          {label}
+        </span>
+      }
+      options={options}
+      value={value}
+      onValueChange={(next) => {
+        if (next) onValueChange(next);
+      }}
+      placeholder={placeholder}
+      disabled={disabled}
+      tempo="quick"
+      className={`w-full ${className}`.trim()}
+    />
   );
 }
 
@@ -87,32 +177,53 @@ interface AdminSwitchFieldProps {
 }
 
 export function AdminSwitchField({
-  id,
   label,
   description,
   checked,
   onCheckedChange,
 }: AdminSwitchFieldProps) {
   return (
-    <div className="surface-tile flex items-center justify-between gap-4 rounded-2xl px-4 py-3">
-      <label htmlFor={id} className="min-w-0 cursor-pointer">
-        <span className="block text-sm font-semibold text-on-surface">
-          {label}
-        </span>
-        {description ? (
-          <span className="mt-0.5 block text-xs text-on-surface-variant">
-            {description}
-          </span>
-        ) : null}
-      </label>
-      <Switch.Root
-        id={id}
+    <div className="surface-recessed rounded-[18px] px-4 py-3">
+      <Switch
         checked={checked}
-        onCheckedChange={onCheckedChange}
-        className="surface-recessed relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink data-[state=checked]:bg-primary-container"
-      >
-        <Switch.Thumb className="block h-6 w-6 rounded-full bg-on-surface-variant shadow-md transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-pink" />
-      </Switch.Root>
+        onChange={onCheckedChange}
+        color="#FF4D94"
+        size="md"
+        label={label}
+        description={description}
+      />
+    </div>
+  );
+}
+
+export function AdminRangeField({
+  label,
+  value,
+  onChange,
+  min = 0,
+  max = 100,
+  step = 5,
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+}) {
+  return (
+    <div className="surface-recessed rounded-[18px] px-4 py-3.5">
+      <RangeSlider
+        label={label}
+        value={value}
+        onChange={onChange}
+        min={min}
+        max={max}
+        step={step}
+        showValue
+        color="#FF4D94"
+        size="md"
+      />
     </div>
   );
 }

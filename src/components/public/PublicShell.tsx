@@ -4,6 +4,9 @@ import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { AmbientBackdrop } from "@/components/brand/AmbientBackdrop";
 import { ScallopLogo } from "@/components/brand/ScallopLogo";
 import { MobileNavDock, PortalHeader } from "@/components/ui";
+import { SweepButton } from "@/components/ui/SweepButton";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { DISKLOS_GLASS_SURFACE } from "@/lib/disklose-glass";
 
 export function PublicShell({ children }: { children: ReactNode }) {
   return (
@@ -20,13 +23,16 @@ export function PublicShell({ children }: { children: ReactNode }) {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-7xl flex-1 px-3.5 pb-6 pt-4 sm:px-6 sm:pt-6 md:pb-8 lg:px-8"
+        className="mx-auto w-full max-w-7xl flex-1 px-4 pb-6 pt-7 sm:px-6 sm:pt-9 md:pb-8 lg:px-8 lg:pt-10"
       >
         {children}
       </main>
 
-      <footer className="mx-auto w-full max-w-7xl px-3.5 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-8 lg:px-8">
-        <div className="surface-bento flex flex-col items-start justify-between gap-3.5 rounded-[24px] px-4 py-4 sm:rounded-[28px] sm:px-6 lg:flex-row lg:items-center">
+      <footer className="mx-auto w-full max-w-7xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-8 lg:px-8">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative flex flex-col items-start justify-between gap-3.5 rounded-[24px] px-4 py-4 sm:rounded-[28px] sm:px-6 lg:flex-row lg:items-center"
+        >
           <div className="flex min-w-0 items-center gap-3">
             <ScallopLogo size={30} className="shrink-0" />
             <div className="min-w-0">
@@ -40,17 +46,17 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <Link
+            <SweepButton
               href="/about"
-              className="group pill-pink-3d inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] font-bold tracking-wider uppercase transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+              size="sm"
+              material="tinted"
+              icon={<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
+              className="bg-[#FF4D94] font-mono text-[10px] font-bold tracking-wider text-white uppercase"
             >
               <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>About This Project • PUP San Pedro BSIT 4-1</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+              <span className="sm:hidden">About • PUP BSIT 4-1</span>
+              <span className="hidden sm:inline">About This Project • PUP San Pedro BSIT 4-1</span>
+            </SweepButton>
 
             <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-bold tracking-wider uppercase">
               <Link
@@ -60,12 +66,6 @@ export function PublicShell({ children }: { children: ReactNode }) {
                 Board
               </Link>
               <Link
-                href="/design-system"
-                className="text-on-surface-variant transition-colors hover:text-primary-pink"
-              >
-                Design System
-              </Link>
-              <Link
                 href="/admin/login"
                 className="text-primary-pink transition-opacity hover:opacity-80"
               >
@@ -73,7 +73,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               </Link>
             </div>
           </div>
-        </div>
+        </GlassCard>
       </footer>
 
       <MobileNavDock />

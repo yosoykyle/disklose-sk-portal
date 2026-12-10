@@ -1,2 +1,2 @@
 [build]
-  command = "npx prisma generate && npm run build"
+  command = "npx prisma generate && ( [ -z \"$NETLIFY_DB_URL\" ] || npx prisma db push ) && npm run build"

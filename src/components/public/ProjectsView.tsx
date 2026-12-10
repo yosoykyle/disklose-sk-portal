@@ -1,14 +1,31 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Archive, ArrowRight, ChevronDown, ChevronUp, MapPin } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  AlertCircle,
+  Archive,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  MapPin,
+  RefreshCw,
+} from "lucide-react";
 import {
   BentoCard,
-  PillButton,
   RecessedProgressBar,
   TactileTile,
   WidgetRing,
 } from "@/components/ui";
+import { SweepButton } from "@/components/ui/SweepButton";
+import {
+  DISKLOS_GLASS_SURFACE,
+  DISKLOS_SECONDARY_BTN_CLASS,
+  runWithSweep,
+} from "@/lib/disklose-glass";
+import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import {
   fetchProjects,
   formatDate,
@@ -26,27 +43,29 @@ function normalizeStatus(status: string): ProjectFilter {
 }
 
 export function ProjectsView() {
+  const currentFY = useCurrentFiscalYear();
   const [projects, setProjects] = useState<PublicProject[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [filter, setFilter] = useState<ProjectFilter>("ALL");
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  useEffect(() => {
-    let mounted = true;
-    fetchProjects()
-      .then((items) => {
-        if (mounted) {
-          setProjects(items);
-          setLoading(false);
-        }
-      })
-      .catch(() => {
-        if (mounted) setLoading(false);
-      });
-    return () => {
-      mounted = false;
-    };
+  const loadProjects = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const items = await fetchProjects();
+      setProjects(items);
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadProjects();
+  }, [loadProjects]);
 
   const counts = useMemo(() => {
     const ongoing = projects.filter((p) => normalizeStatus(p.status) === "ONGOING").length;
@@ -66,60 +85,49 @@ export function ProjectsView() {
     return projects.filter((p) => normalizeStatus(p.status) === filter);
   }, [projects, filter]);
 
-  return (
-    <div className="space-y-4 sm:space-y-5">
-      {/* Header */}
-      <div>
-        <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-primary-pink uppercase sm:text-[11px]">
-          Projects &amp; Accomplishments
-        </p>
-        <h1 className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl lg:text-4xl">
-          Community Projects
-        </h1>
-      </div>
+  const hasDelayed = useMemo(
+    () => projects.some((p) => p.status.toUpperCase().includes("DELAY")),
+    [projects]
+  );
 
-      {/* Filter Pills */}
-      <div
-        className="flex flex-wrap items-center gap-1.5 sm:gap-2"
-        role="group"
-        aria-label="Filter projects by status"
-      >
-        <PillButton
-          size="sm"
-          variant="tactile"
-          active={filter === "ALL"}
-          onClick={() => setFilter("ALL")}
-          className="!px-3 !py-1.5 !text-[10px]"
-        >
-          All ({counts.all})
-        </PillButton>
-        <PillButton
-          size="sm"
-          variant="tactile"
-          active={filter === "ONGOING"}
-          onClick={() => setFilter("ONGOING")}
-          className="!px-3 !py-1.5 !text-[10px]"
-        >
-          Ongoing ({counts.ongoing})
-        </PillButton>
-        <PillButton
-          size="sm"
-          variant="tactile"
-          active={filter === "COMPLETED"}
-          onClick={() => setFilter("COMPLETED")}
-          className="!px-3 !py-1.5 !text-[10px]"
-        >
-          Done ({counts.completed})
-        </PillButton>
-        <PillButton
-          size="sm"
-          variant="tactile"
-          active={filter === "PLANNED"}
-          onClick={() => setFilter("PLANNED")}
-          className="!px-3 !py-1.5 !text-[10px]"
-        >
-          Planned ({counts.planned})
-        </PillButton>
+  const completionBadge = useMemo(() => {
+    if (loading) return { label: "LOADING…", isPink: false };
+    if (loadError) return { label: "UNAVAILABLE", isPink: false };
+    if (projects.length === 0) return { label: "NO RECORDS", isPink: false };
+    if (hasDelayed) return { label: "ATTENTION NEEDED", isPink: false };
+    if (avgCompletion >= 100) return { label: "ALL COMPLETED", isPink: true };
+    if (avgCompletion >= 50) return { label: "ON TRACK", isPink: true };
+    return { label: "IN PROGRESS", isPink: false };
+  }, [loading, loadError, projects.length, hasDelayed, avgCompletion]);
+
+  return (
+    <div className="space-y-5 sm:space-y-6">
+      {/* Header + Inline Liquid Glass Status Switcher */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-primary-pink uppercase sm:text-[11px]">
+            PROJECTS &amp; ACCOMPLISHMENTS
+          </p>
+          <h1 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight text-balance text-on-surface sm:text-3xl lg:text-4xl">
+            Community Projects
+          </h1>
+        </div>
+
+        <div className="w-fit max-w-full shrink-0">
+          <GlassTabs
+            aria-label="Filter projects by status"
+            size="sm"
+            value={filter}
+            onValueChange={(v) => setFilter(v as ProjectFilter)}
+            highlightClassName="bg-[#FF4D94] text-white"
+            options={[
+              { value: "ALL", label: `All (${counts.all})` },
+              { value: "ONGOING", label: `Ongoing (${counts.ongoing})` },
+              { value: "COMPLETED", label: `Done (${counts.completed})` },
+              { value: "PLANNED", label: `Planned (${counts.planned})` },
+            ]}
+          />
+        </div>
       </div>
 
       {/* KPI Row — Apple HIG Widgets */}
@@ -137,7 +145,7 @@ export function ProjectsView() {
             </p>
           </div>
           <span className="surface-recessed hidden shrink-0 rounded-full px-3 py-1 font-mono text-[9px] font-bold tracking-wider text-primary-pink uppercase tabular-nums sm:inline-block">
-            FY 2026
+            FY {currentFY}
           </span>
         </TactileTile>
 
@@ -147,10 +155,16 @@ export function ProjectsView() {
               AVG. COMPLETION
             </p>
             <p className="mt-1 font-display text-2xl font-extrabold text-primary-pink tabular-nums sm:text-4xl">
-              {loading ? "…" : `${avgCompletion}%`}
+              {loading ? "…" : loadError ? "—" : `${avgCompletion}%`}
             </p>
-            <span className="pill-pink-3d mt-1 inline-block rounded-full px-2 py-0.5 font-mono text-[8px] font-bold tracking-wider uppercase sm:px-2.5 sm:text-[9px]">
-              ON TRACK
+            <span
+              className={`mt-1 inline-block rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider uppercase ${
+                completionBadge.isPink
+                  ? "pill-pink-3d"
+                  : "surface-recessed text-on-surface-variant"
+              }`}
+            >
+              {completionBadge.label}
             </span>
           </div>
           <WidgetRing
@@ -173,15 +187,50 @@ export function ProjectsView() {
             </BentoCard>
           ))}
         </div>
+      ) : loadError ? (
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative flex flex-col items-center gap-3 rounded-[28px] p-5 text-center sm:p-6"
+        >
+          <AlertCircle className="h-5 w-5 text-primary-pink" aria-hidden="true" />
+          <div>
+            <p className="font-display text-lg font-bold text-on-surface">
+              Unable to load community projects
+            </p>
+            <p className="mt-1 text-sm text-on-surface-variant">
+              The project records service is temporarily unreachable. Please retry.
+            </p>
+          </div>
+          <GlassButton
+            type="button"
+            size="sm"
+            material="tinted"
+            disabled={loading}
+            icon={
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                aria-hidden="true"
+              />
+            }
+            iconPosition="start"
+            onClick={(e) => void runWithSweep(e.currentTarget, loadProjects)}
+            className="bg-[#FF4D94] font-mono text-[10px] font-bold tracking-wider text-white uppercase"
+          >
+            Retry
+          </GlassButton>
+        </GlassCard>
       ) : filtered.length === 0 ? (
-        <BentoCard padding="lg" className="text-center">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative rounded-[28px] p-5 text-center sm:p-6"
+        >
           <p className="font-display text-lg font-bold text-on-surface">
             No projects in this status
           </p>
           <p className="mt-1 text-sm text-on-surface-variant">
-            Select another filter pill above to browse SK initiatives.
+            Select another status above to view other projects.
           </p>
-        </BentoCard>
+        </GlassCard>
       ) : (
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((proj) => {
@@ -189,7 +238,11 @@ export function ProjectsView() {
             const isExpanded = expandedId === proj.id;
 
             return (
-              <BentoCard key={proj.id} padding="md" className="flex flex-col justify-between gap-4">
+              <GlassCard
+                key={proj.id}
+                {...DISKLOS_GLASS_SURFACE}
+                className="relative flex flex-col justify-between gap-4 rounded-[28px] p-4 sm:p-5"
+              >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -269,39 +322,36 @@ export function ProjectsView() {
                     </div>
                   )}
                 </div>
-              </BentoCard>
+              </GlassCard>
             );
           })}
         </div>
       )}
 
-      {/* 2025 Turnover & Archive Card (Matches Penpot 03 Projects) */}
-      <BentoCard
-        shape="asymmetric"
-        variant="tonal"
-        padding="lg"
-        className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
+      {/* Grounded Archive Pointer (Links to Live Archived Filings on Transparency Board) */}
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative flex flex-col items-start justify-between gap-3 rounded-[28px] p-4 sm:flex-row sm:items-center sm:p-5"
       >
-        <div className="flex items-start gap-3.5">
-          <div className="surface-recessed flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-primary-pink">
-            <Archive className="h-5 w-5" aria-hidden="true" />
+        <div className="flex items-center gap-3">
+          <div className="surface-recessed flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-primary-pink">
+            <Archive className="h-4 w-4" aria-hidden="true" />
           </div>
-          <div>
-            <h2 className="font-display text-lg font-extrabold text-on-surface">
-              2025 Turnover &amp; Archive
-            </h2>
-            <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-on-surface-variant sm:text-sm">
-              Browse past SK accomplishments, COA liquidation summaries, and DILG MC
-              2023-047 turnover records.
-            </p>
-          </div>
+          <p className="text-xs leading-relaxed text-on-surface-variant sm:text-sm">
+            Looking for past liquidation reports or archived project filings? Browse the SK Transparency Board archive.
+          </p>
         </div>
 
-        <PillButton href="/transparency" variant="pink" size="md">
-          <span>OPEN ARCHIVE</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </PillButton>
-      </BentoCard>
+        <SweepButton
+          href="/transparency?status=ARCHIVED"
+          size="sm"
+          material="tinted"
+          icon={<ArrowRight className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />}
+          className={`${DISKLOS_SECONDARY_BTN_CLASS} shrink-0 font-mono text-[10px] font-bold tracking-wider uppercase`}
+        >
+          View Archive
+        </SweepButton>
+      </GlassCard>
     </div>
   );
 }

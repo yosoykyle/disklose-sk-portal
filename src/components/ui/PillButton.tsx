@@ -1,14 +1,21 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { useRouter } from "next/navigation";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import {
+  DISKLOS_SECONDARY_BTN_CLASS,
+  navigateWithSweep,
+} from "@/lib/disklose-glass";
 
 export interface PillButtonProps {
   children: ReactNode;
   variant?: "pink" | "tactile" | "recessed";
   size?: "sm" | "md" | "lg";
+  material?: "clear" | "tinted";
   href?: string;
+  sweep?: boolean;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
@@ -19,17 +26,13 @@ export interface PillButtonProps {
   rel?: string;
 }
 
-const SIZE_MAP = {
-  sm: "px-3.5 py-1.5 text-[11px] gap-1.5",
-  md: "px-5 py-2.5 text-xs gap-2",
-  lg: "px-6 py-3 text-xs sm:text-sm gap-2.5",
-};
-
 export function PillButton({
   children,
   variant = "pink",
   size = "md",
+  material,
   href,
+  sweep = true,
   onClick,
   type = "button",
   disabled = false,
@@ -39,53 +42,72 @@ export function PillButton({
   target,
   rel,
 }: PillButtonProps) {
-  const prefersReducedMotion = useReducedMotion();
-
+  const router = useRouter();
   const resolvedVariant = active ? "pink" : variant;
+  const resolvedMaterial =
+    material ?? (resolvedVariant === "recessed" ? "clear" : "tinted");
+
   const variantClass =
     resolvedVariant === "pink"
-      ? "pill-pink-3d text-white"
+      ? "bg-[#FF4D94] text-white"
       : resolvedVariant === "recessed"
-        ? "surface-recessed text-on-surface-variant hover:text-on-surface"
-        : "pill-tactile-3d text-on-surface";
+        ? "text-on-surface"
+        : DISKLOS_SECONDARY_BTN_CLASS;
 
-  const baseClass = `inline-flex items-center justify-center rounded-full font-mono font-bold tracking-wider uppercase select-none transition-[opacity,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink touch-manipulation ${SIZE_MAP[size]} ${variantClass} ${
-    disabled ? "opacity-55 cursor-not-allowed" : "cursor-pointer"
-  } ${className}`;
+  const combinedClass = `font-mono font-bold tracking-wider uppercase select-none touch-manipulation ${variantClass} ${className}`.trim();
 
   if (href && !disabled) {
+    const isExternal = target === "_blank" || /^https?:\/\//i.test(href);
+    const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>) => {
+      if (
+        !sweep ||
+        isExternal ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey ||
+        e.button !== 0
+      ) {
+        return;
+      }
+      e.preventDefault();
+      navigateWithSweep(router, href, e.currentTarget, "center");
+    };
+
     return (
-      <motion.div
-        whileHover={prefersReducedMotion ? undefined : { y: -1 }}
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.96, y: 1 }}
-        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-        className="inline-flex"
+      <GlassButton
+        asChild
+        size={size}
+        material={resolvedMaterial}
+        className={combinedClass}
       >
         <Link
           href={href}
+          onClick={handleLinkClick}
           aria-label={ariaLabel}
           target={target}
           rel={rel}
-          className={baseClass}
+          className="inline-flex items-center justify-center gap-2"
         >
           {children}
         </Link>
-      </motion.div>
+      </GlassButton>
     );
   }
 
   return (
-    <motion.button
+    <GlassButton
       type={type}
-      onClick={onClick}
+      size={size}
+      material={resolvedMaterial}
       disabled={disabled}
+      onClick={onClick}
       aria-label={ariaLabel}
-      whileHover={disabled || prefersReducedMotion ? undefined : { y: -1 }}
-      whileTap={disabled || prefersReducedMotion ? undefined : { scale: 0.96, y: 1 }}
-      transition={{ type: "spring", stiffness: 500, damping: 30 }}
-      className={baseClass}
+      className={combinedClass}
     >
-      {children}
-    </motion.button>
+      <span className="inline-flex items-center justify-center gap-2">
+        {children}
+      </span>
+    </GlassButton>
   );
 }

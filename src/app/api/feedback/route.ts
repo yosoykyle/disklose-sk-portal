@@ -100,8 +100,12 @@ export async function POST(request: NextRequest) {
       return jsonError("subject and message are required", 400);
     }
 
-    const count = await prisma.youthFeedback.count();
-    const trackingCode = `FB-${109 + count}`;
+    const latest = await prisma.youthFeedback.findFirst({
+      orderBy: { id: "desc" },
+      select: { id: true },
+    });
+    const rand = Math.random().toString(36).slice(2, 4).toUpperCase();
+    const trackingCode = `FB-${110 + (latest?.id ?? 0)}-${rand}`;
 
     const created = await prisma.youthFeedback.create({
       data: {

@@ -1,3 +1,4 @@
+import { getCurrentFiscalYear } from "@/lib/fiscal-year";
 import type {
   BudgetAllocationDTO,
   BudgetSummaryDTO,
@@ -26,6 +27,7 @@ export interface PublicDisclosure {
   fileSize: string | null;
   fiscalYear: number;
   quarter: string;
+  isFeatured: boolean;
   status: string;
 }
 
@@ -151,6 +153,7 @@ function mapDisclosure(d: DisclosureDTO): PublicDisclosure {
     fileSize: d.fileSize,
     fiscalYear: d.fiscalYear,
     quarter: d.quarter,
+    isFeatured: Boolean(d.isFeatured),
     status: d.status,
   };
 }
@@ -215,10 +218,12 @@ function mapFeedback(f: YouthFeedbackDTO): PublicFeedbackItem {
 export async function fetchDisclosures(params?: {
   search?: string;
   category?: string;
+  status?: "PUBLISHED" | "ARCHIVED";
 }): Promise<PublicDisclosure[]> {
   const qs = new URLSearchParams();
   if (params?.search) qs.set("search", params.search);
   if (params?.category && params.category !== "ALL") qs.set("category", params.category);
+  if (params?.status) qs.set("status", params.status);
   const url = `/api/disclosures${qs.toString() ? `?${qs.toString()}` : ""}`;
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to load disclosures");
@@ -236,8 +241,12 @@ export async function fetchDisclosureById(id: string): Promise<PublicDisclosure 
   return json.item ? mapDisclosure(json.item) : null;
 }
 
-export async function fetchBudget(): Promise<PublicBudgetSummary> {
-  const res = await fetch("/api/budget?fiscalYear=2026", { cache: "no-store" });
+export async function fetchBudget(
+  fiscalYear?: number
+): Promise<PublicBudgetSummary> {
+  const qs =
+    typeof fiscalYear === "number" ? `?fiscalYear=${fiscalYear}` : "";
+  const res = await fetch(`/api/budget${qs}`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to load budget");
   const json = (await res.json()) as BudgetSummaryDTO;
 
@@ -271,7 +280,7 @@ export async function fetchBudget(): Promise<PublicBudgetSummary> {
   );
 
   return {
-    fiscalYear: json.fiscalYear ?? 2026,
+    fiscalYear: json.fiscalYear ?? fiscalYear ?? getCurrentFiscalYear(),
     totalAllocated: json.totalAllocated ?? 0,
     totalUtilized: json.totalUtilized ?? 0,
     remainingBalance: json.remainingBalance ?? 0,
@@ -329,4 +338,32 @@ export async function submitFeedback(payload: {
   }
   const json = (await res.json()) as { item: YouthFeedbackDTO };
   return mapFeedback(json.item);
+}
+
+export async function registerForProgram(
+  programId: string,
+  payload: {
+    fullName: string;
+    age: number;
+    purok: string;
+    contactEmail?: string;
+  }
+): Promise<{ registeredCount: number }> {
+  const res = await fetch(
+    `/api/programs/${encodeURIComponent(programId)}/register`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }
+  );
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(
+      typeof err?.error === "string"
+        ? err.error
+        : "Unable to complete event registration."
+    );
+  }
+  return (await res.json()) as { registeredCount: number };
 }

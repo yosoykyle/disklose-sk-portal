@@ -6,10 +6,15 @@ import { Edit3, FolderKanban, MapPin, Plus, Trash2, UserCheck } from "lucide-rea
 import type { ProjectDTO, ProjectStatus } from "@/lib/types";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   AdminField,
+  AdminFormSection,
+  AdminGlassSelect,
   AdminInput,
-  AdminSelect,
+  AdminRangeField,
   AdminTextarea,
   formatPHP,
   toDateInputValue,
@@ -74,7 +79,7 @@ export function ProjectsPanel({
       progress: "0",
       budget: "150000",
       spent: "0",
-      leadOfficial: "Danielle Garcia",
+      leadOfficial: "SK Council Officer",
       startDate: "",
       targetEndDate: "",
     });
@@ -140,14 +145,20 @@ export function ProjectsPanel({
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data?.error ?? "Unable to save project.");
+        const msg = data?.error ?? "Unable to save project.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
 
       setModalOpen(false);
+      toast.success(editing ? "Project updated" : "Project added", {
+        description: form.title.trim(),
+      });
       await onRefresh();
     } catch {
       setError("Network error while saving project.");
+      toast.error("Network error while saving project.");
     } finally {
       setIsSaving(false);
     }
@@ -162,8 +173,11 @@ export function ProjectsPanel({
         credentials: "include",
       });
       if (res.ok) {
+        toast.success("Project deleted", { description: deletingItem.title });
         setDeletingItem(null);
         await onRefresh();
+      } else {
+        toast.error("Unable to delete project.");
       }
     } finally {
       setIsDeleting(false);
@@ -172,41 +186,27 @@ export function ProjectsPanel({
 
   return (
     <div className="space-y-6">
-      {/* Header + Filter Pills + Avg Completion Ring */}
-      <section className="surface-bento rounded-[28px] p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setStatusFilter("ALL")}
-              className={`cursor-pointer rounded-full px-4 py-2 font-mono text-[10px] font-bold tracking-wider uppercase tabular-nums ${
-                statusFilter === "ALL"
-                  ? "pill-pink-3d"
-                  : "pill-tactile-3d text-on-surface-variant"
-              }`}
-            >
-              All ({items.length})
-            </button>
-            {PROJECT_STATUSES.map((status) => {
-              const count = items.filter((p) => p.status === status).length;
-              return (
-                <button
-                  key={status}
-                  type="button"
-                  onClick={() => setStatusFilter(status)}
-                  className={`cursor-pointer rounded-full px-4 py-2 font-mono text-[10px] font-bold tracking-wider uppercase tabular-nums ${
-                    statusFilter === status
-                      ? "pill-pink-3d"
-                      : "pill-tactile-3d text-on-surface-variant"
-                  }`}
-                >
-                  {status} ({count})
-                </button>
-              );
-            })}
+      {/* Header + Liquid Glass Status Tabs + Avg Completion Ring */}
+      <section className="surface-bento rounded-[26px] p-4 sm:p-5">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="no-scrollbar max-w-full overflow-x-auto py-0.5">
+            <GlassTabs
+              aria-label="Filter projects by status"
+              size="sm"
+              value={statusFilter}
+              onValueChange={(v) => setStatusFilter(v)}
+              highlightClassName="bg-[#FF4D94] text-white"
+              options={[
+                { value: "ALL", label: `All (${items.length})` },
+                ...PROJECT_STATUSES.map((status) => ({
+                  value: status,
+                  label: `${status} (${items.filter((p) => p.status === status).length})`,
+                })),
+              ]}
+            />
           </div>
 
-          <div className="flex items-center gap-3.5">
+          <div className="flex flex-wrap items-center gap-3">
             <div className="surface-tile flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-4">
               <AdminWidgetRing
                 percentage={avgProgress}
@@ -220,15 +220,16 @@ export function ProjectsPanel({
               </span>
             </div>
 
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.96, y: 1 }}
+            <GlassButton
+              size="md"
+              material="tinted"
+              icon={<Plus className="h-4 w-4" aria-hidden="true" />}
+              iconPosition="start"
               onClick={openCreate}
-              className="pill-pink-3d inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-primary-pink"
+              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>New Project</span>
-            </motion.button>
+              New Project
+            </GlassButton>
           </div>
         </div>
       </section>
@@ -344,120 +345,117 @@ export function ProjectsPanel({
         title={editing ? "Update SK Project" : "Create SK Project"}
       >
         <form onSubmit={handleSave} className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="proj-title" label="Project Title" required>
-              <AdminInput
-                id="proj-title"
+          <AdminFormSection title="Project Identity & Scope">
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="proj-title" label="Project Title" required>
+                <AdminInput
+                  id="proj-title"
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  placeholder="Free Wi-Fi & Study Hub Upgrade…"
+                />
+              </AdminField>
+              <AdminField id="proj-cat" label="Sector / Category">
+                <AdminInput
+                  id="proj-cat"
+                  value={form.category}
+                  onChange={(e) => setForm({ ...form, category: e.target.value })}
+                  placeholder="Education, Safety & Eco…"
+                />
+              </AdminField>
+            </div>
+
+            <AdminField id="proj-desc" label="Project Description" required>
+              <AdminTextarea
+                id="proj-desc"
+                rows={3}
                 required
-                value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
-                placeholder="Free Wi-Fi & Study Hub Upgrade…"
+                value={form.description}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                placeholder="Scope, beneficiaries, and deliverables…"
               />
             </AdminField>
-            <AdminField id="proj-cat" label="Sector / Category">
-              <AdminInput
-                id="proj-cat"
-                value={form.category}
-                onChange={(e) => setForm({ ...form, category: e.target.value })}
-                placeholder="Education, Safety & Eco…"
-              />
-            </AdminField>
-          </div>
+          </AdminFormSection>
 
-          <AdminField id="proj-desc" label="Project Description" required>
-            <AdminTextarea
-              id="proj-desc"
-              rows={3}
-              required
-              value={form.description}
-              onChange={(e) => setForm({ ...form, description: e.target.value })}
-              placeholder="Scope, beneficiaries, and deliverables…"
-            />
-          </AdminField>
-
-          <div className="grid gap-4 sm:grid-cols-3">
-            <AdminField id="proj-status" label="Status">
-              <AdminSelect
-                id="proj-status"
+          <AdminFormSection title="Status & Completion Progress">
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminGlassSelect
+                label="Status"
                 value={form.status}
-                onChange={(e) =>
-                  setForm({ ...form, status: e.target.value as ProjectStatus })
+                onValueChange={(val) =>
+                  setForm({ ...form, status: val as ProjectStatus })
                 }
-              >
-                {PROJECT_STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </AdminSelect>
-            </AdminField>
+                options={PROJECT_STATUSES.map((s) => ({ value: s, label: s }))}
+              />
 
-            <AdminField id="proj-progress" label="Progress (%)">
-              <AdminInput
-                id="proj-progress"
-                type="number"
-                min={0}
-                max={100}
-                value={form.progress}
-                onChange={(e) => setForm({ ...form, progress: e.target.value })}
-              />
-            </AdminField>
+              <AdminField id="proj-lead" label="Lead Official">
+                <AdminInput
+                  id="proj-lead"
+                  value={form.leadOfficial}
+                  onChange={(e) => setForm({ ...form, leadOfficial: e.target.value })}
+                />
+              </AdminField>
+            </div>
 
-            <AdminField id="proj-lead" label="Lead Official">
-              <AdminInput
-                id="proj-lead"
-                value={form.leadOfficial}
-                onChange={(e) => setForm({ ...form, leadOfficial: e.target.value })}
-              />
-            </AdminField>
-          </div>
+            <AdminRangeField
+              label="Completion Progress (%)"
+              value={Number(form.progress) || 0}
+              onChange={(val) => setForm({ ...form, progress: String(val) })}
+              min={0}
+              max={100}
+              step={5}
+            />
+          </AdminFormSection>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <AdminField id="proj-loc" label="Location">
-              <AdminInput
-                id="proj-loc"
-                value={form.location}
-                onChange={(e) => setForm({ ...form, location: e.target.value })}
-              />
-            </AdminField>
-            <AdminField id="proj-budget" label="Budget (PHP)">
-              <AdminInput
-                id="proj-budget"
-                type="number"
-                min={0}
-                value={form.budget}
-                onChange={(e) => setForm({ ...form, budget: e.target.value })}
-              />
-            </AdminField>
-            <AdminField id="proj-spent" label="Spent (PHP)">
-              <AdminInput
-                id="proj-spent"
-                type="number"
-                min={0}
-                value={form.spent}
-                onChange={(e) => setForm({ ...form, spent: e.target.value })}
-              />
-            </AdminField>
-          </div>
+          <AdminFormSection title="Location, Budget & Schedule">
+            <div className="grid gap-3.5 sm:grid-cols-3">
+              <AdminField id="proj-loc" label="Location">
+                <AdminInput
+                  id="proj-loc"
+                  value={form.location}
+                  onChange={(e) => setForm({ ...form, location: e.target.value })}
+                />
+              </AdminField>
+              <AdminField id="proj-budget" label="Budget (PHP)">
+                <AdminInput
+                  id="proj-budget"
+                  type="number"
+                  min={0}
+                  value={form.budget}
+                  onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                />
+              </AdminField>
+              <AdminField id="proj-spent" label="Spent (PHP)">
+                <AdminInput
+                  id="proj-spent"
+                  type="number"
+                  min={0}
+                  value={form.spent}
+                  onChange={(e) => setForm({ ...form, spent: e.target.value })}
+                />
+              </AdminField>
+            </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField id="proj-start" label="Start Date">
-              <AdminInput
-                id="proj-start"
-                type="date"
-                value={form.startDate}
-                onChange={(e) => setForm({ ...form, startDate: e.target.value })}
-              />
-            </AdminField>
-            <AdminField id="proj-end" label="Target End Date">
-              <AdminInput
-                id="proj-end"
-                type="date"
-                value={form.targetEndDate}
-                onChange={(e) => setForm({ ...form, targetEndDate: e.target.value })}
-              />
-            </AdminField>
-          </div>
+            <div className="grid gap-3.5 sm:grid-cols-2">
+              <AdminField id="proj-start" label="Start Date">
+                <AdminInput
+                  id="proj-start"
+                  type="date"
+                  value={form.startDate}
+                  onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+                />
+              </AdminField>
+              <AdminField id="proj-end" label="Target End Date">
+                <AdminInput
+                  id="proj-end"
+                  type="date"
+                  value={form.targetEndDate}
+                  onChange={(e) => setForm({ ...form, targetEndDate: e.target.value })}
+                />
+              </AdminField>
+            </div>
+          </AdminFormSection>
 
           {error ? (
             <p role="alert" aria-live="polite" className="text-xs font-semibold text-primary-pink">
@@ -465,21 +463,24 @@ export function ProjectsPanel({
             </p>
           ) : null}
 
-          <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
+          <div className="flex justify-end gap-2.5 pt-1">
+            <GlassButton
+              size="md"
+              material="tinted"
               onClick={() => setModalOpen(false)}
-              className="pill-tactile-3d cursor-pointer rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase"
+              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="submit"
+              size="md"
+              material="tinted"
               disabled={isSaving}
-              className="pill-pink-3d cursor-pointer rounded-full px-6 py-2.5 font-mono text-xs font-bold uppercase disabled:opacity-50"
+              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Saving…" : editing ? "Save Project" : "Create Project"}
-            </button>
+            </GlassButton>
           </div>
         </form>
       </AdminModal>

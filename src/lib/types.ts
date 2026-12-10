@@ -62,6 +62,7 @@ export interface DisclosureDTO {
   verified: boolean;
   verifiedBy: string | null;
   verifiedAt: string | null;
+  isFeatured: boolean;
   status: DisclosureStatus;
   publishedAt: string;
   createdAt: string;
