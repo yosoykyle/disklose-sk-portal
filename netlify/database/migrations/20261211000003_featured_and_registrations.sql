@@ -25,24 +25,9 @@ CREATE TABLE IF NOT EXISTS "ProgramRegistration" (
     "contactEmail" VARCHAR(191),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    CONSTRAINT "ProgramRegistration_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "ProgramRegistration_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "ProgramRegistration_programId_fkey" FOREIGN KEY ("programId") REFERENCES "Program"("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE INDEX IF NOT EXISTS "ProgramRegistration_programId_createdAt_idx"
 ON "ProgramRegistration"("programId", "createdAt");
-
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1
-    FROM pg_constraint
-    WHERE conname = 'ProgramRegistration_programId_fkey'
-  ) THEN
-    ALTER TABLE "ProgramRegistration"
-    ADD CONSTRAINT "ProgramRegistration_programId_fkey"
-    FOREIGN KEY ("programId")
-    REFERENCES "Program"("id")
-    ON DELETE CASCADE
-    ON UPDATE CASCADE;
-  END IF;
-END $$;
