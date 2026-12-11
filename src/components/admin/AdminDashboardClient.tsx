@@ -389,13 +389,14 @@ export function AdminDashboardClient() {
                     aria-hidden="true"
                   />
                 </GlassButtonGroupItem>
-                <GlassButtonGroupSeparator />
+                <GlassButtonGroupSeparator className="lg:hidden" />
                 <GlassButtonGroupItem
                   reveal="Portal"
                   aria-label="Open Public Portal"
                   onClick={(e) =>
                     navigateWithSweep(router, "/", e.currentTarget, "center")
                   }
+                  className="lg:hidden"
                 >
                   <ExternalLink className="h-4 w-4 text-primary-pink" aria-hidden="true" />
                 </GlassButtonGroupItem>

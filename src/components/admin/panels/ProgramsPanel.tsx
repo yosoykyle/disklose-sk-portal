@@ -13,7 +13,11 @@ import {
   Users,
 } from "lucide-react";
 import type { ProgramCategory, ProgramDTO, ProgramStatus } from "@/lib/types";
-import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import {
+  AdminDialogButton,
+  AdminModal,
+  ConfirmDeleteModal,
+} from "@/components/admin/AdminModal";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import {
   GlassButtonGroup,
@@ -469,23 +473,19 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
           ) : null}
 
           <div className="flex justify-end gap-2.5 pt-1">
-            <GlassButton
-              size="md"
-              material="tinted"
+            <AdminDialogButton
+              variant="quiet"
               onClick={() => setModalOpen(false)}
-              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </GlassButton>
-            <GlassButton
+            </AdminDialogButton>
+            <AdminDialogButton
               type="submit"
-              size="md"
-              material="tinted"
+              variant="primary"
               disabled={isSaving}
-              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Saving…" : editing ? "Save Program" : "Create Program"}
-            </GlassButton>
+            </AdminDialogButton>
           </div>
         </form>
       </AdminModal>

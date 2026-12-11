@@ -10,10 +10,13 @@ import {
   Trash2,
 } from "lucide-react";
 import type { FeedbackStatus, YouthFeedbackDTO } from "@/lib/types";
-import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import {
+  AdminDialogButton,
+  AdminModal,
+  ConfirmDeleteModal,
+} from "@/components/admin/AdminModal";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
-import { GlassButton } from "@/components/liquid-glass/glass-button";
 import {
   GlassButtonGroup,
   GlassButtonGroupItem,
@@ -335,23 +338,19 @@ export function FeedbackPanel({
             ) : null}
 
             <div className="flex justify-end gap-2.5 pt-1">
-              <GlassButton
-                size="md"
-                material="tinted"
+              <AdminDialogButton
+                variant="quiet"
                 onClick={() => setActiveItem(null)}
-                className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
               >
                 Cancel
-              </GlassButton>
-              <GlassButton
+              </AdminDialogButton>
+              <AdminDialogButton
                 type="submit"
-                size="md"
-                material="tinted"
+                variant="primary"
                 disabled={isSaving}
-                className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
               >
                 {isSaving ? "Saving…" : "Save Moderation"}
-              </GlassButton>
+              </AdminDialogButton>
             </div>
           </form>
         ) : null}

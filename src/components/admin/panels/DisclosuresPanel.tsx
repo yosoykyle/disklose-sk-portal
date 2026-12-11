@@ -19,7 +19,11 @@ import type {
 } from "@/lib/types";
 import { DEFAULT_FISCAL_YEAR, getCurrentFiscalYear } from "@/lib/fiscal-year";
 import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
-import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import {
+  AdminDialogButton,
+  AdminModal,
+  ConfirmDeleteModal,
+} from "@/components/admin/AdminModal";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
@@ -29,7 +33,10 @@ import {
   GlassButtonGroupSeparator,
 } from "@/components/liquid-glass/glass-button-group";
 import { toast } from "@/components/liquid-glass/glass-toast";
-import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
+import {
+  DISKLOS_INPUT_CLASS,
+  DISKLOS_INPUT_OPTICS,
+} from "@/lib/disklose-glass";
 import {
   AdminField,
   AdminFormSection,
@@ -303,6 +310,8 @@ export function DisclosuresPanel({
                 id="disclosure-search"
                 type="search"
                 size="md"
+                material="tinted"
+                optics={DISKLOS_INPUT_OPTICS}
                 aria-label="Search disclosures"
                 value={search}
                 onValueChange={(v) => setSearch(v)}
@@ -310,7 +319,7 @@ export function DisclosuresPanel({
                 clearLabel="Clear search"
                 start={<Search className="h-4 w-4 text-primary-pink" aria-hidden="true" />}
                 placeholder="Search CBYDP, ABYIP, SOBA, or code…"
-                className="w-full"
+                className={DISKLOS_INPUT_CLASS}
               />
             </div>
 
@@ -681,41 +690,35 @@ export function DisclosuresPanel({
           ) : null}
 
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-            <GlassButton
-              size="md"
-              material="tinted"
+            <AdminDialogButton
+              variant="quiet"
               onClick={() => setModalOpen(false)}
-              className={`${DISKLOS_SECONDARY_BTN_CLASS} font-mono text-xs font-bold tracking-wider uppercase`}
             >
               Cancel
-            </GlassButton>
+            </AdminDialogButton>
 
             <div className="flex items-center gap-2.5">
               {modalStep !== "publish" ? (
-                <GlassButton
-                  size="md"
-                  material="tinted"
+                <AdminDialogButton
+                  variant="quiet"
                   onClick={() =>
                     setModalStep(modalStep === "basics" ? "bilingual" : "publish")
                   }
-                  className={`${DISKLOS_SECONDARY_BTN_CLASS} font-mono text-xs font-bold tracking-wider uppercase`}
                 >
                   Next
-                </GlassButton>
+                </AdminDialogButton>
               ) : null}
-              <GlassButton
+              <AdminDialogButton
                 type="submit"
-                size="md"
-                material="tinted"
+                variant="primary"
                 disabled={isSaving}
-                className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
               >
                 {isSaving
                   ? "Saving…"
                   : editing
                     ? "Save Changes"
                     : "Publish Disclosure"}
-              </GlassButton>
+              </AdminDialogButton>
             </div>
           </div>
         </form>

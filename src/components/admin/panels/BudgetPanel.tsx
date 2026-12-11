@@ -6,7 +6,7 @@ import type { BudgetAllocationDTO, BudgetSummaryDTO } from "@/lib/types";
 import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
 import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
-import { AdminModal } from "@/components/admin/AdminModal";
+import { AdminDialogButton, AdminModal } from "@/components/admin/AdminModal";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { toast } from "@/components/liquid-glass/glass-toast";
 import {
@@ -463,23 +463,19 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
           ) : null}
 
           <div className="flex justify-end gap-2.5 pt-1">
-            <GlassButton
-              size="md"
-              material="tinted"
+            <AdminDialogButton
+              variant="quiet"
               onClick={() => setAllocModalOpen(false)}
-              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </GlassButton>
-            <GlassButton
+            </AdminDialogButton>
+            <AdminDialogButton
               type="submit"
-              size="md"
-              material="tinted"
+              variant="primary"
               disabled={isSaving}
-              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Saving…" : "Save Allocation"}
-            </GlassButton>
+            </AdminDialogButton>
           </div>
         </form>
       </AdminModal>
@@ -555,23 +551,19 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
           ) : null}
 
           <div className="flex justify-end gap-2.5 pt-1">
-            <GlassButton
-              size="md"
-              material="tinted"
+            <AdminDialogButton
+              variant="quiet"
               onClick={() => setTxModalOpen(false)}
-              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </GlassButton>
-            <GlassButton
+            </AdminDialogButton>
+            <AdminDialogButton
               type="submit"
-              size="md"
-              material="tinted"
+              variant="primary"
               disabled={isSaving}
-              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Logging…" : "Record Expense"}
-            </GlassButton>
+            </AdminDialogButton>
           </div>
         </form>
       </AdminModal>

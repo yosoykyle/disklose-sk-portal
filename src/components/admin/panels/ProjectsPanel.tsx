@@ -5,7 +5,11 @@ import { motion } from "motion/react";
 import { Edit3, FolderKanban, MapPin, Plus, Trash2, UserCheck } from "lucide-react";
 import type { ProjectDTO, ProjectStatus } from "@/lib/types";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
-import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import {
+  AdminDialogButton,
+  AdminModal,
+  ConfirmDeleteModal,
+} from "@/components/admin/AdminModal";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import {
@@ -470,23 +474,19 @@ export function ProjectsPanel({
           ) : null}
 
           <div className="flex justify-end gap-2.5 pt-1">
-            <GlassButton
-              size="md"
-              material="tinted"
+            <AdminDialogButton
+              variant="quiet"
               onClick={() => setModalOpen(false)}
-              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
             >
               Cancel
-            </GlassButton>
-            <GlassButton
+            </AdminDialogButton>
+            <AdminDialogButton
               type="submit"
-              size="md"
-              material="tinted"
+              variant="primary"
               disabled={isSaving}
-              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
             >
               {isSaving ? "Saving…" : editing ? "Save Project" : "Create Project"}
-            </GlassButton>
+            </AdminDialogButton>
           </div>
         </form>
       </AdminModal>
