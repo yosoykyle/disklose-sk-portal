@@ -4,10 +4,14 @@ import { useState, type FormEvent } from "react";
 import { Edit3, Plus, ReceiptText } from "lucide-react";
 import type { BudgetAllocationDTO, BudgetSummaryDTO } from "@/lib/types";
 import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
-import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
+import {
+  DISKLOS_GLASS_SURFACE,
+  DISKLOS_SECONDARY_BTN_CLASS,
+} from "@/lib/disklose-glass";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import { AdminDialogButton, AdminModal } from "@/components/admin/AdminModal";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   AdminField,
@@ -213,7 +217,10 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
   return (
     <div className="space-y-6">
       {/* Apple HIG Hero Budget Summary Widget */}
-      <section className="surface-bento min-w-0 rounded-[28px] p-6">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative min-w-0 rounded-[28px] p-6"
+      >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             <AdminWidgetRing
@@ -285,7 +292,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
           </div>
           <AdminSectorBar segments={budgetSegments} />
         </div>
-      </section>
+      </GlassCard>
 
       {/* Budget Categories Apple HIG Widget Grid */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -295,9 +302,10 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
               ? Math.round((cat.allocatedAmount / budget.totalAllocated) * 100)
               : 0;
           return (
-            <article
+            <GlassCard
               key={cat.id}
-              className="surface-bento flex min-w-0 flex-col justify-between rounded-[28px] p-5"
+              {...DISKLOS_GLASS_SURFACE}
+              className="relative flex min-w-0 flex-col justify-between rounded-[28px] p-5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 items-center gap-3.5">
@@ -358,13 +366,16 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
                   </span>
                 </div>
               </div>
-            </article>
+            </GlassCard>
           );
         })}
       </section>
 
       {/* Recent Disbursements Ledger */}
-      <section className="surface-bento min-w-0 rounded-[28px] p-6">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative min-w-0 rounded-[28px] p-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary-pink uppercase">
             RECENT DISBURSEMENTS &amp; VOUCHERS
@@ -394,7 +405,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
             </div>
           ))}
         </div>
-      </section>
+      </GlassCard>
 
       {/* Add / Edit Allocation Modal */}
       <AdminModal

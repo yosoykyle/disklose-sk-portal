@@ -1,14 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { ExternalLink, LogOut, RefreshCw, ShieldCheck, Upload } from "lucide-react";
 import { COHESION } from "@/components/liquid-glass/engine";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
-import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
 import {
   GlassButtonGroup,
   GlassButtonGroupItem,
@@ -17,8 +15,6 @@ import {
 import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   DISKLOS_GLASS_SURFACE,
-  DISKLOS_ROUTE_SWEEP_TUNE,
-  DISKLOS_SWEEP_COLORS,
   navigateWithSweep,
   runWithSweep,
 } from "@/lib/disklose-glass";
@@ -79,7 +75,6 @@ export function AdminDashboardClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentFY = useCurrentFiscalYear();
-  const loaderCardRef = useRef<HTMLDivElement | null>(null);
 
   const initialTabParam = searchParams.get("tab") as AdminTabId | null;
   const [activeTab, setActiveTab] = useState<AdminTabId>(
@@ -176,24 +171,9 @@ export function AdminDashboardClient() {
           return;
         }
         setAdminUser(data.user);
+        setAuthChecking(false);
         setIsSigningOut(false);
         void fetchAllData();
-
-        const el = loaderCardRef.current;
-        const swept =
-          !!el &&
-          sweepPage({
-            ...sweepFrom(el, "center"),
-            colors: [...DISKLOS_SWEEP_COLORS],
-            tune: DISKLOS_ROUTE_SWEEP_TUNE,
-            work: Promise.resolve(),
-            change: () => {
-              flushSync(() => setAuthChecking(false));
-            },
-          });
-        if (!swept) {
-          setAuthChecking(false);
-        }
       })
       .catch(() => {
         if (active) router.replace("/admin/login");
@@ -259,7 +239,7 @@ export function AdminDashboardClient() {
     return (
       <main className="relative flex min-h-screen items-center justify-center px-5 py-8">
         <AmbientBackdrop />
-        <div ref={loaderCardRef} className="w-full max-w-sm">
+        <div className="w-full max-w-sm">
           <GlassCard
             {...DISKLOS_GLASS_SURFACE}
             className="relative flex flex-col items-center gap-4 rounded-[32px] px-8 py-9 text-center"

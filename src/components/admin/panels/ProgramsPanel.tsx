@@ -19,12 +19,14 @@ import {
   ConfirmDeleteModal,
 } from "@/components/admin/AdminModal";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import {
   GlassButtonGroup,
   GlassButtonGroupItem,
   GlassButtonGroupSeparator,
 } from "@/components/liquid-glass/glass-button-group";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { DISKLOS_GLASS_SURFACE } from "@/lib/disklose-glass";
 import {
   AdminField,
   AdminFormSection,
@@ -243,7 +245,10 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
 
   return (
     <div className="space-y-6">
-      <section className="surface-bento flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[28px] p-5">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[28px] p-5"
+      >
         <div>
           <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary-pink uppercase">
             YOUTH CALENDAR &amp; KK ASSEMBLIES
@@ -263,10 +268,13 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
         >
           Add Program
         </GlassButton>
-      </section>
+      </GlassCard>
 
       {items.length === 0 ? (
-        <div className="surface-bento rounded-[28px] p-10 text-center">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative rounded-[28px] p-10 text-center"
+        >
           <CalendarDays
             className="mx-auto h-8 w-8 text-primary-pink"
             aria-hidden="true"
@@ -274,13 +282,14 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
           <p className="mt-3 font-display text-lg font-bold text-on-surface">
             No Programs Scheduled
           </p>
-        </div>
+        </GlassCard>
       ) : (
         <div className="space-y-3">
           {items.map((prog) => (
-            <article
+            <GlassCard
               key={prog.id}
-              className="surface-bento flex min-w-0 flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
+              {...DISKLOS_GLASS_SURFACE}
+              className="relative flex min-w-0 flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -352,7 +361,7 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
                   <Trash2 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
                 </GlassButtonGroupItem>
               </GlassButtonGroup>
-            </article>
+            </GlassCard>
           ))}
         </div>
       )}

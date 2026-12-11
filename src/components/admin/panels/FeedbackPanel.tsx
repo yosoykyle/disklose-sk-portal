@@ -190,7 +190,10 @@ export function FeedbackPanel({
 
       {/* Feedback Queue Cards */}
       {filtered.length === 0 ? (
-        <div className="surface-bento rounded-[28px] p-10 text-center">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative rounded-[28px] p-10 text-center"
+        >
           <MessageSquareHeart
             className="mx-auto h-8 w-8 text-primary-pink"
             aria-hidden="true"
@@ -198,13 +201,14 @@ export function FeedbackPanel({
           <p className="mt-3 font-display text-lg font-bold text-on-surface">
             No Feedback Items in This Queue
           </p>
-        </div>
+        </GlassCard>
       ) : (
         <div className="space-y-4">
           {filtered.map((item) => (
-            <article
+            <GlassCard
               key={item.id}
-              className="surface-bento shape-asymmetric min-w-0 p-6"
+              {...DISKLOS_GLASS_SURFACE}
+              className="relative shape-asymmetric min-w-0 p-6"
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1 space-y-2">
@@ -268,7 +272,7 @@ export function FeedbackPanel({
                   </GlassButtonGroupItem>
                 </GlassButtonGroup>
               </div>
-            </article>
+            </GlassCard>
           ))}
         </div>
       )}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -21,8 +20,13 @@ import type {
   YouthFeedbackDTO,
 } from "@/lib/types";
 import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
-import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
+import {
+  DISKLOS_GLASS_SURFACE,
+  DISKLOS_SECONDARY_BTN_CLASS,
+} from "@/lib/disklose-glass";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import type { AdminTabId } from "@/components/admin/AdminNavRail";
 import { formatPHP, formatShortDate } from "@/components/admin/AdminFormFields";
@@ -137,172 +141,184 @@ export function OverviewPanel({
     <div className="space-y-4 sm:space-y-5">
       {/* Row 1: 4 Apple HIG KPI Bento Widgets (Concentric radii + SVG Rings + tabular-nums) */}
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        <motion.button
+        <button
           type="button"
-          whileHover={{ y: -2 }}
-          transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("disclosures")}
-          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="group block min-w-0 cursor-pointer rounded-[28px] text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
-              PUBLISHED DOCS
-            </span>
-            <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase">
-              FY {activeFY}
-            </span>
-          </div>
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative flex h-full min-w-0 flex-col justify-between rounded-[28px] p-5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
+                PUBLISHED DOCS
+              </span>
+              <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase">
+                FY {activeFY}
+              </span>
+            </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
-                {publishedDocsCount}
-              </p>
-              <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums">
-                of {disclosures.length} filings
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
+                  {publishedDocsCount}
+                </p>
+                <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums">
+                  of {disclosures.length} filings
+                </p>
+              </div>
+              <AdminWidgetRing
+                percentage={publishedRatio}
+                size={54}
+                strokeWidth={6}
+                valueLabel={`${publishedRatio}%`}
+                ariaLabel="Published disclosures ratio"
+              />
+            </div>
+
+            <div className="mt-4 border-t border-on-surface/10 pt-2.5">
+              <p className="truncate text-[11px] font-medium text-on-surface-variant">
+                CBYDP, ABYIP, SOBA &amp; Resolutions
               </p>
             </div>
-            <AdminWidgetRing
-              percentage={publishedRatio}
-              size={54}
-              strokeWidth={6}
-              valueLabel={`${publishedRatio}%`}
-              ariaLabel="Published disclosures ratio"
-            />
-          </div>
+          </GlassCard>
+        </button>
 
-          <div className="mt-4 border-t border-on-surface/10 pt-2.5">
-            <p className="truncate text-[11px] font-medium text-on-surface-variant">
-              CBYDP, ABYIP, SOBA &amp; Resolutions
-            </p>
-          </div>
-        </motion.button>
-
-        <motion.button
+        <button
           type="button"
-          whileHover={{ y: -2 }}
-          transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("feedback")}
-          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="group block min-w-0 cursor-pointer rounded-[28px] text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
-              PENDING FEEDBACK
-            </span>
-            <span className="pill-pink-3d rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase">
-              QUEUE
-            </span>
-          </div>
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative flex h-full min-w-0 flex-col justify-between rounded-[28px] p-5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
+                PENDING FEEDBACK
+              </span>
+              <span className="pill-pink-3d rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase">
+                QUEUE
+              </span>
+            </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
-                {pendingFeedbackCount}
-              </p>
-              <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums">
-                {feedback.length} total items
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
+                  {pendingFeedbackCount}
+                </p>
+                <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums">
+                  {feedback.length} total items
+                </p>
+              </div>
+              <AdminWidgetRing
+                percentage={resolvedRatio}
+                size={54}
+                strokeWidth={6}
+                valueLabel={`${resolvedRatio}%`}
+                ariaLabel="Youth feedback response rate"
+              />
+            </div>
+
+            <div className="mt-4 border-t border-on-surface/10 pt-2.5">
+              <p className="truncate text-[11px] font-medium text-on-surface-variant tabular-nums">
+                {resolvedFeedbackCount} responded • RA 10173 protected
               </p>
             </div>
-            <AdminWidgetRing
-              percentage={resolvedRatio}
-              size={54}
-              strokeWidth={6}
-              valueLabel={`${resolvedRatio}%`}
-              ariaLabel="Youth feedback response rate"
-            />
-          </div>
+          </GlassCard>
+        </button>
 
-          <div className="mt-4 border-t border-on-surface/10 pt-2.5">
-            <p className="truncate text-[11px] font-medium text-on-surface-variant tabular-nums">
-              {resolvedFeedbackCount} responded • RA 10173 protected
-            </p>
-          </div>
-        </motion.button>
-
-        <motion.button
+        <button
           type="button"
-          whileHover={{ y: -2 }}
-          transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("projects")}
-          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="group block min-w-0 cursor-pointer rounded-[28px] text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
-              ACTIVE PROJECTS
-            </span>
-            <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase">
-              ON TRACK
-            </span>
-          </div>
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative flex h-full min-w-0 flex-col justify-between rounded-[28px] p-5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
+                ACTIVE PROJECTS
+              </span>
+              <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase">
+                ON TRACK
+              </span>
+            </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
-                {activeProjectsCount}
-              </p>
-              <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums">
-                avg. completion
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
+                  {activeProjectsCount}
+                </p>
+                <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant tabular-nums">
+                  avg. completion
+                </p>
+              </div>
+              <AdminWidgetRing
+                percentage={avgProjectProgress}
+                size={54}
+                strokeWidth={6}
+                valueLabel={`${avgProjectProgress}%`}
+                ariaLabel="Average project completion"
+              />
+            </div>
+
+            <div className="mt-4 border-t border-on-surface/10 pt-2.5">
+              <p className="truncate text-[11px] font-medium text-on-surface-variant tabular-nums">
+                {projects.filter((p) => p.status === "COMPLETED").length} completed •{" "}
+                {projects.filter((p) => p.status === "ONGOING").length} ongoing
               </p>
             </div>
-            <AdminWidgetRing
-              percentage={avgProjectProgress}
-              size={54}
-              strokeWidth={6}
-              valueLabel={`${avgProjectProgress}%`}
-              ariaLabel="Average project completion"
-            />
-          </div>
+          </GlassCard>
+        </button>
 
-          <div className="mt-4 border-t border-on-surface/10 pt-2.5">
-            <p className="truncate text-[11px] font-medium text-on-surface-variant tabular-nums">
-              {projects.filter((p) => p.status === "COMPLETED").length} completed •{" "}
-              {projects.filter((p) => p.status === "ONGOING").length} ongoing
-            </p>
-          </div>
-        </motion.button>
-
-        <motion.button
+        <button
           type="button"
-          whileHover={{ y: -2 }}
-          transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("budget")}
-          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="group block min-w-0 cursor-pointer rounded-[28px] text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
-              10% SK FUND
-            </span>
-            <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase tabular-nums">
-              FY {activeFY}
-            </span>
-          </div>
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative flex h-full min-w-0 flex-col justify-between rounded-[28px] p-5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
+                10% SK FUND
+              </span>
+              <span className="surface-recessed rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold text-primary-pink uppercase tabular-nums">
+                FY {activeFY}
+              </span>
+            </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
-                {budget ? `${budget.utilizationRate}%` : "—"}
-              </p>
-              <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant uppercase">
-                utilized
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-on-surface tabular-nums">
+                  {budget ? `${budget.utilizationRate}%` : "—"}
+                </p>
+                <p className="mt-1.5 font-mono text-[10px] font-semibold text-on-surface-variant uppercase">
+                  utilized
+                </p>
+              </div>
+              <AdminWidgetRing
+                percentage={budget?.utilizationRate ?? 0}
+                size={54}
+                strokeWidth={6}
+                valueLabel={`${budget?.utilizationRate ?? 0}%`}
+                ariaLabel="10% SK fund utilization"
+              />
+            </div>
+
+            <div className="mt-4 border-t border-on-surface/10 pt-2.5">
+              <p className="truncate text-[11px] font-medium text-on-surface-variant tabular-nums">
+                {budget
+                  ? `${formatPHP(budget.totalUtilized)} / ${formatPHP(budget.totalAllocated)}`
+                  : `${programs.length} active programs`}
               </p>
             </div>
-            <AdminWidgetRing
-              percentage={budget?.utilizationRate ?? 0}
-              size={54}
-              strokeWidth={6}
-              valueLabel={`${budget?.utilizationRate ?? 0}%`}
-              ariaLabel="10% SK fund utilization"
-            />
-          </div>
-
-          <div className="mt-4 border-t border-on-surface/10 pt-2.5">
-            <p className="truncate text-[11px] font-medium text-on-surface-variant tabular-nums">
-              {budget
-                ? `${formatPHP(budget.totalUtilized)} / ${formatPHP(budget.totalAllocated)}`
-                : `${programs.length} active programs`}
-            </p>
-          </div>
-        </motion.button>
+          </GlassCard>
+        </button>
       </div>
 
       {/* Row 2: Exact 1:1 Penpot 568:402 Main Bento Grid (Quick Upload + Audit Trail | Feedback Queue) */}
@@ -310,7 +326,10 @@ export function OverviewPanel({
         {/* Left Column (568fr): Quick Document Publish + Database Change Log */}
         <div className="min-w-0 space-y-4 sm:space-y-5">
           {/* Quick Document Upload & Publish Card (1:1 Penpot: r=24) */}
-          <section className="surface-bento min-w-0 rounded-[24px] p-5">
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative min-w-0 rounded-[24px] p-5"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
                 QUICK DOCUMENT UPLOAD &amp; PUBLISH
@@ -339,25 +358,24 @@ export function OverviewPanel({
             </button>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-on-surface/10 pt-3.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <label className="sr-only" htmlFor="quick-doc-category">
-                  Disclosure Category
-                </label>
-                <select
-                  id="quick-doc-category"
+              <div className="flex flex-wrap items-center gap-2.5">
+                <GlassSelect
+                  label={<span className="sr-only">Disclosure Category</span>}
                   value={quickCategory}
-                  onChange={(e) =>
-                    setQuickCategory(e.target.value as DisclosureCategory)
-                  }
-                  className="surface-recessed w-fit max-w-full shrink-0 rounded-full bg-surface-recessed px-3.5 py-1.5 font-mono text-base font-bold tracking-wider text-on-surface uppercase focus-visible:outline-2 focus-visible:outline-primary-pink sm:text-[10px]"
-                >
-                  <option value="ABYIP">Category: ABYIP {activeFY}</option>
-                  <option value="CBYDP">Category: CBYDP</option>
-                  <option value="RESOLUTION">Category: Resolution</option>
-                  <option value="BUDGET">Category: Financial Report</option>
-                  <option value="MEETING_MINUTES">Category: KK Minutes</option>
-                  <option value="AUDIT">Category: Audit / SOBA</option>
-                </select>
+                  onValueChange={(val) => {
+                    if (val) setQuickCategory(val as DisclosureCategory);
+                  }}
+                  tempo="quick"
+                  className="w-full sm:w-56"
+                  options={[
+                    { value: "ABYIP", label: `Category: ABYIP ${activeFY}` },
+                    { value: "CBYDP", label: "Category: CBYDP" },
+                    { value: "RESOLUTION", label: "Category: Resolution" },
+                    { value: "BUDGET", label: "Category: Financial Report" },
+                    { value: "MEETING_MINUTES", label: "Category: KK Minutes" },
+                    { value: "AUDIT", label: "Category: Audit / SOBA" },
+                  ]}
+                />
                 <span className="surface-recessed rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold text-on-surface-variant">
                   Status: Ready to Publish
                 </span>
@@ -374,10 +392,13 @@ export function OverviewPanel({
                 Publish Now
               </GlassButton>
             </div>
-          </section>
+          </GlassCard>
 
           {/* Database Change Log (Audit Trail — 1:1 Penpot directly below Quick Upload, r=24) */}
-          <section className="surface-bento min-w-0 rounded-[24px] p-5">
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative min-w-0 rounded-[24px] p-5"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
                 DATABASE CHANGE LOG (AUDIT TRAIL)
@@ -422,11 +443,14 @@ export function OverviewPanel({
                 </div>
               ))}
             </div>
-          </section>
+          </GlassCard>
         </div>
 
         {/* Right Column (402fr): Youth Feedback Review Queue (1:1 Penpot: r=24) */}
-        <section className="surface-bento flex h-full min-w-0 flex-col justify-between rounded-[24px] p-5">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative flex h-full min-w-0 flex-col justify-between rounded-[24px] p-5"
+        >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
@@ -513,12 +537,15 @@ export function OverviewPanel({
               Open Full Queue →
             </button>
           </div>
-        </section>
+        </GlassCard>
       </div>
 
       {/* Row 3: Full-Width Apple HIG 10% SK Fund Utilization Widget */}
       {budget && budget.categories.length > 0 ? (
-        <section className="surface-bento min-w-0 rounded-[24px] p-5">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative min-w-0 rounded-[24px] p-5"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
@@ -600,7 +627,7 @@ export function OverviewPanel({
               </div>
             ))}
           </div>
-        </section>
+        </GlassCard>
       ) : null}
     </div>
   );

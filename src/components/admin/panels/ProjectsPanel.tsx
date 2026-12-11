@@ -10,6 +10,7 @@ import {
   AdminModal,
   ConfirmDeleteModal,
 } from "@/components/admin/AdminModal";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import {
@@ -18,6 +19,7 @@ import {
   GlassButtonGroupSeparator,
 } from "@/components/liquid-glass/glass-button-group";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { DISKLOS_GLASS_SURFACE } from "@/lib/disklose-glass";
 import {
   AdminField,
   AdminFormSection,
@@ -196,7 +198,10 @@ export function ProjectsPanel({
   return (
     <div className="space-y-6">
       {/* Header + Liquid Glass Status Tabs + Avg Completion Ring */}
-      <section className="surface-bento min-w-0 rounded-[26px] p-4 sm:p-5">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative min-w-0 rounded-[26px] p-4 sm:p-5"
+      >
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
           <div className="no-scrollbar max-w-full overflow-x-auto py-0.5">
             <GlassTabs
@@ -241,11 +246,14 @@ export function ProjectsPanel({
             </GlassButton>
           </div>
         </div>
-      </section>
+      </GlassCard>
 
       {/* Projects Apple HIG Widget Grid */}
       {filtered.length === 0 ? (
-        <div className="surface-bento rounded-[28px] p-10 text-center">
+        <GlassCard
+          {...DISKLOS_GLASS_SURFACE}
+          className="relative rounded-[28px] p-10 text-center"
+        >
           <FolderKanban
             className="mx-auto h-8 w-8 text-primary-pink"
             aria-hidden="true"
@@ -253,13 +261,14 @@ export function ProjectsPanel({
           <p className="mt-3 font-display text-lg font-bold text-on-surface">
             No Projects in This Status
           </p>
-        </div>
+        </GlassCard>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {filtered.map((project) => (
-            <article
+            <GlassCard
               key={project.id}
-              className="surface-bento flex min-w-0 flex-col justify-between rounded-[28px] p-5"
+              {...DISKLOS_GLASS_SURFACE}
+              className="relative flex min-w-0 flex-col justify-between rounded-[28px] p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -342,7 +351,7 @@ export function ProjectsPanel({
                   </GlassButtonGroup>
                 </div>
               </div>
-            </article>
+            </GlassCard>
           ))}
         </div>
       )}

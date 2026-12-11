@@ -25,6 +25,7 @@ import {
   ConfirmDeleteModal,
 } from "@/components/admin/AdminModal";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import {
@@ -34,6 +35,7 @@ import {
 } from "@/components/liquid-glass/glass-button-group";
 import { toast } from "@/components/liquid-glass/glass-toast";
 import {
+  DISKLOS_GLASS_SURFACE,
   DISKLOS_INPUT_CLASS,
   DISKLOS_INPUT_OPTICS,
 } from "@/lib/disklose-glass";
@@ -302,7 +304,10 @@ export function DisclosuresPanel({
   return (
     <div className="space-y-6">
       {/* Toolbar — Full Liquid Glass Controls */}
-      <section className="surface-bento min-w-0 rounded-[26px] p-4 sm:p-5">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative min-w-0 rounded-[26px] p-4 sm:p-5"
+      >
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-2.5">
             <div className="min-w-0 flex-1 basis-[200px]">
@@ -366,12 +371,15 @@ export function DisclosuresPanel({
             ]}
           />
         </div>
-      </section>
+      </GlassCard>
 
       {/* Disclosures List */}
       <section className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="surface-bento rounded-[28px] p-10 text-center">
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative rounded-[28px] p-10 text-center"
+          >
             <FileText
               className="mx-auto h-8 w-8 text-primary-pink"
               aria-hidden="true"
@@ -382,12 +390,13 @@ export function DisclosuresPanel({
             <p className="mt-1 text-sm text-on-surface-variant">
               Adjust your search terms or publish a new bilingual SK disclosure.
             </p>
-          </div>
+          </GlassCard>
         ) : (
           filtered.map((item) => (
-            <article
+            <GlassCard
               key={item.id}
-              className="surface-bento flex min-w-0 flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
+              {...DISKLOS_GLASS_SURFACE}
+              className="relative flex min-w-0 flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -475,7 +484,7 @@ export function DisclosuresPanel({
                   <Trash2 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
                 </GlassButtonGroupItem>
               </GlassButtonGroup>
-            </article>
+            </GlassCard>
           ))
         )}
       </section>
