@@ -271,7 +271,7 @@ export function AdminDashboardClient() {
         />
 
         {/* Right Main Console Area */}
-        <div className="min-w-0 flex-1 space-y-4 sm:space-y-5 lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col lg:gap-4 lg:space-y-0">
+        <div className="min-w-0 flex-1 space-y-4 sm:space-y-5">
           {/* Pinned Liquid Glass Command Bar (Unified 40px `md` Control Row) */}
           <header className="w-full shrink-0">
             <GlassCard
@@ -365,8 +365,8 @@ export function AdminDashboardClient() {
             </GlassCard>
           </header>
 
-          {/* Active Management Panel (Dedicated Scroll Pane Below Command Bar on Desktop) */}
-          <div className="min-h-0 flex-1 overflow-x-hidden lg:overflow-y-auto lg:pr-1 lg:pb-6">
+          {/* Active Management Panel (Native Window Scroll) */}
+          <div className="min-w-0 pb-8">
           {activeTab === "overview" ? (
             <OverviewPanel
               disclosures={disclosures}
