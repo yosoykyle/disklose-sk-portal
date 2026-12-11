@@ -33,7 +33,9 @@ export function AdminModal({
   return (
     <GlassDialog open={open} onOpenChange={onOpenChange}>
       <GlassDialogContent
-        className={`w-[min(44rem,calc(100%-2rem))] max-h-[88dvh] ${maxWidthClass}`}
+        tint={0.82}
+        blur={14}
+        className={`w-[min(42rem,calc(100%-2rem))] max-h-[86dvh] ${maxWidthClass}`}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -60,7 +62,7 @@ export function AdminModal({
           </GlassDialogClose>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-0.5 py-1">
+        <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-0.5 py-1">
           {children}
         </div>
       </GlassDialogContent>

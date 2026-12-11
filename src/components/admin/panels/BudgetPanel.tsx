@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "motion/react";
 import { Edit3, Plus, ReceiptText } from "lucide-react";
 import type { BudgetAllocationDTO, BudgetSummaryDTO } from "@/lib/types";
 import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
+import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import { AdminModal } from "@/components/admin/AdminModal";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
@@ -249,24 +249,27 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
+          <div className="flex flex-wrap items-center gap-2.5">
+            <GlassButton
+              size="md"
+              material="tinted"
+              icon={<Plus className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />}
+              iconPosition="start"
               onClick={openCreateAllocation}
-              className="pill-tactile-3d inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 font-mono text-[11px] font-bold tracking-wider uppercase transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-pink"
+              className={`${DISKLOS_SECONDARY_BTN_CLASS} font-mono text-[11px] font-bold tracking-wider uppercase`}
             >
-              <Plus className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
-              <span>Add Allocation</span>
-            </button>
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.96, y: 1 }}
+              Add Allocation
+            </GlassButton>
+            <GlassButton
+              size="md"
+              material="tinted"
+              icon={<ReceiptText className="h-3.5 w-3.5" aria-hidden="true" />}
+              iconPosition="start"
               onClick={openLogTransaction}
-              className="pill-pink-3d inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 font-mono text-[11px] font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-primary-pink"
+              className="bg-[#FF4D94] font-mono text-[11px] font-bold tracking-wider text-white uppercase"
             >
-              <ReceiptText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Log Disbursement</span>
-            </motion.button>
+              Log Disbursement
+            </GlassButton>
           </div>
         </div>
 
@@ -320,14 +323,16 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
                   </div>
                 </div>
 
-                <button
-                  type="button"
+                <GlassButton
+                  size="sm"
+                  material="tinted"
+                  icon={<Edit3 className="h-3 w-3 text-primary-pink" aria-hidden="true" />}
+                  iconPosition="start"
                   onClick={() => openEditAllocation(cat)}
-                  className="pill-tactile-3d inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-pink"
+                  className={`${DISKLOS_SECONDARY_BTN_CLASS} shrink-0 font-mono text-[10px] font-bold tracking-wider uppercase`}
                 >
-                  <Edit3 className="h-3 w-3 text-primary-pink" aria-hidden="true" />
-                  <span>Edit</span>
-                </button>
+                  Edit
+                </GlassButton>
               </div>
 
               {cat.description ? (

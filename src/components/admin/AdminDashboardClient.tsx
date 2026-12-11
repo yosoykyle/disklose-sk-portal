@@ -1,11 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ExternalLink, Loader2, LogOut, RefreshCw, Upload } from "lucide-react";
+import { motion } from "motion/react";
+import { ExternalLink, LogOut, RefreshCw, ShieldCheck, Upload } from "lucide-react";
 import { COHESION } from "@/components/liquid-glass/engine";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
 import {
   GlassButtonGroup,
   GlassButtonGroupItem,
@@ -14,6 +17,8 @@ import {
 import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   DISKLOS_GLASS_SURFACE,
+  DISKLOS_ROUTE_SWEEP_TUNE,
+  DISKLOS_SWEEP_COLORS,
   navigateWithSweep,
   runWithSweep,
 } from "@/lib/disklose-glass";
@@ -74,6 +79,7 @@ export function AdminDashboardClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentFY = useCurrentFiscalYear();
+  const loaderCardRef = useRef<HTMLDivElement | null>(null);
 
   const initialTabParam = searchParams.get("tab") as AdminTabId | null;
   const [activeTab, setActiveTab] = useState<AdminTabId>(
@@ -170,9 +176,24 @@ export function AdminDashboardClient() {
           return;
         }
         setAdminUser(data.user);
-        setAuthChecking(false);
         setIsSigningOut(false);
-        await fetchAllData();
+        void fetchAllData();
+
+        const el = loaderCardRef.current;
+        const swept =
+          !!el &&
+          sweepPage({
+            ...sweepFrom(el, "center"),
+            colors: [...DISKLOS_SWEEP_COLORS],
+            tune: DISKLOS_ROUTE_SWEEP_TUNE,
+            work: Promise.resolve(),
+            change: () => {
+              flushSync(() => setAuthChecking(false));
+            },
+          });
+        if (!swept) {
+          setAuthChecking(false);
+        }
       })
       .catch(() => {
         if (active) router.replace("/admin/login");
@@ -236,14 +257,53 @@ export function AdminDashboardClient() {
 
   if (authChecking) {
     return (
-      <main className="relative flex min-h-screen items-center justify-center px-6">
+      <main className="relative flex min-h-screen items-center justify-center px-5 py-8">
         <AmbientBackdrop />
-        <div className="surface-bento flex flex-col items-center gap-4 rounded-[32px] px-10 py-9 text-center">
-          <ScallopLogo size={54} />
-          <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-primary-pink uppercase">
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            <span>Verifying SK Admin Session…</span>
-          </div>
+        <div ref={loaderCardRef} className="w-full max-w-sm">
+          <GlassCard
+            {...DISKLOS_GLASS_SURFACE}
+            className="relative flex flex-col items-center gap-4 rounded-[32px] px-8 py-9 text-center"
+          >
+            <div className="relative flex items-center justify-center">
+              <motion.span
+                aria-hidden="true"
+                animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.7, 0.35] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                className="pointer-events-none absolute h-20 w-20 rounded-full bg-primary-pink/25 blur-xl"
+              />
+              <ScallopLogo size={56} />
+            </div>
+
+            <div className="space-y-1">
+              <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-primary-pink uppercase">
+                diSKlose • SK CONTROL CENTER
+              </p>
+              <h1 className="font-display text-xl font-extrabold tracking-tight text-on-surface">
+                Verifying Admin Session
+              </h1>
+              <p className="text-xs leading-relaxed text-on-surface-variant">
+                Checking Brgy. San Lorenzo Ruiz council credentials…
+              </p>
+            </div>
+
+            <div
+              role="progressbar"
+              aria-label="Verifying SK Admin session"
+              className="surface-recessed relative h-1.5 w-44 overflow-hidden rounded-full"
+            >
+              <motion.span
+                aria-hidden="true"
+                animate={{ x: ["-100%", "220%"] }}
+                transition={{ duration: 1.35, repeat: Infinity, ease: "easeInOut" }}
+                className="block h-full w-20 rounded-full bg-gradient-to-r from-[#D81B68] via-[#FF4D94] to-[#FCE7F3]"
+              />
+            </div>
+
+            <span className="surface-recessed inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[9.5px] font-bold tracking-wider text-on-surface-variant uppercase">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+              RA 10742 • Encrypted Session
+            </span>
+          </GlassCard>
         </div>
       </main>
     );

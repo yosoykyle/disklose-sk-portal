@@ -21,6 +21,8 @@ import type {
   YouthFeedbackDTO,
 } from "@/lib/types";
 import { useCurrentFiscalYear } from "@/lib/use-fiscal-year";
+import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import type { AdminTabId } from "@/components/admin/AdminNavRail";
 import { formatPHP, formatShortDate } from "@/components/admin/AdminFormFields";
@@ -361,15 +363,16 @@ export function OverviewPanel({
                 </span>
               </div>
 
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.96, y: 1 }}
+              <GlassButton
+                size="md"
+                material="tinted"
+                icon={<Sparkles className="h-3.5 w-3.5" aria-hidden="true" />}
+                iconPosition="start"
                 onClick={() => onOpenNewDisclosure(quickCategory)}
-                className="pill-pink-3d inline-flex w-fit shrink-0 cursor-pointer items-center gap-2 rounded-full px-5 py-2 font-mono text-[11px] font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+                className="bg-[#FF4D94] font-mono text-[11px] font-bold tracking-wider text-white uppercase"
               >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Publish Now</span>
-              </motion.button>
+                Publish Now
+              </GlassButton>
             </div>
           </section>
 
@@ -473,22 +476,23 @@ export function OverviewPanel({
                     </p>
 
                     <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-on-surface/10 pt-3">
-                      <motion.button
-                        type="button"
-                        whileTap={{ scale: 0.96, y: 1 }}
+                      <GlassButton
+                        size="sm"
+                        material="tinted"
                         disabled={moderatingId === item.id}
                         onClick={() => handleQuickAction(item, "RESOLVED")}
-                        className="pill-pink-3d cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider uppercase disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-primary-pink"
+                        className="bg-[#FF4D94] font-mono text-[10px] font-bold tracking-wider text-white uppercase"
                       >
                         {moderatingId === item.id ? "Saving…" : "Mark Reviewed"}
-                      </motion.button>
-                      <button
-                        type="button"
+                      </GlassButton>
+                      <GlassButton
+                        size="sm"
+                        material="tinted"
                         onClick={() => onOpenFeedbackModal(item)}
-                        className="pill-tactile-3d cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider uppercase transition-transform active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-pink"
+                        className={`${DISKLOS_SECONDARY_BTN_CLASS} font-mono text-[10px] font-bold tracking-wider uppercase`}
                       >
                         Reply / Moderate
-                      </button>
+                      </GlassButton>
                     </div>
                   </article>
                 ))}
@@ -524,14 +528,16 @@ export function OverviewPanel({
                 FY {budget.fiscalYear} ABYIP live sector breakdown
               </p>
             </div>
-            <button
-              type="button"
+            <GlassButton
+              size="sm"
+              material="tinted"
+              icon={<ArrowRight className="h-3 w-3 text-primary-pink" aria-hidden="true" />}
+              iconPosition="end"
               onClick={() => onSelectTab("budget")}
-              className="pill-tactile-3d inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-wider uppercase transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-pink"
+              className={`${DISKLOS_SECONDARY_BTN_CLASS} shrink-0 font-mono text-[10px] font-bold tracking-wider uppercase`}
             >
-              <span>Manage Budget</span>
-              <ArrowRight className="h-3 w-3 text-primary-pink" aria-hidden="true" />
-            </button>
+              Manage Budget
+            </GlassButton>
           </div>
 
           <div className="surface-tile mt-4 flex flex-col gap-5 rounded-[18px] p-4 sm:flex-row sm:items-center sm:p-5">

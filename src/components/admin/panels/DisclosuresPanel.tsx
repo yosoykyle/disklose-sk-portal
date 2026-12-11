@@ -23,7 +23,13 @@ import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from "@/components/liquid-glass/glass-button-group";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
 import {
   AdminField,
   AdminFormSection,
@@ -107,6 +113,7 @@ export function DisclosuresPanel({
   const [previewLang, setPreviewLang] = useState<"en" | "fil">("en");
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalStep, setModalStep] = useState<"basics" | "bilingual" | "publish">("basics");
   const [editing, setEditing] = useState<DisclosureDTO | null>(null);
   const [form, setForm] = useState<DisclosureFormState>(createEmptyForm());
   const [isSaving, setIsSaving] = useState(false);
@@ -121,6 +128,7 @@ export function DisclosuresPanel({
       setEditing(null);
       setForm(createEmptyForm(externalCreateTrigger.category ?? "ABYIP"));
       setFormError(null);
+      setModalStep("basics");
       setModalOpen(true);
       onConsumeCreateTrigger?.();
     }
@@ -146,6 +154,7 @@ export function DisclosuresPanel({
     setEditing(null);
     setForm(createEmptyForm());
     setFormError(null);
+    setModalStep("basics");
     setModalOpen(true);
   };
 
@@ -170,6 +179,7 @@ export function DisclosuresPanel({
       status: item.status,
     });
     setFormError(null);
+    setModalStep("basics");
     setModalOpen(true);
   };
 
@@ -178,6 +188,7 @@ export function DisclosuresPanel({
     setFormError(null);
 
     if (!form.titleEn.trim() || !form.summaryEn.trim()) {
+      setModalStep("basics");
       setFormError("English Title and English Summary are required.");
       return;
     }
@@ -421,103 +432,118 @@ export function DisclosuresPanel({
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void handleToggleFeatured(item)}
-                  aria-pressed={item.isFeatured}
+              <GlassButtonGroup
+                size="sm"
+                aria-label={`Actions for ${item.titleEn}`}
+                className="w-fit shrink-0 self-start border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
+              >
+                <GlassButtonGroupItem
+                  reveal={item.isFeatured ? "Featured" : "Feature"}
                   aria-label={
                     item.isFeatured
                       ? `Unfeature ${item.titleEn}`
                       : `Feature ${item.titleEn} on Transparency Board`
                   }
-                  title={
-                    item.isFeatured
-                      ? "Remove from featured spotlight"
-                      : "Feature on Transparency Board"
-                  }
-                  className={`pill-tactile-3d inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-primary-pink ${
-                    item.isFeatured
-                      ? "text-primary-pink"
-                      : "text-on-surface-variant hover:text-primary-pink"
-                  }`}
+                  onClick={() => void handleToggleFeatured(item)}
                 >
                   <Star
-                    className={`h-4 w-4 ${item.isFeatured ? "fill-current" : ""}`}
+                    className={`h-3.5 w-3.5 text-primary-pink ${item.isFeatured ? "fill-current" : ""}`}
                     aria-hidden="true"
                   />
-                </button>
-                <button
-                  type="button"
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
+                  reveal="Edit"
                   onClick={() => openEdit(item)}
-                  className="pill-tactile-3d inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold tracking-wider uppercase transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-primary-pink"
                 >
                   <Edit3 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
-                  <span>Edit</span>
-                </button>
-                <button
-                  type="button"
+                </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator />
+                <GlassButtonGroupItem
+                  reveal="Delete"
                   onClick={() => setDeletingItem(item)}
-                  aria-label={`Delete ${item.titleEn}`}
-                  className="pill-tactile-3d inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:text-primary-pink focus-visible:outline-2 focus-visible:outline-primary-pink"
                 >
-                  <Trash2 className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+                  <Trash2 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+                </GlassButtonGroupItem>
+              </GlassButtonGroup>
             </article>
           ))
         )}
       </section>
 
-      {/* Create / Edit Disclosure Modal */}
+      {/* Create / Edit Disclosure Modal — Calm 3-Step Tabbed Liquid Glass Dialog */}
       <AdminModal
         open={modalOpen}
         onOpenChange={setModalOpen}
         eyebrow="PUBLIC TRANSPARENCY BOARD • EN / FIL"
         title={editing ? "Edit Bilingual Disclosure" : "Publish New Disclosure"}
-        description="Provide both English and plain-language Filipino copy so youth visitors can toggle seamlessly."
+        description="Step through basics, optional Filipino copy, and publishing details."
+        maxWidthClass="max-w-xl"
       >
         <form onSubmit={handleSave} className="space-y-4">
-          <AdminFormSection title="Classification & Status">
-            <div className="grid gap-3.5 sm:grid-cols-3">
-              <AdminGlassSelect
-                label="Category *"
-                value={form.category}
-                onValueChange={(val) =>
-                  setForm({ ...form, category: val as DisclosureCategory })
-                }
-                options={CATEGORIES.map((c) => ({
-                  value: c,
-                  label: c.replace("_", " "),
-                }))}
-              />
+          <GlassTabs
+            aria-label="Disclosure form sections"
+            size="sm"
+            value={modalStep}
+            onValueChange={(v) =>
+              setModalStep(v as "basics" | "bilingual" | "publish")
+            }
+            highlightClassName="bg-[#FF4D94] text-white"
+            className="!flex w-full [&>button]:flex-1 [&>[role=radio]]:flex-1"
+            options={[
+              { value: "basics", label: "1. Basics" },
+              { value: "bilingual", label: "2. Filipino & Body" },
+              { value: "publish", label: "3. File & Publish" },
+            ]}
+          />
 
-              <AdminField id="disc-ref" label="Reference Code" hint="Auto if blank">
-                <AdminInput
-                  id="disc-ref"
-                  value={form.referenceCode}
-                  onChange={(e) => setForm({ ...form, referenceCode: e.target.value })}
-                  placeholder={`SK-ABYIP-${currentFY}-01…`}
-                  spellCheck={false}
+          {modalStep === "basics" ? (
+            <AdminFormSection title="Classification & Core Details">
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <AdminGlassSelect
+                  label="Category *"
+                  value={form.category}
+                  onValueChange={(val) =>
+                    setForm({ ...form, category: val as DisclosureCategory })
+                  }
+                  options={CATEGORIES.map((c) => ({
+                    value: c,
+                    label: c.replace("_", " "),
+                  }))}
                 />
-              </AdminField>
 
-              <AdminGlassSelect
-                label="Status"
-                value={form.status}
-                onValueChange={(val) =>
-                  setForm({ ...form, status: val as DisclosureStatus })
-                }
-                options={STATUSES.map((s) => ({ value: s, label: s }))}
-              />
-            </div>
-          </AdminFormSection>
+                <AdminField id="disc-ref" label="Reference Code" hint="Auto if blank">
+                  <AdminInput
+                    id="disc-ref"
+                    value={form.referenceCode}
+                    onChange={(e) => setForm({ ...form, referenceCode: e.target.value })}
+                    placeholder={`SK-ABYIP-${currentFY}-01…`}
+                    spellCheck={false}
+                  />
+                </AdminField>
+              </div>
 
-          <AdminFormSection
-            title="Bilingual Copy (EN / FIL)"
-            description="Plain-language summaries appear directly on the public transparency board."
-          >
-            <div className="grid gap-3.5 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <span className="block font-mono text-[10px] font-bold tracking-[0.12em] text-on-surface-variant uppercase">
+                  Visibility Status
+                </span>
+                <GlassTabs
+                  aria-label="Disclosure visibility status"
+                  size="sm"
+                  value={form.status}
+                  onValueChange={(val) =>
+                    setForm({ ...form, status: val as DisclosureStatus })
+                  }
+                  highlightClassName="bg-[#FF4D94] text-white"
+                  className="!flex w-full [&>button]:flex-1 [&>[role=radio]]:flex-1"
+                  options={[
+                    { value: "PUBLISHED", label: "Published" },
+                    { value: "DRAFT", label: "Draft" },
+                    { value: "ARCHIVED", label: "Archived" },
+                  ]}
+                />
+              </div>
+
               <AdminField id="disc-title-en" label="Title (English)" required>
                 <AdminInput
                   id="disc-title-en"
@@ -528,17 +554,6 @@ export function DisclosuresPanel({
                 />
               </AdminField>
 
-              <AdminField id="disc-title-fil" label="Title (Filipino)">
-                <AdminInput
-                  id="disc-title-fil"
-                  value={form.titleFil}
-                  onChange={(e) => setForm({ ...form, titleFil: e.target.value })}
-                  placeholder={`Taunang Plano at Badyet ng SK ${currentFY}…`}
-                />
-              </AdminField>
-            </div>
-
-            <div className="grid gap-3.5 sm:grid-cols-2">
               <AdminField id="disc-sum-en" label="Plain-Language Summary (EN)" required>
                 <AdminTextarea
                   id="disc-sum-en"
@@ -549,93 +564,111 @@ export function DisclosuresPanel({
                   placeholder="Clear overview for youth readers…"
                 />
               </AdminField>
+            </AdminFormSection>
+          ) : null}
+
+          {modalStep === "bilingual" ? (
+            <AdminFormSection
+              title="Filipino Copy & Full Details"
+              description="Optional — blank Filipino fields automatically fall back to your English copy."
+            >
+              <AdminField id="disc-title-fil" label="Title (Filipino)">
+                <AdminInput
+                  id="disc-title-fil"
+                  value={form.titleFil}
+                  onChange={(e) => setForm({ ...form, titleFil: e.target.value })}
+                  placeholder={`Taunang Plano at Badyet ng SK ${currentFY}…`}
+                />
+              </AdminField>
 
               <AdminField id="disc-sum-fil" label="Buod sa Simpleng Salita (FIL)">
                 <AdminTextarea
                   id="disc-sum-fil"
-                  rows={3}
+                  rows={2}
                   value={form.summaryFil}
                   onChange={(e) => setForm({ ...form, summaryFil: e.target.value })}
                   placeholder="Malinaw na paliwanag sa Filipino…"
                 />
               </AdminField>
-            </div>
 
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              <AdminField id="disc-body-en" label="Full Body (EN)">
-                <AdminTextarea
-                  id="disc-body-en"
-                  rows={3}
-                  value={form.bodyEn}
-                  onChange={(e) => setForm({ ...form, bodyEn: e.target.value })}
-                  placeholder="Full disclosure details and breakdown…"
-                />
-              </AdminField>
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <AdminField id="disc-body-en" label="Full Body (EN)">
+                  <AdminTextarea
+                    id="disc-body-en"
+                    rows={3}
+                    value={form.bodyEn}
+                    onChange={(e) => setForm({ ...form, bodyEn: e.target.value })}
+                    placeholder="Full disclosure details and breakdown…"
+                  />
+                </AdminField>
 
-              <AdminField id="disc-body-fil" label="Buong Nilalaman (FIL)">
-                <AdminTextarea
-                  id="disc-body-fil"
-                  rows={3}
-                  value={form.bodyFil}
-                  onChange={(e) => setForm({ ...form, bodyFil: e.target.value })}
-                  placeholder="Buong detalye ng ulat sa Filipino…"
-                />
-              </AdminField>
-            </div>
-          </AdminFormSection>
+                <AdminField id="disc-body-fil" label="Buong Nilalaman (FIL)">
+                  <AdminTextarea
+                    id="disc-body-fil"
+                    rows={3}
+                    value={form.bodyFil}
+                    onChange={(e) => setForm({ ...form, bodyFil: e.target.value })}
+                    placeholder="Buong detalye ng ulat sa Filipino…"
+                  />
+                </AdminField>
+              </div>
+            </AdminFormSection>
+          ) : null}
 
-          <AdminFormSection title="Document Metadata & Verification">
-            <div className="grid gap-3.5 sm:grid-cols-4">
-              <AdminField id="disc-fy" label="Fiscal Year">
-                <AdminInput
-                  id="disc-fy"
-                  type="number"
-                  value={form.fiscalYear}
-                  onChange={(e) => setForm({ ...form, fiscalYear: e.target.value })}
-                />
-              </AdminField>
-              <AdminField id="disc-q" label="Quarter">
-                <AdminInput
-                  id="disc-q"
-                  value={form.quarter}
-                  onChange={(e) => setForm({ ...form, quarter: e.target.value })}
-                  placeholder="Q4…"
-                />
-              </AdminField>
-              <AdminField id="disc-fname" label="PDF File Name">
-                <AdminInput
-                  id="disc-fname"
-                  value={form.fileName}
-                  onChange={(e) => setForm({ ...form, fileName: e.target.value })}
-                  placeholder={`ABYIP_${currentFY}.pdf…`}
-                />
-              </AdminField>
-              <AdminField id="disc-fsize" label="File Size">
-                <AdminInput
-                  id="disc-fsize"
-                  value={form.fileSize}
-                  onChange={(e) => setForm({ ...form, fileSize: e.target.value })}
-                  placeholder="1.4 MB…"
-                />
-              </AdminField>
-            </div>
+          {modalStep === "publish" ? (
+            <AdminFormSection title="Document Metadata & Verification">
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <AdminField id="disc-fy" label="Fiscal Year">
+                  <AdminInput
+                    id="disc-fy"
+                    type="number"
+                    value={form.fiscalYear}
+                    onChange={(e) => setForm({ ...form, fiscalYear: e.target.value })}
+                  />
+                </AdminField>
+                <AdminField id="disc-q" label="Quarter">
+                  <AdminInput
+                    id="disc-q"
+                    value={form.quarter}
+                    onChange={(e) => setForm({ ...form, quarter: e.target.value })}
+                    placeholder="Q4…"
+                  />
+                </AdminField>
+                <AdminField id="disc-fname" label="PDF File Name">
+                  <AdminInput
+                    id="disc-fname"
+                    value={form.fileName}
+                    onChange={(e) => setForm({ ...form, fileName: e.target.value })}
+                    placeholder={`ABYIP_${currentFY}.pdf…`}
+                  />
+                </AdminField>
+                <AdminField id="disc-fsize" label="File Size">
+                  <AdminInput
+                    id="disc-fsize"
+                    value={form.fileSize}
+                    onChange={(e) => setForm({ ...form, fileSize: e.target.value })}
+                    placeholder="1.4 MB…"
+                  />
+                </AdminField>
+              </div>
 
-            <AdminSwitchField
-              id="disc-verified"
-              label="Mark as CYDO / DILG Verified"
-              description="Displays the official verification seal on the public transparency board."
-              checked={form.verified}
-              onCheckedChange={(checked) => setForm({ ...form, verified: checked })}
-            />
+              <AdminSwitchField
+                id="disc-verified"
+                label="Mark as CYDO / DILG Verified"
+                description="Displays the official verification seal on the public transparency board."
+                checked={form.verified}
+                onCheckedChange={(checked) => setForm({ ...form, verified: checked })}
+              />
 
-            <AdminSwitchField
-              id="disc-featured"
-              label="Feature on Transparency Board"
-              description="Pins this filing as the top spotlight on the public Transparency Board and Overview page."
-              checked={form.isFeatured}
-              onCheckedChange={(checked) => setForm({ ...form, isFeatured: checked })}
-            />
-          </AdminFormSection>
+              <AdminSwitchField
+                id="disc-featured"
+                label="Feature on Transparency Board"
+                description="Pins this filing as the top spotlight on the public Transparency Board and Overview page."
+                checked={form.isFeatured}
+                onCheckedChange={(checked) => setForm({ ...form, isFeatured: checked })}
+              />
+            </AdminFormSection>
+          ) : null}
 
           {formError ? (
             <p
@@ -647,28 +680,43 @@ export function DisclosuresPanel({
             </p>
           ) : null}
 
-          <div className="flex items-center justify-end gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <GlassButton
               size="md"
               material="tinted"
               onClick={() => setModalOpen(false)}
-              className="border border-white/12 bg-surface-high font-mono text-xs font-bold tracking-wider text-on-surface uppercase [[data-theme=light]_&]:border-black/10"
+              className={`${DISKLOS_SECONDARY_BTN_CLASS} font-mono text-xs font-bold tracking-wider uppercase`}
             >
               Cancel
             </GlassButton>
-            <GlassButton
-              type="submit"
-              size="md"
-              material="tinted"
-              disabled={isSaving}
-              className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
-            >
-              {isSaving
-                ? "Saving…"
-                : editing
-                  ? "Save Changes"
-                  : "Publish Disclosure"}
-            </GlassButton>
+
+            <div className="flex items-center gap-2.5">
+              {modalStep !== "publish" ? (
+                <GlassButton
+                  size="md"
+                  material="tinted"
+                  onClick={() =>
+                    setModalStep(modalStep === "basics" ? "bilingual" : "publish")
+                  }
+                  className={`${DISKLOS_SECONDARY_BTN_CLASS} font-mono text-xs font-bold tracking-wider uppercase`}
+                >
+                  Next
+                </GlassButton>
+              ) : null}
+              <GlassButton
+                type="submit"
+                size="md"
+                material="tinted"
+                disabled={isSaving}
+                className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
+              >
+                {isSaving
+                  ? "Saving…"
+                  : editing
+                    ? "Save Changes"
+                    : "Publish Disclosure"}
+              </GlassButton>
+            </div>
           </div>
         </form>
       </AdminModal>

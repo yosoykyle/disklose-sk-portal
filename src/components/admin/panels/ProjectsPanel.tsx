@@ -8,6 +8,11 @@ import { RecessedProgressBar } from "@/components/ui/RecessedProgressBar";
 import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+} from "@/components/liquid-glass/glass-button-group";
 import { toast } from "@/components/liquid-glass/glass-toast";
 import {
   AdminField,
@@ -312,24 +317,25 @@ export function ProjectsPanel({
                   <span className="font-mono text-[10px] text-on-surface-variant tabular-nums">
                     Spent: <strong className="text-on-surface">{formatPHP(project.spent)}</strong>
                   </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
+                  <GlassButtonGroup
+                    size="sm"
+                    aria-label={`Actions for ${project.title}`}
+                    className="w-fit shrink-0 border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
+                  >
+                    <GlassButtonGroupItem
+                      reveal="Edit"
                       onClick={() => openEdit(project)}
-                      className="pill-tactile-3d inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase focus-visible:outline-2 focus-visible:outline-primary-pink"
                     >
-                      <Edit3 className="h-3 w-3 text-primary-pink" aria-hidden="true" />
-                      <span>Edit</span>
-                    </button>
-                    <button
-                      type="button"
+                      <Edit3 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+                    </GlassButtonGroupItem>
+                    <GlassButtonGroupSeparator />
+                    <GlassButtonGroupItem
+                      reveal="Delete"
                       onClick={() => setDeletingItem(project)}
-                      aria-label={`Delete ${project.title}`}
-                      className="pill-tactile-3d inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-on-surface-variant hover:text-primary-pink focus-visible:outline-2 focus-visible:outline-primary-pink"
                     >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
+                      <Trash2 className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+                    </GlassButtonGroupItem>
+                  </GlassButtonGroup>
                 </div>
               </div>
             </article>

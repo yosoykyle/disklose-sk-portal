@@ -153,7 +153,7 @@ export function FeedbackPanel({
       {/* Liquid Glass Status Filter Bar */}
       <GlassCard
         {...DISKLOS_GLASS_SURFACE}
-        className="relative flex flex-col gap-2.5 rounded-[24px] p-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-3.5 sm:py-2.5"
+        className="relative rounded-[24px] p-2"
       >
         <div className="no-scrollbar max-w-full overflow-x-auto py-0.5">
           <GlassTabs
@@ -162,7 +162,7 @@ export function FeedbackPanel({
             value={statusFilter}
             onValueChange={(v) => setStatusFilter(v)}
             highlightClassName="bg-[#FF4D94] text-white"
-            className="!flex w-full min-w-max sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none [&>[role=radio]]:flex-1 sm:[&>[role=radio]]:flex-none"
+            className="!flex w-full min-w-max [&>button]:flex-1 [&>[role=radio]]:flex-1"
             options={[
               { value: "ALL", label: `All (${items.length})` },
               ...FEEDBACK_STATUSES.map((st) => ({
@@ -172,12 +172,18 @@ export function FeedbackPanel({
             ]}
           />
         </div>
-
-        <span className="surface-recessed inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[9.5px] font-bold tracking-wider text-on-surface-variant uppercase">
-          <ShieldCheck className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
-          RA 10173 Protected
-        </span>
       </GlassCard>
+
+      {/* Grouped-List Metadata Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase tabular-nums">
+          {filtered.length} {filtered.length === 1 ? "SUBMISSION" : "SUBMISSIONS"} SHOWN
+        </p>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-wider text-on-surface-variant uppercase">
+          <ShieldCheck className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+          RA 10173 Privacy Protected
+        </span>
+      </div>
 
       {/* Feedback Queue Cards */}
       {filtered.length === 0 ? (
@@ -242,7 +248,7 @@ export function FeedbackPanel({
                 <GlassButtonGroup
                   size="sm"
                   aria-label={`Actions for feedback #${item.trackingCode}`}
-                  className="shrink-0 border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
+                  className="w-fit shrink-0 self-start border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
                 >
                   <GlassButtonGroupItem
                     reveal={item.adminResponse ? "Update" : "Respond"}

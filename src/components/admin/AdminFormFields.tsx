@@ -1,16 +1,9 @@
 "use client";
 
-import type {
-  InputHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
-  TextareaHTMLAttributes,
-} from "react";
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { ChevronDown } from "lucide-react";
 import { GlassInput } from "@/components/liquid-glass/glass-input";
-import {
-  GlassSelect,
-  type GlassSelectOption,
-} from "@/components/liquid-glass/glass-select";
+import type { GlassSelectOption } from "@/components/liquid-glass/glass-select";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import {
@@ -36,7 +29,7 @@ export function AdminFormSection({
   children: ReactNode;
 }) {
   return (
-    <section className="surface-recessed space-y-3.5 rounded-[20px] p-4">
+    <section className="space-y-3.5 rounded-[20px] border border-white/10 bg-black/[0.03] p-4 [[data-theme=dark]_&]:bg-white/[0.03] [[data-theme=light]_&]:border-black/[0.06]">
       {(title || description) && (
         <div className="space-y-0.5 border-b border-white/10 pb-2.5 [[data-theme=light]_&]:border-black/10">
           {title ? (
@@ -148,23 +141,49 @@ export function AdminGlassSelect({
   disabled?: boolean;
   className?: string;
 }) {
+  const selectId = useId();
   return (
-    <GlassSelect
-      label={
-        <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-on-surface-variant uppercase">
-          {label}
-        </span>
-      }
-      options={options}
-      value={value}
-      onValueChange={(next) => {
-        if (next) onValueChange(next);
-      }}
-      placeholder={placeholder}
-      disabled={disabled}
-      tempo="quick"
-      className={`w-full ${className}`.trim()}
-    />
+    <div className={`min-w-0 space-y-1.5 ${className}`.trim()}>
+      <label
+        htmlFor={selectId}
+        className="block font-mono text-[10px] font-bold tracking-[0.12em] text-on-surface-variant uppercase"
+      >
+        {label}
+      </label>
+      <div className="relative">
+        <select
+          id={selectId}
+          value={value}
+          disabled={disabled}
+          onChange={(e) => {
+            if (e.target.value) onValueChange(e.target.value);
+          }}
+          className={`h-10 w-full cursor-pointer appearance-none rounded-full pr-10 pl-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-pink disabled:cursor-not-allowed disabled:opacity-50 ${DISKLOS_INPUT_CLASS}`}
+        >
+          {placeholder ? (
+            <option value="" disabled>
+              {placeholder}
+            </option>
+          ) : null}
+          {options.map((opt) => (
+            <option
+              key={opt.value}
+              value={opt.value}
+              disabled={opt.disabled}
+              className="bg-surface-container text-on-surface"
+            >
+              {typeof opt.label === "string" || typeof opt.label === "number"
+                ? opt.label
+                : opt.value}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-primary-pink"
+          aria-hidden="true"
+        />
+      </div>
+    </div>
   );
 }
 

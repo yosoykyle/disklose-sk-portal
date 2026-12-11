@@ -325,7 +325,7 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
               <GlassButtonGroup
                 size="sm"
                 aria-label={`Actions for ${prog.title}`}
-                className="shrink-0 border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
+                className="w-fit shrink-0 self-start border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
               >
                 <GlassButtonGroupItem
                   reveal="Roster"
