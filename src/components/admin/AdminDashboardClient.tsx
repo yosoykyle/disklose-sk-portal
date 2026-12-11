@@ -147,7 +147,8 @@ export function AdminDashboardClient() {
   // Verify admin session via /api/auth/me; redirect to /admin/login if unauthenticated
   useEffect(() => {
     let active = true;
-    fetch("/api/auth/me", { credentials: "include" })
+    setIsSigningOut(false);
+    fetch("/api/auth/me", { credentials: "include", cache: "no-store" })
       .then(async (res) => {
         if (!active) return;
         if (!res.ok) {
@@ -161,6 +162,7 @@ export function AdminDashboardClient() {
         }
         setAdminUser(data.user);
         setAuthChecking(false);
+        setIsSigningOut(false);
         await fetchAllData();
       })
       .catch(() => {
@@ -187,6 +189,7 @@ export function AdminDashboardClient() {
         credentials: "include",
       });
     } finally {
+      setIsSigningOut(false);
       router.replace("/admin/login");
       router.refresh();
     }
