@@ -1,7 +1,8 @@
 "use client";
 
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { X } from "lucide-react";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 import {
   GlassDialog,
   GlassDialogClose,
@@ -10,6 +11,7 @@ import {
   GlassDialogFooter,
   GlassDialogTitle,
 } from "@/components/liquid-glass/glass-dialog";
+import { DISKLOS_SECONDARY_BTN_CLASS } from "@/lib/disklose-glass";
 
 interface AdminModalProps {
   open: boolean;
@@ -62,7 +64,7 @@ export function AdminModal({
           </GlassDialogClose>
         </div>
 
-        <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-0.5 py-1">
+        <div className="no-scrollbar -mx-4 min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pt-1 pb-5">
           {children}
         </div>
       </GlassDialogContent>
@@ -70,27 +72,37 @@ export function AdminModal({
   );
 }
 
-export interface AdminDialogButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface AdminDialogButtonProps {
   variant?: "quiet" | "primary";
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  onClick?: () => void;
+  className?: string;
+  children?: ReactNode;
+  "aria-label"?: string;
 }
 
 export function AdminDialogButton({
   variant = "quiet",
   type = "button",
   className = "",
+  children,
   ...props
 }: AdminDialogButtonProps) {
   const tone =
     variant === "primary"
-      ? "bg-[#FF4D94] text-white shadow-[0_6px_18px_rgba(255,77,148,0.24)] hover:brightness-105"
-      : "bg-black/[0.07] text-on-surface hover:bg-black/[0.12] dark:bg-white/[0.10] dark:hover:bg-white/[0.15]";
+      ? "bg-[#FF4D94] text-white"
+      : DISKLOS_SECONDARY_BTN_CLASS;
   return (
-    <button
+    <GlassButton
+      size="md"
+      material="tinted"
       type={type}
-      className={`inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 font-mono text-xs font-bold tracking-wider uppercase whitespace-nowrap outline-none transition-[background-color,transform,filter] duration-150 select-none active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink disabled:cursor-not-allowed disabled:opacity-45 ${tone} ${className}`.trim()}
+      className={`font-mono text-xs font-bold tracking-wider uppercase ${tone} ${className}`.trim()}
       {...props}
-    />
+    >
+      {children}
+    </GlassButton>
   );
 }
 
