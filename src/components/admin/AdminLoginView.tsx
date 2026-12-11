@@ -17,6 +17,7 @@ import {
   DISKLOS_GLASS_SURFACE,
   DISKLOS_INPUT_CLASS,
   DISKLOS_INPUT_OPTICS,
+  DISKLOS_ROUTE_SWEEP_TUNE,
   DISKLOS_SECONDARY_BTN_CLASS,
   DISKLOS_SWEEP_COLORS,
   navigateWithSweep,
@@ -36,13 +37,17 @@ export function AdminLoginView() {
     email?: string;
     password?: string;
   }>({});
+  const [actionResetKey, setActionResetKey] = useState(0);
 
   useEffect(() => {
     let active = true;
-    fetch("/api/auth/me", { credentials: "include" })
+    fetch("/api/auth/me", { credentials: "include", cache: "no-store" })
       .then((res) => {
-        if (active && res.ok) {
+        if (!active) return;
+        if (res.ok) {
           router.replace("/admin");
+        } else {
+          setActionResetKey((k) => k + 1);
         }
       })
       .catch(() => {
@@ -121,6 +126,7 @@ export function AdminLoginView() {
     setPassword(DEFAULT_DEMO_PASS);
     setError(null);
     setFieldErrors({});
+    setActionResetKey((k) => k + 1);
   };
 
   const handlePortalSweep = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -243,6 +249,7 @@ export function AdminLoginView() {
                 value={email}
                 onValueChange={(v) => {
                   setEmail(v);
+                  setActionResetKey((k) => k + 1);
                   if (fieldErrors.email) {
                     setFieldErrors((prev) => ({ ...prev, email: undefined }));
                   }
@@ -297,6 +304,7 @@ export function AdminLoginView() {
                 value={password}
                 onValueChange={(v) => {
                   setPassword(v);
+                  setActionResetKey((k) => k + 1);
                   if (fieldErrors.password) {
                     setFieldErrors((prev) => ({ ...prev, password: undefined }));
                   }
@@ -340,10 +348,13 @@ export function AdminLoginView() {
                 pendingLabel="Signing In…"
                 successLabel="Signed In"
                 errorLabel="Sign-in failed — retry"
+                resetAfter={1800}
+                resetKey={actionResetKey}
                 onAction={performSignIn}
                 sweep={{
                   from: "center",
                   colors: [...DISKLOS_SWEEP_COLORS],
+                  tune: DISKLOS_ROUTE_SWEEP_TUNE,
                   change: () => {
                     router.replace("/admin");
                     router.refresh();
