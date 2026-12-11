@@ -239,7 +239,7 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
 
   return (
     <div className="space-y-6">
-      <section className="surface-bento flex flex-wrap items-center justify-between gap-4 rounded-[28px] p-5">
+      <section className="surface-bento flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[28px] p-5">
         <div>
           <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary-pink uppercase">
             YOUTH CALENDAR &amp; KK ASSEMBLIES
@@ -276,7 +276,7 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
           {items.map((prog) => (
             <article
               key={prog.id}
-              className="surface-bento flex flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
+              className="surface-bento flex min-w-0 flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">

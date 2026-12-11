@@ -284,10 +284,10 @@ export function DisclosuresPanel({
   return (
     <div className="space-y-6">
       {/* Toolbar — Full Liquid Glass Controls */}
-      <section className="surface-bento rounded-[26px] p-4 sm:p-5">
+      <section className="surface-bento min-w-0 rounded-[26px] p-4 sm:p-5">
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-2.5">
-            <div className="min-w-[220px] flex-1">
+            <div className="min-w-0 flex-1 basis-[200px]">
               <GlassInput
                 id="disclosure-search"
                 type="search"
@@ -367,7 +367,7 @@ export function DisclosuresPanel({
           filtered.map((item) => (
             <article
               key={item.id}
-              className="surface-bento flex flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
+              className="surface-bento flex min-w-0 flex-col gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -412,7 +412,7 @@ export function DisclosuresPanel({
                     Bilingual EN/FIL
                   </span>
                   {item.fileName ? (
-                    <span>
+                    <span className="break-all">
                       File: {item.fileName}
                       {item.fileSize ? ` (${item.fileSize})` : ""}
                     </span>

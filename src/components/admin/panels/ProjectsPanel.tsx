@@ -187,7 +187,7 @@ export function ProjectsPanel({
   return (
     <div className="space-y-6">
       {/* Header + Liquid Glass Status Tabs + Avg Completion Ring */}
-      <section className="surface-bento rounded-[26px] p-4 sm:p-5">
+      <section className="surface-bento min-w-0 rounded-[26px] p-4 sm:p-5">
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
           <div className="no-scrollbar max-w-full overflow-x-auto py-0.5">
             <GlassTabs
@@ -246,11 +246,11 @@ export function ProjectsPanel({
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {filtered.map((project) => (
             <article
               key={project.id}
-              className="surface-bento flex flex-col justify-between rounded-[28px] p-5"
+              className="surface-bento flex min-w-0 flex-col justify-between rounded-[28px] p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -308,7 +308,7 @@ export function ProjectsPanel({
                   size="sm"
                 />
 
-                <div className="flex items-center justify-between gap-2 border-t border-on-surface/10 pt-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-on-surface/10 pt-2.5">
                   <span className="font-mono text-[10px] text-on-surface-variant tabular-nums">
                     Spent: <strong className="text-on-surface">{formatPHP(project.spent)}</strong>
                   </span>

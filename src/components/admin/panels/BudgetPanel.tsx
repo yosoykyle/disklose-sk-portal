@@ -213,7 +213,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
   return (
     <div className="space-y-6">
       {/* Apple HIG Hero Budget Summary Widget */}
-      <section className="surface-bento rounded-[28px] p-6">
+      <section className="surface-bento min-w-0 rounded-[28px] p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             <AdminWidgetRing
@@ -285,7 +285,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
       </section>
 
       {/* Budget Categories Apple HIG Widget Grid */}
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {(budget?.categories ?? []).map((cat) => {
           const sharePct =
             budget && budget.totalAllocated > 0
@@ -294,7 +294,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
           return (
             <article
               key={cat.id}
-              className="surface-bento flex flex-col justify-between rounded-[28px] p-5"
+              className="surface-bento flex min-w-0 flex-col justify-between rounded-[28px] p-5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex min-w-0 items-center gap-3.5">
@@ -343,7 +343,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
                   valueText={`${cat.utilizationRate}%`}
                   size="sm"
                 />
-                <div className="flex items-center justify-between border-t border-on-surface/10 pt-2 font-mono text-[10px] text-on-surface-variant tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-on-surface/10 pt-2 font-mono text-[10px] text-on-surface-variant tabular-nums">
                   <span>Allocated: {formatPHP(cat.allocatedAmount)}</span>
                   <span>
                     Remaining:{" "}
@@ -359,8 +359,8 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
       </section>
 
       {/* Recent Disbursements Ledger */}
-      <section className="surface-bento rounded-[28px] p-6">
-        <div className="flex items-center justify-between gap-2">
+      <section className="surface-bento min-w-0 rounded-[28px] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-primary-pink uppercase">
             RECENT DISBURSEMENTS &amp; VOUCHERS
           </p>
@@ -375,7 +375,7 @@ export function BudgetPanel({ budget, onRefresh }: BudgetPanelProps) {
               key={tx.id}
               className="surface-tile flex flex-wrap items-center justify-between gap-3 rounded-[18px] px-4 py-3"
             >
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-on-surface">
                   {tx.title}
                 </p>

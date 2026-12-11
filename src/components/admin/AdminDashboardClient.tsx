@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ExternalLink, Loader2, LogOut, RefreshCw, Upload } from "lucide-react";
+import { COHESION } from "@/components/liquid-glass/engine";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import {
@@ -144,6 +144,15 @@ export function AdminDashboardClient() {
     }
   }, []);
 
+  // Disable cross-button COHESION melt while in Admin so sticky header controls never merge with scrolled card buttons
+  useEffect(() => {
+    const prev = COHESION.on;
+    COHESION.on = false;
+    return () => {
+      COHESION.on = prev;
+    };
+  }, []);
+
   // Verify admin session via /api/auth/me; redirect to /admin/login if unauthenticated
   useEffect(() => {
     let active = true;
@@ -272,8 +281,8 @@ export function AdminDashboardClient() {
 
         {/* Right Main Console Area */}
         <div className="min-w-0 flex-1 space-y-4 sm:space-y-5">
-          {/* Pinned Liquid Glass Command Bar (Unified 40px `md` Control Row) */}
-          <header className="w-full shrink-0">
+          {/* Sticky Liquid Glass Command Bar (Unified 40px `md` Control Row) */}
+          <header className="sticky top-3 z-40 w-full shrink-0">
             <GlassCard
               {...DISKLOS_GLASS_SURFACE}
               className="relative flex flex-col gap-3 rounded-[28px] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
@@ -321,18 +330,14 @@ export function AdminDashboardClient() {
                   />
                 </GlassButtonGroupItem>
                 <GlassButtonGroupSeparator />
-                <GlassButtonGroupItem asChild>
-                  <Link
-                    href="/"
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                      e.preventDefault();
-                      navigateWithSweep(router, "/", e.currentTarget, "center");
-                    }}
-                    aria-label="Open Public Portal"
-                  >
-                    <ExternalLink className="h-4 w-4 text-primary-pink" aria-hidden="true" />
-                  </Link>
+                <GlassButtonGroupItem
+                  reveal="Portal"
+                  aria-label="Open Public Portal"
+                  onClick={(e) =>
+                    navigateWithSweep(router, "/", e.currentTarget, "center")
+                  }
+                >
+                  <ExternalLink className="h-4 w-4 text-primary-pink" aria-hidden="true" />
                 </GlassButtonGroupItem>
                 <GlassButtonGroupSeparator className="lg:hidden" />
                 <GlassButtonGroupItem
@@ -366,7 +371,7 @@ export function AdminDashboardClient() {
           </header>
 
           {/* Active Management Panel (Native Window Scroll) */}
-          <div className="min-w-0 pb-8">
+          <div className="min-w-0 pb-24 lg:pb-8">
           {activeTab === "overview" ? (
             <OverviewPanel
               disclosures={disclosures}

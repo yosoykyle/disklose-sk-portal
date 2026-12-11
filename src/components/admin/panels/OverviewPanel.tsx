@@ -134,13 +134,13 @@ export function OverviewPanel({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Row 1: 4 Apple HIG KPI Bento Widgets (Concentric radii + SVG Rings + tabular-nums) */}
-      <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <motion.button
           type="button"
           whileHover={{ y: -2 }}
           transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("disclosures")}
-          className="surface-bento flex cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
@@ -181,7 +181,7 @@ export function OverviewPanel({
           whileHover={{ y: -2 }}
           transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("feedback")}
-          className="surface-bento flex cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
@@ -222,7 +222,7 @@ export function OverviewPanel({
           whileHover={{ y: -2 }}
           transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("projects")}
-          className="surface-bento flex cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
@@ -264,7 +264,7 @@ export function OverviewPanel({
           whileHover={{ y: -2 }}
           transition={{ type: "spring", stiffness: 380, damping: 24 }}
           onClick={() => onSelectTab("budget")}
-          className="surface-bento flex cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+          className="surface-bento flex min-w-0 cursor-pointer flex-col justify-between rounded-[28px] p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-on-surface-variant uppercase">
@@ -304,11 +304,11 @@ export function OverviewPanel({
       </div>
 
       {/* Row 2: Exact 1:1 Penpot 568:402 Main Bento Grid (Quick Upload + Audit Trail | Feedback Queue) */}
-      <div className="grid gap-4 sm:gap-5 xl:grid-cols-[minmax(0,568fr)_minmax(0,402fr)]">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-[minmax(0,568fr)_minmax(0,402fr)]">
         {/* Left Column (568fr): Quick Document Publish + Database Change Log */}
-        <div className="space-y-4 sm:space-y-5">
+        <div className="min-w-0 space-y-4 sm:space-y-5">
           {/* Quick Document Upload & Publish Card (1:1 Penpot: r=24) */}
-          <section className="surface-bento rounded-[24px] p-5">
+          <section className="surface-bento min-w-0 rounded-[24px] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
                 QUICK DOCUMENT UPLOAD &amp; PUBLISH
@@ -347,7 +347,7 @@ export function OverviewPanel({
                   onChange={(e) =>
                     setQuickCategory(e.target.value as DisclosureCategory)
                   }
-                  className="surface-recessed w-fit shrink-0 rounded-full bg-surface-recessed px-3.5 py-1.5 font-mono text-base font-bold tracking-wider text-on-surface uppercase focus-visible:outline-2 focus-visible:outline-primary-pink sm:text-[10px]"
+                  className="surface-recessed w-fit max-w-full shrink-0 rounded-full bg-surface-recessed px-3.5 py-1.5 font-mono text-base font-bold tracking-wider text-on-surface uppercase focus-visible:outline-2 focus-visible:outline-primary-pink sm:text-[10px]"
                 >
                   <option value="ABYIP">Category: ABYIP {activeFY}</option>
                   <option value="CBYDP">Category: CBYDP</option>
@@ -374,8 +374,8 @@ export function OverviewPanel({
           </section>
 
           {/* Database Change Log (Audit Trail — 1:1 Penpot directly below Quick Upload, r=24) */}
-          <section className="surface-bento rounded-[24px] p-5">
-            <div className="flex items-center justify-between gap-2">
+          <section className="surface-bento min-w-0 rounded-[24px] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
                 DATABASE CHANGE LOG (AUDIT TRAIL)
               </p>
@@ -388,9 +388,9 @@ export function OverviewPanel({
               {auditEntries.map((entry) => (
                 <div
                   key={entry.id}
-                  className="surface-recessed flex items-center justify-between gap-3 rounded-[15px] px-4 py-3"
+                  className="surface-recessed flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[15px] px-4 py-3"
                 >
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="surface-tile inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-primary-pink">
                       {entry.isPink ? (
                         <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
@@ -423,9 +423,9 @@ export function OverviewPanel({
         </div>
 
         {/* Right Column (402fr): Youth Feedback Review Queue (1:1 Penpot: r=24) */}
-        <section className="surface-bento flex h-full flex-col justify-between rounded-[24px] p-5">
+        <section className="surface-bento flex h-full min-w-0 flex-col justify-between rounded-[24px] p-5">
           <div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
                 YOUTH FEEDBACK REVIEW QUEUE
               </p>
@@ -514,7 +514,7 @@ export function OverviewPanel({
 
       {/* Row 3: Full-Width Apple HIG 10% SK Fund Utilization Widget */}
       {budget && budget.categories.length > 0 ? (
-        <section className="surface-bento rounded-[24px] p-5">
+        <section className="surface-bento min-w-0 rounded-[24px] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-primary-pink uppercase">
@@ -578,9 +578,9 @@ export function OverviewPanel({
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {budget.categories.map((cat) => (
-              <div key={cat.id} className="surface-tile rounded-[18px] p-3.5">
+              <div key={cat.id} className="surface-tile min-w-0 rounded-[18px] p-3.5">
                 <RecessedProgressBar
                   label={cat.category}
                   valueText={`${cat.utilizationRate}%`}

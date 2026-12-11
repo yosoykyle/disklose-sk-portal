@@ -17,7 +17,6 @@ import {
 import { ScallopLogo } from "@/components/brand/ScallopLogo";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { GlassLens } from "@/components/liquid-glass/glass-lens";
-import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import {
   GlassButtonGroup,
   GlassButtonGroupItem,
@@ -274,29 +273,53 @@ export function AdminNavRail({
         </GlassCard>
       </aside>
 
-      {/* Mobile / Tablet Liquid Glass Segmented Nav */}
+      {/* Mobile / Tablet Floating Bottom Liquid Glass Dock — matches Public MobileNavDock */}
       <nav
         aria-label="SK Admin Mobile Navigation"
-        className="lg:hidden"
+        className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 px-2.5 lg:hidden"
       >
         <GlassCard
           {...DISKLOS_GLASS_SURFACE}
-          className="relative rounded-[22px] p-2"
+          className="mx-auto flex max-w-lg items-center rounded-full p-1"
         >
-        <div className="no-scrollbar max-w-full overflow-x-auto py-0.5">
-          <GlassTabs
+          <div
+            role="tablist"
             aria-label="Admin sections"
-            size="sm"
-            value={activeTab}
-            onValueChange={(v) => onSelectTab(v as AdminTabId)}
-            highlightClassName="bg-[#FF4D94] text-white"
-            className="!flex w-full min-w-max [&>button]:flex-1 [&>[role=radio]]:flex-1"
-            options={NAV_ITEMS.map((item) => ({
-              value: item.id,
-              label: item.shortLabel,
-            }))}
-          />
-        </div>
+            data-glass-host=""
+            className="relative isolate flex w-full items-center justify-between gap-0.5 select-none"
+          >
+            <GlassLens value={activeTab} orientation="horizontal" />
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => onSelectTab(item.id)}
+                  className={`relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-0.5 py-2 text-center touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink ${
+                    isActive
+                      ? "text-white [[data-glass-traveling]_&]:text-on-surface-variant"
+                      : "text-on-surface-variant hover:text-on-surface"
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      data-glass-highlight=""
+                      className="pointer-events-none absolute inset-0 rounded-full bg-[#FF4D94] [[data-glass-moving]_&]:opacity-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon className="relative z-20 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="relative z-20 w-full truncate font-mono text-[8.5px] font-bold tracking-[0.03em] uppercase">
+                    {item.shortLabel}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </GlassCard>
       </nav>
     </>

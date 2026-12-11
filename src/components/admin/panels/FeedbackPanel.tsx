@@ -195,7 +195,7 @@ export function FeedbackPanel({
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="surface-bento shape-asymmetric p-6"
+              className="surface-bento shape-asymmetric min-w-0 p-6"
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1 space-y-2">
@@ -216,10 +216,10 @@ export function FeedbackPanel({
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg font-extrabold text-on-surface">
+                  <h3 className="break-words font-display text-lg font-extrabold text-on-surface">
                     {item.subject}
                   </h3>
-                  <p className="text-sm leading-relaxed text-on-surface-variant">
+                  <p className="break-words text-sm leading-relaxed text-on-surface-variant">
                     {item.message}
                   </p>
 
