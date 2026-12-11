@@ -290,6 +290,7 @@ export function AdminNavRail({
             value={activeTab}
             onValueChange={(v) => onSelectTab(v as AdminTabId)}
             highlightClassName="bg-[#FF4D94] text-white"
+            className="!flex w-full min-w-max [&>button]:flex-1 [&>[role=radio]]:flex-1"
             options={NAV_ITEMS.map((item) => ({
               value: item.id,
               label: item.shortLabel,

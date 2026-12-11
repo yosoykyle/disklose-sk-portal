@@ -200,7 +200,7 @@ export function ProjectsPanel({
                 { value: "ALL", label: `All (${items.length})` },
                 ...PROJECT_STATUSES.map((status) => ({
                   value: status,
-                  label: `${status} (${items.filter((p) => p.status === status).length})`,
+                  label: `${status.charAt(0) + status.slice(1).toLowerCase()} (${items.filter((p) => p.status === status).length})`,
                 })),
               ]}
             />

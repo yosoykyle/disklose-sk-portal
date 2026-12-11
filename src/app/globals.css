@@ -232,6 +232,25 @@ html[data-sweep] .animate-orbit-ccw {
   display: none;
 }
 
+/* Suppress duplicate native browser search-cancel X inside Liquid Glass clearable inputs */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Ensure crisp white label contrast on Hot Pink Liquid Glass tab pills in Light & Dark modes */
+[role="radiogroup"][data-glass-host] > :has(> [data-glass-highlight]) {
+  color: #ffffff;
+}
+
+[role="radiogroup"][data-glass-host][data-glass-traveling] > :has(> [data-glass-highlight]) {
+  color: var(--on-surface-variant);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-aura-a,
   .animate-aura-b,

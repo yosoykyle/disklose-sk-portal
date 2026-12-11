@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ExternalLink, Loader2, RefreshCw, Upload } from "lucide-react";
+import { ExternalLink, Loader2, LogOut, RefreshCw, Upload } from "lucide-react";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import {
@@ -273,7 +273,7 @@ export function AdminDashboardClient() {
         {/* Right Main Console Area */}
         <div className="min-w-0 flex-1 space-y-4 sm:space-y-5 lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col lg:gap-4 lg:space-y-0">
           {/* Pinned Liquid Glass Command Bar (Unified 40px `md` Control Row) */}
-          <header className="sticky top-3 z-30 w-full shrink-0 lg:static">
+          <header className="w-full shrink-0">
             <GlassCard
               {...DISKLOS_GLASS_SURFACE}
               className="relative flex flex-col gap-3 rounded-[28px] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
@@ -296,10 +296,10 @@ export function AdminDashboardClient() {
               </p>
             </div>
 
-            <div className="flex w-fit shrink-0 flex-wrap items-center gap-3">
+            <div className="flex w-full shrink-0 items-center justify-between gap-2.5 sm:w-auto sm:justify-end">
               <GlassButtonGroup
                 size="md"
-                aria-label="Dashboard quick utilities"
+                aria-label="Admin dashboard controls"
                 className="border border-white/12 bg-surface-high text-on-surface [[data-theme=light]_&]:border-black/10"
               >
                 <GlassButtonGroupItem
@@ -334,20 +334,33 @@ export function AdminDashboardClient() {
                     <ExternalLink className="h-4 w-4 text-primary-pink" aria-hidden="true" />
                   </Link>
                 </GlassButtonGroupItem>
+                <GlassButtonGroupSeparator className="lg:hidden" />
+                <GlassButtonGroupItem
+                  reveal="Sign Out"
+                  aria-label="Sign Out"
+                  onClick={handleSignOut}
+                  disabled={isSigningOut}
+                  className="lg:hidden"
+                >
+                  <LogOut className="h-4 w-4 text-primary-pink" aria-hidden="true" />
+                </GlassButtonGroupItem>
               </GlassButtonGroup>
 
-              <ThemeToggle />
+              <div className="flex items-center gap-2.5">
+                <ThemeToggle />
 
-              <GlassButton
-                size="md"
-                material="tinted"
-                icon={<Upload className="h-4 w-4" aria-hidden="true" />}
-                iconPosition="start"
-                onClick={() => handleOpenNewDisclosure("ABYIP")}
-                className="bg-[#FF4D94] font-display text-xs font-bold tracking-wide text-white"
-              >
-                Upload Document
-              </GlassButton>
+                <GlassButton
+                  size="md"
+                  material="tinted"
+                  icon={<Upload className="h-4 w-4" aria-hidden="true" />}
+                  iconPosition="start"
+                  onClick={() => handleOpenNewDisclosure("ABYIP")}
+                  className="bg-[#FF4D94] font-display text-xs font-bold tracking-wide text-white"
+                >
+                  <span className="xl:hidden">Upload</span>
+                  <span className="hidden xl:inline">Upload Document</span>
+                </GlassButton>
+              </div>
             </div>
             </GlassCard>
           </header>

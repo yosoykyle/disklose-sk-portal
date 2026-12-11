@@ -249,15 +249,16 @@ export function ProgramsPanel({ items, onRefresh }: ProgramsPanelProps) {
           </p>
         </div>
 
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.96, y: 1 }}
+        <GlassButton
+          size="md"
+          material="tinted"
+          icon={<Plus className="h-4 w-4" aria-hidden="true" />}
+          iconPosition="start"
           onClick={openCreate}
-          className="pill-pink-3d inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-primary-pink"
+          className="bg-[#FF4D94] font-mono text-xs font-bold tracking-wider text-white uppercase"
         >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Add Program</span>
-        </motion.button>
+          Add Program
+        </GlassButton>
       </section>
 
       {items.length === 0 ? (

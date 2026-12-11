@@ -6,10 +6,12 @@ import {
   CheckCircle2,
   MessageSquareHeart,
   Reply,
+  ShieldCheck,
   Trash2,
 } from "lucide-react";
 import type { FeedbackStatus, YouthFeedbackDTO } from "@/lib/types";
 import { AdminModal, ConfirmDeleteModal } from "@/components/admin/AdminModal";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
 import {
@@ -18,6 +20,7 @@ import {
   GlassButtonGroupSeparator,
 } from "@/components/liquid-glass/glass-button-group";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { DISKLOS_GLASS_SURFACE } from "@/lib/disklose-glass";
 import {
   AdminField,
   AdminFormSection,
@@ -27,11 +30,11 @@ import {
   formatShortDate,
 } from "@/components/admin/AdminFormFields";
 
-const FEEDBACK_STATUSES: FeedbackStatus[] = [
-  "PENDING",
-  "IN_REVIEW",
-  "RESPONDED",
-  "RESOLVED",
+const FEEDBACK_STATUSES: { value: FeedbackStatus; label: string }[] = [
+  { value: "PENDING", label: "Pending" },
+  { value: "IN_REVIEW", label: "In Review" },
+  { value: "RESPONDED", label: "Responded" },
+  { value: "RESOLVED", label: "Resolved" },
 ];
 
 interface FeedbackPanelProps {
@@ -148,7 +151,10 @@ export function FeedbackPanel({
   return (
     <div className="space-y-6">
       {/* Liquid Glass Status Filter Bar */}
-      <section className="surface-bento flex flex-wrap items-center justify-between gap-3 rounded-[26px] p-4 sm:p-5">
+      <GlassCard
+        {...DISKLOS_GLASS_SURFACE}
+        className="relative flex flex-col gap-2.5 rounded-[24px] p-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-3.5 sm:py-2.5"
+      >
         <div className="no-scrollbar max-w-full overflow-x-auto py-0.5">
           <GlassTabs
             aria-label="Filter feedback by status"
@@ -156,20 +162,22 @@ export function FeedbackPanel({
             value={statusFilter}
             onValueChange={(v) => setStatusFilter(v)}
             highlightClassName="bg-[#FF4D94] text-white"
+            className="!flex w-full min-w-max sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none [&>[role=radio]]:flex-1 sm:[&>[role=radio]]:flex-none"
             options={[
               { value: "ALL", label: `All (${items.length})` },
               ...FEEDBACK_STATUSES.map((st) => ({
-                value: st,
-                label: `${st.replace("_", " ")} (${items.filter((f) => f.status === st).length})`,
+                value: st.value,
+                label: `${st.label} (${items.filter((f) => f.status === st.value).length})`,
               })),
             ]}
           />
         </div>
 
-        <span className="font-mono text-[10px] font-bold tracking-wider text-on-surface-variant uppercase">
-          RA 10173 Privacy Protected
+        <span className="surface-recessed inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[9.5px] font-bold tracking-wider text-on-surface-variant uppercase">
+          <ShieldCheck className="h-3.5 w-3.5 text-primary-pink" aria-hidden="true" />
+          RA 10173 Protected
         </span>
-      </section>
+      </GlassCard>
 
       {/* Feedback Queue Cards */}
       {filtered.length === 0 ? (
@@ -288,10 +296,7 @@ export function FeedbackPanel({
                 label="Moderation Status *"
                 value={status}
                 onValueChange={(val) => setStatus(val as FeedbackStatus)}
-                options={FEEDBACK_STATUSES.map((st) => ({
-                  value: st,
-                  label: st.replace("_", " "),
-                }))}
+                options={FEEDBACK_STATUSES}
               />
 
               <AdminField

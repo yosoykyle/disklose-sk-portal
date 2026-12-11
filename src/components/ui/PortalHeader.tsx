@@ -54,7 +54,7 @@ function DesktopNavLinks() {
             aria-selected={isActive}
             aria-current={isActive ? "page" : undefined}
             draggable={false}
-            className={`relative rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink ${
+            className={`relative whitespace-nowrap rounded-full px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink lg:px-3.5 ${
               isActive
                 ? "text-white [[data-glass-traveling]_&]:text-on-surface-variant"
                 : "text-on-surface-variant hover:text-on-surface"
@@ -81,7 +81,7 @@ function DesktopNavFallback() {
         <Link
           key={item.href}
           href={item.href}
-          className="relative rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider uppercase text-on-surface-variant"
+          className="relative whitespace-nowrap rounded-full px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider uppercase text-on-surface-variant lg:px-3.5"
         >
           {item.label}
         </Link>
@@ -130,7 +130,7 @@ export function PortalHeader() {
             >
               di<span className="text-primary-pink">SK</span>lose
             </span>
-            <span className="hidden font-mono text-[9px] font-bold tracking-[0.14em] text-on-surface-variant uppercase sm:block">
+            <span className="hidden font-mono text-[9px] font-bold tracking-[0.14em] text-on-surface-variant uppercase lg:block">
               SK Transparency Portal
             </span>
           </div>
@@ -139,7 +139,7 @@ export function PortalHeader() {
         {/* Desktop Whisper-Glass Nav Track with Real WebGL2 Grabbable Liquid Glass Lens */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center rounded-full border border-white/10 bg-black/25 p-1 md:flex [[data-theme=light]_&]:border-black/[0.06] [[data-theme=light]_&]:bg-black/[0.04]"
+          className="hidden min-w-0 shrink items-center rounded-full border border-white/10 bg-black/25 p-1 md:flex [[data-theme=light]_&]:border-black/[0.06] [[data-theme=light]_&]:bg-black/[0.04]"
         >
           <Suspense fallback={<DesktopNavFallback />}>
             <DesktopNavLinks />

@@ -136,7 +136,7 @@ export function LandingView() {
         {/* Hero Left — 7 cols */}
         <GlassCard
           {...DISKLOS_GLASS_SURFACE}
-          className="relative flex flex-col justify-between gap-6 rounded-[28px] p-4 sm:p-6 lg:col-span-7"
+          className="relative flex min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-[28px] p-4 sm:p-6 lg:col-span-7"
         >
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
@@ -157,14 +157,14 @@ export function LandingView() {
           </div>
 
           <div className="space-y-5">
-            <div className="flex flex-nowrap items-center gap-2 sm:gap-3">
+            <div className="flex flex-nowrap items-center gap-2 sm:flex-wrap sm:gap-3">
               <SweepButton
                 href="/transparency"
                 size="md"
                 material="tinted"
                 ariaLabel="Open Transparency Board"
                 icon={<ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />}
-                className="h-11 shrink-0 whitespace-nowrap bg-[#FF4D94] px-3.5 font-mono text-[11px] font-bold tracking-wider text-white uppercase sm:h-12 sm:px-6 sm:text-sm"
+                className="h-11 shrink-0 whitespace-nowrap bg-[#FF4D94] px-3.5 font-mono text-[11px] font-bold tracking-wider text-white uppercase sm:h-11 sm:px-5 sm:text-xs xl:h-12 xl:px-6 xl:text-sm"
               >
                 <span className="sm:hidden">Open Board</span>
                 <span className="hidden sm:inline">Open Transparency Board</span>
@@ -182,7 +182,7 @@ export function LandingView() {
                   />
                 }
                 iconPosition="start"
-                className={`${DISKLOS_SECONDARY_BTN_CLASS} h-11 shrink-0 whitespace-nowrap px-3.5 font-mono text-[11px] font-bold tracking-wider uppercase sm:h-12 sm:px-6 sm:text-sm`}
+                className={`${DISKLOS_SECONDARY_BTN_CLASS} h-11 shrink-0 whitespace-nowrap px-3.5 font-mono text-[11px] font-bold tracking-wider uppercase sm:h-11 sm:px-5 sm:text-xs xl:h-12 xl:px-6 xl:text-sm`}
               >
                 <span className="sm:hidden">Youth Feedback</span>
                 <span className="hidden sm:inline">Submit Youth Feedback</span>
@@ -310,15 +310,15 @@ export function LandingView() {
                   ? `/transparency/${featuredDisclosure.id}`
                   : "/transparency"
               }
-              className="group block rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+              className="group block min-w-0 rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
             >
               <GlassCard
                 {...DISKLOS_GLASS_SURFACE}
-                className="relative flex h-full flex-col justify-between gap-3 rounded-[28px] p-4 transition-transform duration-200 hover:-translate-y-0.5 sm:p-5"
+                className="relative flex h-full min-w-0 flex-col justify-between gap-3 overflow-hidden rounded-[28px] p-4 transition-transform duration-200 hover:-translate-y-0.5 sm:p-5"
               >
                 {featuredDisclosure ? (
                   <>
-                    <div className="space-y-2">
+                    <div className="min-w-0 space-y-2">
                       <span className="pill-pink-3d inline-block rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider uppercase">
                         {featuredDisclosure.isFeatured
                           ? `FEATURED • ${featuredDisclosure.category}`
@@ -327,13 +327,13 @@ export function LandingView() {
                       <h2 className="line-clamp-2 font-display text-lg font-extrabold leading-tight text-on-surface group-hover:text-primary-pink">
                         {featuredDisclosure.titleEn}
                       </h2>
-                      <div className="surface-recessed space-y-1 rounded-[14px] p-2.5">
-                        <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-on-surface">
+                      <div className="surface-recessed min-w-0 space-y-1 overflow-hidden rounded-[14px] p-2.5">
+                        <p className="flex w-full min-w-0 items-center gap-1 text-[11px] font-semibold text-on-surface">
                           <CheckCircle2
                             className="h-3.5 w-3.5 shrink-0 text-primary-pink"
                             aria-hidden="true"
                           />
-                          <span className="truncate">
+                          <span className="min-w-0 truncate">
                             {featuredDisclosure.verifiedBy}
                           </span>
                         </p>
@@ -376,13 +376,13 @@ export function LandingView() {
 
             <Link
               href="/programs"
-              className="group block rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
+              className="group block min-w-0 rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-pink"
             >
               <BentoCard
                 interactive
                 variant="tonal"
                 padding="md"
-                className="flex h-full flex-col justify-between gap-3"
+                className="flex h-full min-w-0 flex-col justify-between gap-3 overflow-hidden"
               >
                 {featuredProgram ? (
                   <>
@@ -406,7 +406,7 @@ export function LandingView() {
                         </h2>
                       </div>
                     </div>
-                    <div className="space-y-1 text-[11px] text-on-surface-variant">
+                    <div className="min-w-0 space-y-1 text-[11px] text-on-surface-variant">
                       <p className="truncate">
                         {featuredProgram.location} • {featuredProgram.timeLabel}
                       </p>
