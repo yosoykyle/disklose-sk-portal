@@ -158,7 +158,7 @@ export function AdminGlassSelect({
           onChange={(e) => {
             if (e.target.value) onValueChange(e.target.value);
           }}
-          className={`h-10 w-full cursor-pointer appearance-none rounded-full pr-10 pl-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-pink disabled:cursor-not-allowed disabled:opacity-50 ${DISKLOS_INPUT_CLASS}`}
+          className={`h-10 w-full cursor-pointer !appearance-none [-webkit-appearance:none] [-moz-appearance:none] rounded-full bg-none pr-10 pl-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary-pink disabled:cursor-not-allowed disabled:opacity-50 ${DISKLOS_INPUT_CLASS}`}
         >
           {placeholder ? (
             <option value="" disabled>

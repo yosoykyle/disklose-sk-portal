@@ -492,8 +492,8 @@ export function DisclosuresPanel({
             className="!flex w-full [&>button]:flex-1 [&>[role=radio]]:flex-1"
             options={[
               { value: "basics", label: "1. Basics" },
-              { value: "bilingual", label: "2. Filipino & Body" },
-              { value: "publish", label: "3. File & Publish" },
+              { value: "bilingual", label: "2. Filipino" },
+              { value: "publish", label: "3. Publish" },
             ]}
           />
 
